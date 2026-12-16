@@ -280,3 +280,24 @@
   after Tracks 004 and 014, and the owner's exact-candidate release
   decision. Track 016 stays **Planned**; status, register and roadmap
   entries are unchanged.
+
+## Dependency review follow-up — 2026-12-17
+
+- [x] Replace the 28 mutable Harden-Runner references in PR #387 with the
+  immutable upstream v2.24.0 commit
+  `a0aec960f8e7f7f2a0335a089fb53d28a4bedeab` across 24 workflows.
+  The upstream tag and action metadata were checked; audit mode is supported on
+  the existing Linux, macOS and Windows hosted runners.
+- [ ] Run `make check` and qualify all applicable exact-head hosted gates before
+  integration. The execution workspace was offline when this focused pin repair
+  was prepared; no local test success is claimed.
+
+The selected option retains the existing audit policy and trigger boundaries,
+with an immutable revision preventing a floating major tag from changing the
+reviewed implementation. Keeping the floating tag would avoid future pin
+maintenance but would not address the review finding. No release, publishing,
+source acquisition or production workflow was dispatched by this repair.
+
+This is bounded repository engineering. It does not renew the expired
+candidate-bound owner disposition or change Track 016's blocked status,
+scientific acceptance, production readiness or release authority.
