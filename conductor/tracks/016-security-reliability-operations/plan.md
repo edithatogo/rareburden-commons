@@ -301,3 +301,29 @@ source acquisition or production workflow was dispatched by this repair.
 This is bounded repository engineering. It does not renew the expired
 candidate-bound owner disposition or change Track 016's blocked status,
 scientific acceptance, production readiness or release authority.
+
+
+### Restore the existing updater configuration contract
+
+- [x] Remove the competing GitHub Actions Dependabot version-update file,
+  restoring the established Renovate-only repository configuration described in
+  `docs/quality-frontier-evidence-2026-08-15.md` and enforced by
+  `scripts/check_renovate_readiness.py`. The shared Renovate preset, bounded
+  update limits and generated-requirements exclusions are unchanged.
+- [ ] Qualify the repaired branch through the applicable current-head checks.
+
+This is a repair of configuration drift, not a new updater-policy decision.
+Keeping both version-update configurations would continue to violate the
+existing contract; changing the validator to permit competing updaters would
+weaken it. The recommended existing single-updater configuration is restored.
+Repository security-alert settings are unchanged, and this source-level check
+does not infer hosted updater execution or renew any owner disposition.
+
+Validation on CPython 3.12.16: all eight existing updater-readiness tests passed;
+the configuration checker passed without asserting hosted execution, and the
+800-file runtime projection regenerated and verified. `make check` passed its
+preceding contracts and stopped at the unchanged Track 016 production/release
+readiness gate because the recorded owner disposition is expired. The earlier
+shallow-history failure was resolved by fetching the exact declared historical
+commit; no history or receipt was rewritten. Full-check and merge acceptance
+remain blocked until the owner supplies qualifying current evidence.
