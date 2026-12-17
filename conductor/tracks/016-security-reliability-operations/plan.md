@@ -280,3 +280,37 @@
   after Tracks 004 and 014, and the owner's exact-candidate release
   decision. Track 016 stays **Planned**; status, register and roadmap
   entries are unchanged.
+
+
+## Coordinated security dependency repair — 17 December 2026
+
+- [x] Regenerate the native lock and hash-bearing requirement exports for the
+  security updates represented by PRs #378–383, using #383 as the integration
+  candidate. Retain supported Python 3.12–3.14 and the existing project APIs.
+- [x] Select filelock 4.6.1, virtualenv 21.18.1, certifi 2026.11.20, msgpack 1.2.4,
+  urllib3 2.8.1 and setuptools 84.2.1. The setuptools constraints match the
+  coordinated build/dev change already proposed by #378.
+- [ ] Qualify the exact candidate, obtain current owner disposition through the
+  existing process, and observe all applicable hosted checks before integration.
+
+The first native audit after fixing filelock still reported seven advisory
+records across certifi, msgpack, setuptools and urllib3. Independent merges of
+the old security candidates would retain those known findings. The recommended
+integration candidate therefore preserves all six intended updates together,
+with native lock generation, generated exports and package projections in one
+reviewable change. Alternative separate branches remain open until a canonical
+merge is verified; none is treated as accepted or superseded merely because this
+candidate exists. No advisory exception, support-floor change, expiry refresh,
+scientific acceptance or release authority is introduced.
+
+Native preparation evidence: the 88-package lock was generated with uv 0.13.15;
+all 84 packages in the native audit report have zero reported advisories. Lock,
+hash-export and runtime-asset consistency checks pass. The required `make check`
+reaches the unchanged Track 010 post-dependency candidate and refuses its stale
+dependency binding. Track 009's exact-candidate owner receipt explicitly requires
+regeneration and a new disposition after lock drift; the separate Track 016
+owner disposition is expired. Those records and their refusal conditions remain
+unchanged. A fresh full pytest attempt was terminated by the constrained shared
+executor (exit 137), so it is not a successful validation result. Current-head
+hosted tests and refreshed candidate-specific evidence remain required before
+merge; the security repair itself does not confer those approvals.
