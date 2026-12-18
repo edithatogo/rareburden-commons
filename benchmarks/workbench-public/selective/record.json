@@ -1,0 +1,136 @@
+{
+  "id": "R4",
+  "initialRoute": "hold",
+  "fingerprint": "c3e4c0e04fed753865faab472e44bb73dac6ae64ce386bd1cafda9b29ca2e272",
+  "title": "PHOENIX mortality adjustment and effect modification",
+  "route": "hold",
+  "decision": "PHOENIX used a joint mortality-adjusted model. At 48 weeks the mean ALSFRS-R change difference was 0.343 points (95% CI −1.22 to 1.91). It was 2.01 (−1.31 to 5.33) in the CENTAUR-like group and −0.101 (−1.87 to 1.67) in the complement. These estimates do not establish effect modification.",
+  "reopen": "a model interaction or its covariance and the prespecified mapping from slope to week-48 change become public.",
+  "sources": {
+    "centaur": {
+      "url": "https://clinicaltrials.gov/study/NCT03127514",
+      "asOf": "2024-05-16",
+      "basis": "Last posted edition. Hash covers the full ClinicalTrials.gov API v2 study JSON.",
+      "accessed": "2026-12-18",
+      "locator": "First results outcome. 24-week slope, 87 active and 48 placebo analysed.",
+      "family": "CENTAUR",
+      "type": "registry",
+      "sha256": "3e89ac749b122f9dea9cd1b3648acd389b57dbbd053a31dcfa28c3eacd5af952"
+    },
+    "phoenix": {
+      "url": "https://clinicaltrials.gov/study/NCT05021536",
+      "asOf": "2024-08-14",
+      "basis": "Last posted edition. Hash covers the full ClinicalTrials.gov API v2 study JSON.",
+      "accessed": "2026-12-18",
+      "locator": "Registered primary outcome description, 48-week slope. This edition lacks posted tabular results.",
+      "family": "PHOENIX",
+      "type": "registry",
+      "sha256": "a3a9485706a04bcfd9fe2ab22efb7245bdfb585f63feb368a047b8bf2c5b6462"
+    },
+    "slides": {
+      "url": "https://www.amylyx.com/document/results-from-the-global-phase-3-trial-evaluating-sodium-phenylbutyrate-and-ursodoxicoltaurine-in-als.pdf",
+      "asOf": "2026-12-18",
+      "basis": "Access date. File created in June 2024, first posting unverified.",
+      "accessed": "2026-12-18",
+      "locator": "van den Berg et al. Slides 9, 11, 13–14 and 23. Joint model, disposition, estimates, prespecified subgroup forest plot and commercial switches.",
+      "family": "PHOENIX",
+      "type": "PDF",
+      "sha256": "16c6109511201d1482785d2974e149ea3fe8828ede582add7b7036f220f9391b"
+    }
+  },
+  "blocks": [
+    {
+      "name": "Estimand",
+      "sources": [
+        "centaur",
+        "phoenix",
+        "slides"
+      ],
+      "scope": "CENTAUR 24-week slope versus PHOENIX 48-week change. PHOENIX registry uses slope wording. The slides describe a mortality-adjusted mixed-effects model.",
+      "limit": "No proof of an endpoint switch. A longitudinal model could express change through a slope. No extrapolation or assumption that all non-death missingness is addressed."
+    },
+    {
+      "name": "Population",
+      "sources": [
+        "slides"
+      ],
+      "scope": "397 and 267 randomised. The two prespecified strata partition each arm. Overall 57% per arm completed follow-up according to the rounded slide figures.",
+      "limit": "Completion is not the model denominator. The slides describe 50 US participants transitioning to commercial treatment. No causal attribution for attrition."
+    },
+    {
+      "name": "Heterogeneity",
+      "sources": [
+        "slides"
+      ],
+      "scope": "Prespecified grouping, active minus placebo. The displayed point contrasts can be subtracted descriptively.",
+      "limit": "No trial interaction test identified in these sources. Sensitivity bands use printed marginal interval widths and assumed error correlations. They are not a formal subgroup test."
+    }
+  ],
+  "observations": {
+    "registry": {
+      "centaur": {
+        "id": "NCT03127514",
+        "edition": "2024-05-16",
+        "randomised": 137,
+        "slopeWeeks": 24,
+        "analysisN": [
+          87,
+          48
+        ],
+        "slopes": [
+          -1.24,
+          -1.66
+        ]
+      },
+      "phoenix": {
+        "id": "NCT05021536",
+        "edition": "2024-08-14",
+        "randomised": 664,
+        "slopeWeeks": 48,
+        "postedResults": false
+      }
+    },
+    "randomised": 664,
+    "week": 48,
+    "analysis": "mortality-adjusted ITT",
+    "registered": "slope",
+    "reported": "change at week 48",
+    "completion": [
+      57,
+      57
+    ],
+    "all": {
+      "n": [
+        397,
+        267
+      ],
+      "estimate": 0.343,
+      "ci": [
+        -1.22,
+        1.91
+      ]
+    },
+    "like": {
+      "n": [
+        100,
+        68
+      ],
+      "estimate": 2.01,
+      "ci": [
+        -1.31,
+        5.33
+      ]
+    },
+    "other": {
+      "n": [
+        297,
+        199
+      ],
+      "estimate": -0.101,
+      "ci": [
+        -1.87,
+        1.67
+      ]
+    }
+  }
+}
