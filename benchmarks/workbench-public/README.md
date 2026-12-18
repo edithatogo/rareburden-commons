@@ -1,4 +1,13 @@
 # Rare disease evidence and denominators
+
+## Start with local reconciliation
+Run `node benchmarks/workbench-public/reconcile.mjs` from the repository root.
+The default checks public evidence offline. Add `--json` for the source trail.
+[Compare a new question](local/README.md) or inspect [current decisions](local/decisions.json).
+Use Workbench only for a specific scientific uncertainty that could change an interpretation.
+- [x] Add the local checks for the Track 017 methods exercise. Track 016 remains unchanged.
+
+## Earlier exercises
 - [x] Build the public, source-linked methods exercise for Track 017 review.
 Track 016 owner disposition was expired at the baseline check. No readiness change is proposed.
 Older studies are represented by bibliographic metadata and question or outcome classifications.
@@ -9,7 +18,7 @@ The FDA and EMA survival summaries need reconciliation before reuse.
 
 ## Reproduce the checks
 Use Node.js 26.15.0 and run node --test from this directory. No network access is required.
-Use contradictions/data for the newest three pairs. Direct and reviewed entries share an issue ID.
+Use contradictions/data for the earlier three pairs. Direct and reviewed entries share an issue ID.
 References resolve against the union of the two source lists. An addition can require a correction.
 IDs are local to an edition. Multiple sources and reports can describe the same underlying study.
 Earlier inputs, time logs, versions and joint checks are in the pinned [benchmark archive](https://github.com/edithatogo/searchright/tree/705d63e363ff3fa01293da81112730345f1c3641/benchmarks/workbench-public/editions/).

@@ -1,0 +1,47 @@
+{
+  "id": "R-example",
+  "publicOnly": true,
+  "cutoff": "2025-12-31",
+  "sources": [
+    {
+      "id": "initial",
+      "identifier": "33063909",
+      "family": "CENTAUR",
+      "date": "2021-12-31",
+      "locator": "All randomised participants, 35-month cutoff"
+    },
+    {
+      "id": "adjusted",
+      "identifier": "35508892",
+      "family": "CENTAUR",
+      "date": "2022-12-31",
+      "locator": "Results, ITT and on-treatment RPSFTM"
+    }
+  ],
+  "rows": [
+    {
+      "row": "surv0",
+      "ref": "initial",
+      "population": "CENTAUR",
+      "endpoint": "death",
+      "time": "35mo max",
+      "measure": "HR",
+      "analysis": "original ITT",
+      "value": 0.56,
+      "n": 137
+    },
+    {
+      "row": "surv1",
+      "ref": "adjusted",
+      "population": "CENTAUR",
+      "endpoint": "death",
+      "time": "crossover analysis",
+      "measure": "HR",
+      "analysis": "later ITT",
+      "value": 0.57,
+      "n": null
+    }
+  ],
+  "decision": "Separate original assignment, hypothetical uninterrupted exposure and extension participation. PHOENIX supplies a separate randomised comparison. Its reported interval includes both benefit and harm. The conference file date alone cannot establish first publication.",
+  "history": []
+}
