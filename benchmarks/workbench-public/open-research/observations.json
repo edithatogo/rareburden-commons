@@ -1,0 +1,155 @@
+[
+  {
+    "id": "R1",
+    "question": "How much independent infantile SMA survival evidence is present?",
+    "sources": [
+      {
+        "id": "R1-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29091557/",
+        "kind": "trial"
+      },
+      {
+        "id": "R1-2",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33999158/",
+        "kind": "follow-up"
+      },
+      {
+        "id": "R1-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33743238/",
+        "kind": "trial"
+      },
+      {
+        "id": "R1-4",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34536405/",
+        "kind": "trial"
+      },
+      {
+        "id": "R1-5",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25080519/",
+        "kind": "historical cohort"
+      },
+      {
+        "id": "R1-6",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450141/",
+        "kind": "analysis"
+      }
+    ],
+    "outcome": "qualified"
+  },
+  {
+    "id": "R2",
+    "question": "How many independent observations support early treatment in infantile Pompe disease?",
+    "sources": [
+      {
+        "id": "R2-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17151339/",
+        "kind": "trial"
+      },
+      {
+        "id": "R2-2",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19542901/",
+        "kind": "follow-up"
+      },
+      {
+        "id": "R2-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16737883/",
+        "kind": "historical cohort"
+      },
+      {
+        "id": "R2-4",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/761194Orig1s000OtherR.pdf#page=54",
+        "kind": "regulator"
+      },
+      {
+        "id": "R2-5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754091/",
+        "kind": "review"
+      },
+      {
+        "id": "R2-6",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19287243/",
+        "kind": "trial"
+      },
+      {
+        "id": "R2-7",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19948615/",
+        "kind": "historical cohort"
+      },
+      {
+        "id": "R2-8",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19775921/",
+        "kind": "analysis"
+      }
+    ],
+    "outcome": "retained"
+  },
+  {
+    "id": "R3",
+    "question": "Does a long-term walking comparison replicate the randomised eteplirsen contrast?",
+    "sources": [
+      {
+        "id": "R3-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23907995/",
+        "kind": "trial"
+      },
+      {
+        "id": "R3-2",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26573217/",
+        "kind": "follow-up"
+      },
+      {
+        "id": "R3-3",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/206488s027s028s029lbl.pdf#page=10",
+        "kind": "regulator"
+      },
+      {
+        "id": "R3-4",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34120909/",
+        "kind": "trial"
+      },
+      {
+        "id": "R3-5",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34420980/",
+        "kind": "follow-up"
+      }
+    ],
+    "outcome": "corrected"
+  },
+  {
+    "id": "R4",
+    "question": "Can presymptomatic SMA milestone reports support a ranking across products?",
+    "sources": [
+      {
+        "id": "R4-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31704158/",
+        "kind": "trial"
+      },
+      {
+        "id": "R4-2",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37409780/",
+        "kind": "follow-up"
+      },
+      {
+        "id": "R4-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35715566/",
+        "kind": "trial"
+      },
+      {
+        "id": "R4-4",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35715567/",
+        "kind": "trial"
+      },
+      {
+        "id": "R4-5",
+        "url": "https://www.nature.com/articles/s41591-022-01867-3",
+        "kind": "analysis"
+      },
+      {
+        "id": "R4-6",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40802943/",
+        "kind": "trial"
+      }
+    ],
+    "outcome": "qualified"
+  }
+]

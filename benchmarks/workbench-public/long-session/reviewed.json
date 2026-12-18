@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R1.1",
+    "label": "TRAFFIC and TRANSPORT",
+    "pmid": "25981758",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/25981758/"
+  },
+  {
+    "id": "R1.2",
+    "label": "EVOLVE",
+    "pmid": "29099344",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29099344/"
+  },
+  {
+    "id": "R1.3",
+    "label": "EXPAND",
+    "pmid": "29099333",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29099333/"
+  },
+  {
+    "id": "R1.4",
+    "label": "SIMPLIFY",
+    "pmid": "36343646",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/36343646/"
+  },
+  {
+    "id": "R2.1",
+    "label": "ASCEND",
+    "pmid": "24836312",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24836312/"
+  },
+  {
+    "id": "R2.2",
+    "label": "CAPACITY",
+    "pmid": "21571362",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21571362/"
+  },
+  {
+    "id": "R2.3",
+    "label": "INPULSIS",
+    "pmid": "24836310",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24836310/"
+  },
+  {
+    "id": "R2.4",
+    "label": "INBUILD",
+    "pmid": "31566307",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/31566307/"
+  },
+  {
+    "id": "R3.1",
+    "label": "FAST-1 and FAST-2",
+    "pmid": "20818888",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/20818888/"
+  },
+  {
+    "id": "R3.2",
+    "label": "FAST-3",
+    "pmid": "22123383",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/22123383/"
+  },
+  {
+    "id": "R3.3",
+    "label": "COMPACT",
+    "pmid": "28328347",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/28328347/"
+  },
+  {
+    "id": "R3.4",
+    "label": "VANGUARD",
+    "pmid": "36868261",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/36868261/"
+  },
+  {
+    "id": "R4.1",
+    "label": "REGAIN",
+    "pmid": "29066163",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29066163/"
+  },
+  {
+    "id": "R4.2",
+    "label": "ADAPT",
+    "pmid": "34146511",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/34146511/"
+  },
+  {
+    "id": "R4.3",
+    "label": "CHAMPION MG",
+    "pmid": "38319212",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38319212/"
+  },
+  {
+    "id": "R4.4",
+    "label": "MycarinG",
+    "pmid": "37059507",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/37059507/"
+  },
+  {
+    "id": "R5.1",
+    "label": "A-LONG",
+    "pmid": "24227821",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24227821/"
+  },
+  {
+    "id": "R5.2",
+    "label": "B-LONG",
+    "pmid": "24304002",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/24304002/"
+  },
+  {
+    "id": "R5.3",
+    "label": "XTEND-1",
+    "pmid": "36720133",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/36720133/"
+  },
+  {
+    "id": "R5.4",
+    "label": "ATLAS-INH",
+    "pmid": "37003287",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/37003287/"
+  }
+]

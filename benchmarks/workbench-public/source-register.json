@@ -1,0 +1,1018 @@
+[
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R1.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16291984/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R1.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19470885/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R1.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23883378/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R1.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23883377/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R2.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29972757/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R2.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35875890/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R2.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38197816/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R2.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39213194/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R3.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27509102/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R3.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27834756/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R3.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25688781/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R3.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25819691/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R4.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27959701/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R4.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31199090/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R4.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30021096/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R4.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26670617/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R5.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33730455/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R5.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38477987/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R5.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16990386/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "R",
+    "case": "R5.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30510080/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R1.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25981758/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R1.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29099344/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R1.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29099333/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R1.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36343646/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R2.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24836312/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R2.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21571362/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R2.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24836310/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R2.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31566307/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R3.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20818888/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R3.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22123383/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R3.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28328347/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R3.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36868261/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R4.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29066163/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R4.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34146511/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R4.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38319212/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R4.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37059507/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R5.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24227821/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R5.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24304002/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R5.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36720133/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "R",
+    "case": "R5.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37003287/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R1-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29091557/",
+    "locator": "START results at August 2017 cut"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R1-2",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33999158/",
+    "locator": "START extension results at June 2020 cut"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R1-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33743238/",
+    "locator": "STR1VE US, methods and findings"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R1-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34536405/",
+    "locator": "STR1VE EU methods and findings"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R1-5",
+    "role": "historical cohort",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25080519/",
+    "locator": "PNCR original observational results"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R1-6",
+    "role": "analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450141/",
+    "locator": "Pooled analysis, statistical analysis, natural history comparison and Table 1"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17151339/",
+    "locator": "Kishnani pivotal results"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-2",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19542901/",
+    "locator": "Extension abstract"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-3",
+    "role": "historical cohort",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16737883/",
+    "locator": "Original natural history, design and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-4",
+    "role": "regulator",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/761194Orig1s000OtherR.pdf#page=54",
+    "locator": "FDA historical Myozyme summary"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-5",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2754091/",
+    "locator": "Clinical trials, 61 controls"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-6",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19287243/",
+    "locator": "Nicolino results"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-7",
+    "role": "historical cohort",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19948615/",
+    "locator": "Taiwan screening results"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R2-8",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19775921/",
+    "locator": "CRIM retrospective sample"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R3-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23907995/",
+    "locator": "Study 201 methods"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R3-2",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26573217/",
+    "locator": "Three-year 6-minute walk comparison"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R3-3",
+    "role": "regulator",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/206488s027s028s029lbl.pdf#page=10",
+    "locator": "Clinical studies 1 and 2"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R3-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34120909/",
+    "locator": "PROMOVI results and post hoc comparison"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R3-5",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34420980/",
+    "locator": "Long-term combined analysis"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R4-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31704158/",
+    "locator": "NURTURE interim"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R4-2",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37409780/",
+    "locator": "NURTURE five-year data"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R4-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35715566/",
+    "locator": "SPR1NT two-copy"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R4-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35715567/",
+    "locator": "SPR1NT three-copy"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R4-5",
+    "role": "analysis",
+    "url": "https://www.nature.com/articles/s41591-022-01867-3",
+    "locator": "SPR1NT three-copy discussion, same publication"
+  },
+  {
+    "edition": "open-research",
+    "project": "R",
+    "case": "R4-6",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40802943/",
+    "locator": "RAINBOWFISH results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R5-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31269546/",
+    "locator": "Dose-finding methods"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R5-2",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32891212/",
+    "locator": "Phase 3 findings"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R5-3",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34341520/",
+    "locator": "Open-label extension results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R5-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37984383/",
+    "locator": "3–59 month trial findings"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R5-5",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39740666/",
+    "locator": "Growth extension and CLARITY reference"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R5-6",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39305160/",
+    "locator": "Quality-of-life study methods and findings"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R6-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29688815/",
+    "locator": "Pivotal results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R6-2",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38101904/",
+    "locator": "Extension findings"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R6-3",
+    "role": "observational",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40162009/",
+    "locator": "Real-world study results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R6-4",
+    "role": "observational",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30119717/",
+    "locator": "Natural history findings"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R6-5",
+    "role": "document",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761052s016lbl.pdf#page=16",
+    "locator": "FDA label, clinical studies"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R7-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31862249/",
+    "locator": "Study 1 results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R7-2",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31790543/",
+    "locator": "Stiripentol-inclusive results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R7-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37543865/",
+    "locator": "Study 3 results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R7-4",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40072476/",
+    "locator": "Extension, design and safety population"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R7-5",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35640431/",
+    "locator": "Serial echo results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R7-6",
+    "role": "document",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10310619/",
+    "locator": "Review, trial design"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R8-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30726693/",
+    "locator": "Phase 1 results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R8-2",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39363243/",
+    "locator": "Early-phase extension"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R8-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32521132/",
+    "locator": "Phase 3 results"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R8-4",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34717041/",
+    "locator": "24-month interim extension"
+  },
+  {
+    "edition": "batched",
+    "project": "R",
+    "case": "R8-5",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37479139/",
+    "locator": "Final 36-month report"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R1",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29947083/",
+    "locator": "Week 24 results, hierarchy and baseline fracture healing"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R2",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34548383/",
+    "locator": "Methods, treatment switch after week 24 and longitudinal findings"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R3",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31104833/",
+    "locator": "Primary radiographic comparison at week 40, 61 randomised"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R4",
+    "role": "direct",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8064984/",
+    "locator": "PROMIS pain interference, figure 2a and baseline distribution"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R5",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35533340/",
+    "locator": "Results for children below five and aged five to twelve"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R6",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31369697/",
+    "locator": "Week 48 paired biopsy results"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R7",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35927518/",
+    "locator": "Fourteen subgroup definitions and interaction results"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R8",
+    "role": "review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41035763/",
+    "locator": "Results on new nephrocalcinosis, calcium excretion and hormone changes"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R9",
+    "role": "review",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK612742/",
+    "locator": "Matched Disease Monitoring Program results, exposure timing and year-one outcomes"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R10",
+    "role": "review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40314226/",
+    "locator": "Year-one weighted adult comparison of 65 initiators and 74 conventional therapy participants"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R11",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9664523/",
+    "locator": "Rates per month and regression adjusted for sex and age at starting treatment"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R12",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9980374/",
+    "locator": "CL303 subset, treatment during gap and entry phosphate"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R13",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11425691/",
+    "locator": "Methods and patient disposition, initial trial or programme enrolment"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R14",
+    "role": "review",
+    "url": "https://academic.oup.com/jbmr/article/40/12/1332/8161541",
+    "locator": "Treatment before programme entry, leg alignment and surgical exclusions"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R15",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446407/",
+    "locator": "Figure 1, available-case phosphate values, opioid and analgesic use"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R16",
+    "role": "review",
+    "url": "https://www.nice.org.uk/guidance/ta993/documents/674#page=16",
+    "locator": "Committee discussion of UCLH early access and modelled excess mortality"
+  },
+  {
+    "edition": "exploratory",
+    "project": "R",
+    "case": "R17",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282253/",
+    "locator": "Dental adverse events by age and treatment"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R1",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24795390/",
+    "locator": "Gordon 2014 survival analysis"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R2",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29710166/",
+    "locator": "Gordon 2018 primary and combined analyses"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R3",
+    "role": "direct",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2020/213969Orig1s000IntegratedR.pdf",
+    "locator": "FDA integrated review, survival follow-up"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R4",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27400896/",
+    "locator": "Combination therapy trial, 2016"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R5",
+    "role": "review",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213969s000lbl.pdf",
+    "locator": "FDA 2020 label, survival table"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R6",
+    "role": "review",
+    "url": "https://www.ema.europa.eu/en/documents/overview/zokinvy-epar-medicine-overview_en.pdf",
+    "locator": "EMA 2022 medicine overview, benefits and uncertainty"
+  },
+  {
+    "edition": "contradictions",
+    "project": "R",
+    "case": "R7",
+    "role": "review",
+    "url": "https://jamanetwork.com/journals/jama/fullarticle/2679278",
+    "locator": "Gordon 2018, figure for trial 2"
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R1W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29066163/",
+    "locator": "Safety and efficacy of eculizumab in anti-acetylcholine receptor antibody-positive refractory generalised myasthenia gravis (REGAIN): a phase 3, randomised, double-blind, placebo-controlled, multicentre study."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R1W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34146511/",
+    "locator": "Safety, efficacy, and tolerability of efgartigimod in patients with generalised myasthenia gravis (ADAPT): a multicentre, randomised, placebo-controlled, phase 3 trial."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R1D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31050279/",
+    "locator": "Eculizumab in Aquaporin-4-Positive Neuromyelitis Optica Spectrum Disorder."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R1D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31495497/",
+    "locator": "Inebilizumab for the treatment of neuromyelitis optica spectrum disorder (N-MOmentum): a double-blind, randomised placebo-controlled phase 2/3 trial."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R2W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/",
+    "locator": "Macitentan and morbidity and mortality in pulmonary arterial hypertension."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R2W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/",
+    "locator": "Selexipag for the Treatment of Pulmonary Arterial Hypertension."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R2D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36877098/",
+    "locator": "Phase 3 Trial of Sotatercept for Treatment of Pulmonary Arterial Hypertension."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R2D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40167274/",
+    "locator": "Sotatercept in Patients with Pulmonary Arterial Hypertension at High Risk for Death."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R3W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30480729/",
+    "locator": "Effect of Lanadelumab Compared With Placebo on Prevention of Hereditary Angioedema Attacks: A Randomized Clinical Trial."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R3W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33098856/",
+    "locator": "Oral once-daily berotralstat for the prevention of hereditary angioedema attacks: A randomized, double-blind, placebo-controlled phase 3 trial."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R3D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28691557/",
+    "locator": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R3D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30157389/",
+    "locator": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R4W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33068037/",
+    "locator": "Safety and Efficacy of Omaveloxolone in Friedreich Ataxia (MOXIe Study)."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R4W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20697044/",
+    "locator": "A phase 3, double-blind, placebo-controlled trial of idebenone in friedreich ataxia."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R4D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23158522/",
+    "locator": "Efficacy and safety of everolimus for subependymal giant cell astrocytomas associated with tuberous sclerosis complex (EXIST-1): a multicentre, randomised, placebo-controlled phase 3 trial."
+  },
+  {
+    "edition": "independent",
+    "project": "R",
+    "case": "R4D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23312829/",
+    "locator": "Everolimus for angiomyolipoma associated with tuberous sclerosis complex or sporadic lymphangioleiomyomatosis (EXIST-2): a multicentre, randomised, double-blind, placebo-controlled trial."
+  }
+]
