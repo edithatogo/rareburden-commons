@@ -1,0 +1,54 @@
+[
+  {
+    "id": "R1W",
+    "topic": "Myasthenia",
+    "studies": "REGAIN eculizumab, ADAPT efgartigimod",
+    "question": "Can the primary analyses support ranking benefit in antibody-positive generalised myasthenia?",
+    "disposition": "qualified"
+  },
+  {
+    "id": "R1D",
+    "topic": "Complement inhibition",
+    "studies": "PREVENT eculizumab, N-MOmentum inebilizumab",
+    "question": "Can NMOSD relapse prevention be ranked across antibody groups and background therapy?"
+  },
+  {
+    "id": "R2W",
+    "topic": "Pulmonary hypertension",
+    "studies": "SERAPHIN macitentan, GRIPHON selexipag",
+    "question": "Do morbidity composites establish a survival advantage in pulmonary arterial hypertension?",
+    "disposition": "retained"
+  },
+  {
+    "id": "R2D",
+    "topic": "Pulmonary vascular disease",
+    "studies": "STELLAR sotatercept, ZENITH sotatercept",
+    "question": "Does a functional endpoint predict serious events across risk strata?"
+  },
+  {
+    "id": "R3W",
+    "topic": "Inherited angioedema",
+    "studies": "HELP lanadelumab, APeX-2 berotralstat",
+    "question": "Can hereditary angioedema prophylaxis be ranked by absolute attacks across regimens and placebo groups?",
+    "disposition": "retained"
+  },
+  {
+    "id": "R3D",
+    "topic": "Haemophilia",
+    "studies": "HAVEN 1, HAVEN 3",
+    "question": "Do emicizumab bleed-rate reductions establish comparative benefit against factor prophylaxis across inhibitor status?"
+  },
+  {
+    "id": "R4W",
+    "topic": "Progressive ataxia",
+    "studies": "MOXIe part 2 omaveloxolone, phase 3 IONIA idebenone (Lynch)",
+    "question": "Do different scales and analysis sets permit a comparative disease-modification claim in Friedreich ataxia?",
+    "disposition": "retained"
+  },
+  {
+    "id": "R4D",
+    "topic": "Tuberous sclerosis",
+    "studies": "EXIST-1, EXIST-2 everolimus",
+    "question": "Can distinct lesion-response trials establish neurological or renal function benefit?"
+  }
+]

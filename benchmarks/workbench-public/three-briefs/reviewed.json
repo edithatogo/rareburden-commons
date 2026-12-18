@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R1.1",
+    "label": "SUPER-1",
+    "pmid": "16291984",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16291984/"
+  },
+  {
+    "id": "R1.2",
+    "label": "PHIRST",
+    "pmid": "19470885",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/19470885/"
+  },
+  {
+    "id": "R1.3",
+    "label": "PATENT-1",
+    "pmid": "23883378",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23883378/"
+  },
+  {
+    "id": "R1.4",
+    "label": "CHEST-1",
+    "pmid": "23883377",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23883377/"
+  },
+  {
+    "id": "R2.1",
+    "label": "NEURO-TTR",
+    "pmid": "29972757",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/29972757/"
+  },
+  {
+    "id": "R2.2",
+    "label": "HELIOS-A",
+    "pmid": "35875890",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/35875890/"
+  },
+  {
+    "id": "R2.3",
+    "label": "ATTRibute-CM",
+    "pmid": "38197816",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38197816/"
+  },
+  {
+    "id": "R2.4",
+    "label": "HELIOS-B",
+    "pmid": "39213194",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/39213194/"
+  },
+  {
+    "id": "R3.1",
+    "label": "FACETS",
+    "pmid": "27509102",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/27509102/"
+  },
+  {
+    "id": "R3.2",
+    "label": "ATTRACT",
+    "pmid": "27834756",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/27834756/"
+  },
+  {
+    "id": "R3.3",
+    "label": "ENGAGE",
+    "pmid": "25688781",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/25688781/"
+  },
+  {
+    "id": "R3.4",
+    "label": "ENCORE",
+    "pmid": "25819691",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/25819691/"
+  },
+  {
+    "id": "R4.1",
+    "label": "SUSTAIN",
+    "pmid": "27959701",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/27959701/"
+  },
+  {
+    "id": "R4.2",
+    "label": "HOPE",
+    "pmid": "31199090",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/31199090/"
+  },
+  {
+    "id": "R4.3",
+    "label": "Niihara L-glutamine",
+    "pmid": "30021096",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/30021096/"
+  },
+  {
+    "id": "R4.4",
+    "label": "TWiTCH",
+    "pmid": "26670617",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26670617/"
+  },
+  {
+    "id": "R5.1",
+    "label": "PEGASUS",
+    "pmid": "33730455",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33730455/"
+  },
+  {
+    "id": "R5.2",
+    "label": "APPLY-PNH and APPOINT-PNH",
+    "pmid": "38477987",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/38477987/"
+  },
+  {
+    "id": "R5.3",
+    "label": "TRIUMPH",
+    "pmid": "16990386",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16990386/"
+  },
+  {
+    "id": "R5.4",
+    "label": "Ravulizumab Study 301",
+    "pmid": "30510080",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/30510080/"
+  }
+]
