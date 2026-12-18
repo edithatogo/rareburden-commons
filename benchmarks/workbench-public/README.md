@@ -7,6 +7,12 @@ The default checks public evidence offline. Add `--json` for the source trail.
 Use Workbench only for a specific scientific uncertainty that could change an interpretation.
 - [x] Add the local checks for the Track 017 methods exercise. Track 016 remains unchanged.
 
+## Current public follow-up
+Use `--question R4 --json` for the [follow-up evidence](selective/record.json).
+- [x] Check the PHOENIX strata and mortality-adjusted analysis for the Track 017 exercise.
+The default text shows this case first. JSON keeps the newer review in `current` and
+preserves the historical array. See [verification](selective/README.md).
+
 ## Earlier exercises
 - [x] Build the public, source-linked methods exercise for Track 017 review.
 Track 016 owner disposition was expired at the baseline check. No readiness change is proposed.
