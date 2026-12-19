@@ -11,6 +11,27 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts.historical_validation_artifacts import (
+        OPERATIONS_COMMIT,
+        OPERATIONS_RECORD,
+        OPERATIONS_TREE,
+        SBOM_PATH,
+        SBOM_SHA256,
+        HistoricalArtifactError,
+        read_historical_sbom,
+    )
+except ModuleNotFoundError:  # Direct script execution has scripts/ on sys.path.
+    from historical_validation_artifacts import (
+        OPERATIONS_COMMIT,
+        OPERATIONS_RECORD,
+        OPERATIONS_TREE,
+        SBOM_PATH,
+        SBOM_SHA256,
+        HistoricalArtifactError,
+        read_historical_sbom,
+    )
+
 
 class OperationsEvidenceError(ValueError):
     """Raised when bounded operations evidence is incomplete or overclaims authority."""
@@ -113,10 +134,29 @@ def validate_bounded_operations(payload: dict[str, Any], root: Path) -> dict[str
         digest = item.get("sha256")
         if not isinstance(digest, str) or _SHA256.fullmatch(digest) is None:
             raise OperationsEvidenceError(f"invalid evidence digest: {relative}")
-        path = root / relative
-        if not path.is_file() or _sha256(path) != digest:
-            raise OperationsEvidenceError(f"evidence hash mismatch: {relative}")
         kind = item.get("kind")
+        if kind == "cyclonedx_sbom" or relative.as_posix() == SBOM_PATH:
+            if (
+                kind != "cyclonedx_sbom"
+                or relative.as_posix() != SBOM_PATH
+                or digest != SBOM_SHA256
+                or commit != OPERATIONS_COMMIT
+                or tree != OPERATIONS_TREE
+            ):
+                raise OperationsEvidenceError("historical SBOM evidence binding mismatch")
+            try:
+                read_historical_sbom(
+                    root,
+                    record_path=OPERATIONS_RECORD,
+                    logical_path=relative.as_posix(),
+                    expected_sha256=digest,
+                )
+            except HistoricalArtifactError as exc:
+                raise OperationsEvidenceError(str(exc)) from exc
+        else:
+            path = root / relative
+            if not path.is_file() or _sha256(path) != digest:
+                raise OperationsEvidenceError(f"evidence hash mismatch: {relative}")
         if not isinstance(kind, str) or kind in kinds:
             raise OperationsEvidenceError("evidence kinds must be nonempty and unique")
         kinds.add(kind)
