@@ -5,13 +5,15 @@
 > evidence is allowed and labelled; security/operator review is agent-panel and
 > owner-operated. Recovery procedures do not create a backup owner.
 
-> **Status scope (2026-08-31):** checked tasks record bounded repository-local
-> preparation only. Unstarted qualifying gates remain pending, not in progress.
-> Track 016 remains **Planned** with hardening not activated. Candidate-bound
-> agent-panel security challenge, owner-operated recovery evidence, Tracks
-> 004/014 completion and the owner's release decision remain required.
-> Historical independent-receipt language below is retained as history, not
-> an additional-person requirement; ADR-0009 governs prospective review.
+> **Current status scope (2026-12-20):** checked tasks record bounded
+> repository preparation and engineering. Track 016 remains **Blocked** for
+> applicable operations and release acceptance. Current review follows
+> ADR-0009, ADR-0011 and the accepted 8 September single-person operating model:
+> agent panels advise and `edithatogo` is the sole accountable human. Historical
+> independent-receipt and backup-owner language below describes earlier
+> records; it does not appoint another owner or require an additional person
+> for bounded repository work. Independent, custodian, production and external
+> claims still require their own evidence whenever those claims are made.
 
 ## Phase 1 — Threat model and support scope
 
@@ -460,3 +462,30 @@ PR #391 receives the follow-up through normal protected checks. Central issue
 #378–382 are already closed and have receiving evidence linking to the merged
 #383. No current lock substitution, advisory suppression, expired acceptance
 renewal or production/release authority is introduced by this repair.
+
+## Operations and release followthrough — 2026-12-20
+
+This work addresses issues #15 and #260 after repository-standards #60 closed.
+The implementation and scope are recorded in
+`docs/track-016-release-controls-followthrough-2026-12-20.md`.
+
+- [x] Add an exact-candidate authorization check before privileged release jobs
+  and before publishing; bind a later protected-main decision to the frozen
+  tag, commit, tree, evidence and artifacts without circular hashes.
+- [x] Make release publication refuse existing releases, retaining original
+  assets without deletion or replacement.
+- [x] Introduce current versioned readiness for the accepted sole-owner model,
+  preserving the historical August envelope and expired disposition.
+- [x] Implement an executing Git-bundle and source-archive recovery check, with
+  observed file inventories, offline validation, corruption rejection and an
+  explicit boundary for uninitialized plugin payloads.
+- [x] Correct the operations and release metadata audits to report the inspected
+  source and dated evidence separately; a metadata check does not execute builds
+  or confer owner acceptance.
+
+Current-head local and hosted qualification, and an actual recovery exercise,
+are receiving conditions reported in the linked PR and issues. The current
+version remains 0.3.0rc2; its published tag and assets are immutable. A new
+versioned candidate, exact qualification, advisory review and attributable owner
+release decision remain separate requirements. No production, controlled-data,
+empirical or independent-human acceptance is created by these source repairs.

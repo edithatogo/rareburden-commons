@@ -285,3 +285,65 @@ current input bindings, package-size and reproducibility limits, types, lint,
 links and safety checks passed. These local results and native scans establish
 the prepared source; the final published head still requires its ordinary
 hosted receiving checks and subsequent default-branch remeasurement.
+
+
+## Operations and release control review — 2026-12-20
+
+**Disposition:** repository engineering implemented; Track 016 remains blocked.
+
+The new release preflight has contents-read permission and gates the privileged
+job. It binds a later protected-main decision to the exact earlier candidate,
+canonical tag, tree, lock, evidence and artifact digests. Fresh main checks and
+the original decision digest prevent changed or revoked authority from being
+silently reused during a run. The workflow stages artifacts outside the checkout,
+refuses an existing release and has no asset deletion or replacement path. A
+missing or expired owner publication decision still blocks publication. This
+change does not supply such a decision or authenticate a human signature.
+
+The current version 2 readiness envelope implements the accepted sole-owner
+continuity policy, with protected changes, production and release frozen during
+owner unavailability or credential compromise. Historical August readiness and
+owner disposition bytes remain pinned and unchanged. Current validation rejects
+a downgrade to the historical contract, false independent-review claims and
+production or release authority. Technical recovery evidence can be recorded
+without satisfying those decisions.
+
+The recovery runner executes Git-bundle and source-archive restoration, checks
+all regular tracked bytes and modes, and runs offline programme validation in
+both restored trees. It records actual commands, timings, inventories and
+failure outputs. Its bounded archive handling rejects missing, extra, changed
+and unsupported members. The existing Conductor gitlink is explicitly metadata
+only; no external plugin payload is acquired or claimed recovered.
+
+The operations/release audit scripts now identify the observed checkout or
+source archive and distinguish dated receipts from current execution. They no
+longer report a fixed September candidate or claim newly executed builds.
+Review found and corrected a direct-execution import regression: both audit
+CLIs now work from an unrelated directory without PYTHONPATH.
+
+Sixty focused release-authorization/identity/attestation tests passed. The
+current and historical readiness suites plus the initial audit suite passed 85
+tests. Recovery's 30 fixture tests passed, and all seven final audit tests passed.
+Ruff and workflow-policy checks passed; an offline strict Zizmor review reported
+zero findings. These are advisory agent technical checks, not independent human
+review or an owner's exact-candidate release disposition.
+
+The full local harness, actual recovery on the committed engineering candidate,
+and required hosted receiving checks are recorded in the change's PR and linked
+issues. Their future outcomes are not asserted here. The current application
+lock, all 148 approved current inputs, seven approved artifacts and retained
+historical evidence remain qualification-bound. The published 0.3.0rc2 identity
+is unchanged; any future release requires a new qualified versioned candidate
+and an attributable owner publication decision.
+
+
+The first aggregate run passed 2,430 tests and failed four historical v1-index
+checks because the corrected current V1-SUS-01 text changed a contract bound by
+the August index. The original source was recovered from that index's recorded
+candidate, preserving its SHA-256 and Git blob identity. The repair restricts
+historical substitution to the unchanged original index, requires the portable
+proof, and separately binds the current revised contract in v2 governance. The
+historical index and all its remaining evidence bindings retain their bytes;
+this is neither a regenerated historical receipt nor a current-policy bypass.
+The failed run and subsequent receiving checks are retained with the change's
+evidence packet.

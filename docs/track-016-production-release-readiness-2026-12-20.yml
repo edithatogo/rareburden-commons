@@ -1,0 +1,142 @@
+schema_version: "2.0.0"
+readiness_id: "track-016-sole-owner-preparation-2026-12-20"
+track: "016-security-reliability-operations"
+status: "blocked"
+prepared_at: "2026-12-20"
+scope: "reversible repository-owned synthetic/public preparation and security engineering"
+
+governance:
+  sole_accountable_human: "edithatogo"
+  repository_panel_output: "simulated_role_separated_advisory_panel"
+  agent_recommendation_is_approval: false
+  owner_disposition: "owner_operated_not_independent_review"
+  second_human_repository_approval_required: false
+  production_operations: "disabled"
+  release_runtime: "python3.13"
+
+governance_bindings:
+  - path: "docs/decisions/ADR-0009-agent-panel-owner-governance.md"
+    sha256: "74ce4e9c51e6d0308242d3f3ccd8f59bfbb973ab78ce97c3b741e7f7796bc211"
+  - path: "docs/decisions/ADR-0011-single-accountable-human-enforcement.md"
+    sha256: "f5382f614b7bcc865257c4e0accdb2f66dfe652c76226094bb6440d3b602cb32"
+  - path: "docs/decisions/2026-09-08-single-person-repository-operating-model.yml"
+    sha256: "b33bbade3e70bbb72b18704d716275e2bdf805784e80ea43f701870259557e9c"
+  - path: "docs/single-owner-agent-governance.yml"
+    sha256: "2f4c4d218e5e24ebf17606c323608438817fb1fdb967c19ceb64698e5b54650b"
+  - path: "docs/v1-acceptance-criteria.md"
+    sha256: "558c730c4e7fd0a39c1160c054fa99dba6d5a582acfcc4105b6fa1aa4115d9b5"
+
+# These are the received historical bytes, including the correction that kept
+# the expired August disposition pending. They confer no current acceptance.
+historical_bindings:
+  - path: "docs/track-016-production-release-readiness-2026-08-21.yml"
+    sha256: "4adcc1dc4d07745341d1b0197318f75fee9121bf53f6be3b324c2fd94678e5f3"
+  - path: "docs/decisions/2026-08-21-track-016-owner-exact-candidate-disposition.md"
+    sha256: "febff28e33d111babd670b4253ff7f1ac21133fd580024ca9f5da96e9f5d792b"
+  - path: "docs/track-016-owner-operated-exercise-receipt-2026-08-16.json"
+    sha256: "b31435c60e2e3986eb1befaf33d2682fe9747e09ee416e423f7e62f754b95c58"
+  - path: "manifests/operations/track-016-bounded-operations-2026-08-16.json"
+    sha256: "e36ed4a3d91a8f4fbcbf1dc592f0e5e7e929a6dd5b85c9e0fed3170258823dde"
+
+candidate_input:
+  commit: "eaf0e416a852b45475bdbe44995320b94a30c3cd"
+  tree: "3253d5bf2e84702619bf1ea5cc4518c4b89f5e94"
+  exact_release_candidate: false
+  purpose: "received technical preparation baseline; no current candidate acceptance"
+  evidence:
+    - path: "uv.lock"
+      sha256: "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45"
+    - path: "rareburden.cdx.json"
+      sha256: "2084fa41d907fc715dc62a27a679f029d159a1c3ecc823702f52e90c4b39156e"
+    - path: "docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json"
+      sha256: "820bcdfbb14b713cd7ddfdbe2f5a2ad22dd823bc3b246e93058e5a4e792f659d"
+
+continuity:
+  accountable_owner: "edithatogo"
+  backup_owner_or_co_maintainer: "none"
+  recovery_material_confers_authority: false
+  owner_unavailable_action: "freeze_protected_changes_production_and_release"
+  credential_compromise_action: "freeze_protected_changes_production_and_release"
+  future_human_role_requires_dated_governance_transition: true
+  recovery_scope: "repository_owned_synthetic_offline_only"
+  owner_acceptance: "pending"
+
+# A later executed, exact-candidate receipt may be recorded without accepting
+# its candidate or satisfying the owner, production, or release gates below.
+technical_recovery_evidence:
+  state: "pending"
+  scope: "offline_repository_recovery"
+  receipt_locator: null
+  receipt_sha256: null
+  candidate_commit: null
+  candidate_tree: null
+
+production_operations_gate:
+  state: "pending"
+  required_controls:
+    support_and_security_fix_policy: "prepared_not_activated"
+    deployment_and_runbook: "prepared_not_exercised_in_production"
+    monitoring_and_incident_response: "synthetic_only"
+    backup_restore_and_rollback: "synthetic_only"
+    access_and_retention: "synthetic_public_scope_only"
+    capacity_and_resource_budget: "synthetic_only"
+    production_environment_receipt: null
+  blocked_by_tracks:
+    - "004-federated-node-runner"
+    - "014-atlas-api-release"
+
+qualifying_reviews:
+  agent_panel:
+    state: "pending"
+    receipt_locator: null
+    advisory_only: true
+    independent_human_review: false
+  independent_operator:
+    state: "not_claimed"
+    receipt_locator: null
+  independent_security:
+    state: "not_claimed"
+    receipt_locator: null
+
+external_fact_boundaries:
+  third_party_rights: "scope_matched_evidence_required_when_applicable"
+  custodian_environment: "approved_environment_evidence_required_when_applicable"
+  independent_human_claims: "attributable_independent_evidence_required"
+  owner_or_agent_may_substitute_for_external_facts: false
+
+exact_candidate_owner_disposition:
+  state: "pending"
+  authority_model: "owner_operated_not_independent_review"
+  receipt_locator: null
+  exact_candidate_commit: null
+  exact_candidate_tree: null
+  expires_at: null
+
+previous_owner_disposition:
+  state: "expired"
+  receipt_locator: "docs/decisions/2026-08-21-track-016-owner-exact-candidate-disposition.md"
+  exact_candidate_commit: "fb4a0443fa207e13d15fbf326d46bf5df56f0ab5"
+  exact_candidate_tree: "7694ec20137fbac76ebf2a72df863f244caeafb8"
+  expires_at: "2026-09-20T00:00:00+10:00"
+  current_acceptance: false
+
+release_authority:
+  state: "pending"
+  accountable_owner: "edithatogo"
+  receipt_locator: null
+  exact_candidate_commit: null
+  exact_candidate_tree: null
+
+claims:
+  backup_owner_handoff_complete: false
+  production_operations_enabled: false
+  independent_operator_review_complete: false
+  independent_security_review_complete: false
+  exact_candidate_owner_disposed: false
+  release_authorized: false
+  stable_release: false
+  track_complete: false
+  controlled_data_activation: false
+  empirical_activation: false
+  public_aggregate_execution: false
+  publication_authority: false

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate complete criterion indexing without inferring stable acceptance."""
+"""Validate the original historical index without inferring current acceptance."""
 
 from __future__ import annotations
 
@@ -9,6 +9,23 @@ import json
 import re
 from pathlib import Path
 from typing import Any
+
+try:
+    from scripts.historical_validation_artifacts import (
+        V1_CONTRACT_PATH,
+        V1_CONTRACT_SHA256,
+        HistoricalArtifactError,
+        read_historical_v1_contract,
+        read_historical_v1_index,
+    )
+except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
+    from historical_validation_artifacts import (
+        V1_CONTRACT_PATH,
+        V1_CONTRACT_SHA256,
+        HistoricalArtifactError,
+        read_historical_v1_contract,
+        read_historical_v1_index,
+    )
 
 
 class V1EvidenceIndexError(ValueError):
@@ -25,11 +42,18 @@ def _sha256(path: Path) -> str:
 
 def validate_v1_index(index: dict[str, Any], root: Path) -> dict[str, Any]:
     contract = Path(str(index.get("acceptance_contract", "")))
-    if contract.is_absolute() or ".." in contract.parts or not (root / contract).is_file():
+    if contract.is_absolute() or ".." in contract.parts:
         raise V1EvidenceIndexError("acceptance contract path is unsafe or missing")
+    try:
+        original = json.loads(read_historical_v1_index(root))
+        contract_bytes = read_historical_v1_contract(
+            root, logical_path=contract.as_posix(), expected_sha256=V1_CONTRACT_SHA256
+        )
+    except HistoricalArtifactError as exc:
+        raise V1EvidenceIndexError(str(exc)) from exc
     contract_ids = re.findall(
         r"^\| (V1-[A-Z]+-\d+) \|",
-        (root / contract).read_text(encoding="utf-8"),
+        contract_bytes.decode("utf-8"),
         re.MULTILINE,
     )
     indexed_ids = [
@@ -51,9 +75,6 @@ def validate_v1_index(index: dict[str, Any], root: Path) -> dict[str, Any]:
         relative = Path(str(binding.get("artifact", "")))
         if relative.is_absolute() or ".." in relative.parts:
             raise V1EvidenceIndexError(f"unsafe evidence path: {relative}")
-        artifact = root / relative
-        if not artifact.is_file() or _sha256(artifact) != binding.get("sha256"):
-            raise V1EvidenceIndexError(f"evidence hash mismatch: {relative}")
         bound_paths.add(relative.as_posix())
     for group in index.get("criterion_groups", []):
         if not group.get("evidence") or not group.get("gap"):
@@ -73,7 +94,22 @@ def validate_v1_index(index: dict[str, Any], root: Path) -> dict[str, Any]:
     }
     if set(index.get("pending_release_actions", [])) != required_pending:
         raise V1EvidenceIndexError("all remaining release actions must stay explicit")
+    # Preserve useful structural failures above, then require the entire supplied
+    # record to be the original before accepting any historical substitution.
+    if json.dumps(index, sort_keys=True, allow_nan=False) != json.dumps(original, sort_keys=True):
+        raise V1EvidenceIndexError("historical index must retain its original complete record")
+    for binding in index["evidence_bindings"]:
+        relative = Path(binding["artifact"])
+        if relative.as_posix() == V1_CONTRACT_PATH:
+            observed = hashlib.sha256(contract_bytes).hexdigest()
+        else:
+            artifact = root / relative
+            observed = _sha256(artifact) if artifact.is_file() else None
+        if observed != binding.get("sha256"):
+            raise V1EvidenceIndexError(f"evidence hash mismatch: {relative}")
     return {
+        "scope": "historical_criterion_index",
+        "current_acceptance_contract_validated": False,
         "criterion_count": len(contract_ids),
         "group_count": len(index["criterion_groups"]),
         "index_complete": True,
