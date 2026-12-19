@@ -226,3 +226,16 @@ numerical artifacts, rewritten historical records and added unqualified source
 files. The full integrated and hosted results are receiving evidence in PR #383;
 this record does not assert a future protected merge or a future Scorecard result.
 Track 016 remains blocked for the separate operations and release requirements.
+
+## Squash-merge provenance review — 2026-12-19
+
+The repository's squash-only merge policy and automatic branch deletion made
+the approved source commit unavailable to fresh main-only clones after #383.
+This was reproduced directly and also appeared in the default-branch CI logs.
+The follow-up retains the exact raw source commit payload, verifies its SHA-256,
+recomputes its approved Git object ID and checks its tree. It does not import
+the object, fetch history over the network or substitute a historical lock.
+Only this exact approved commit uses the portable proof; other historical Git
+bindings are unchanged. Current authority and all 148 approved input bindings
+remain mandatory. Both Track 009/010 gates pass with the source object still
+absent, and changed or missing proof bytes are rejected.

@@ -74,3 +74,29 @@ After receipt, remeasure Scorecard on the actual default branch, retain its raw
 findings and artifact identity, and reconcile repository-standards issue #60 and
 the superseded dependency PRs. Track 016 issue #15 and release gate #260 retain
 their separate operations and release requirements.
+
+## Squash-merge source retention
+
+PR #383 received head `2fa940fc30df19c8ab57c20853fc673c3f1f7290` at squash
+commit `1f4240011f09be59a384319502512bd3b2731bb6` after all 15 applicable
+hosted checks passed; the scheduled-only mutation job was intentionally skipped.
+The repository permits squash merges only and deletes merged source branches.
+A fresh main-only clone therefore cannot resolve approved source commit
+`0230dc944be8cf86d6ebe9f39466a79d8ba86030` through its Git object database.
+The original main-branch gate failure was reproduced without alternate object
+stores, and the hosted main checks reported the same missing source identity.
+
+The exact 703-byte source commit payload is now retained in
+`docs/decisions/2026-12-19-pr-383-approved-source.git-commit`. Its SHA-256 is
+`11a983d3ad29602e11e10ac7225550bb112a0c0ae6031313ea29d5a69b838bd1`.
+The validator checks that pin, recomputes the approved Git object identifier
+from the canonical commit header and payload, and verifies the approved tree.
+It requires these proof bytes even when a local checkout still has the source
+object. All current implementation, lock, artifact and owner-decision bindings
+remain mandatory. Other historical commit checks retain their Git resolution.
+
+Both current Track 009/010 gates pass in the main-only clone with this proof
+while the approved commit remains absent from its Git database. This retains
+the already approved identity offline; it does not replace the current lock,
+change the owner decision or add authority. New regression cases cover absent
+Git history, missing proof and changed proof bytes.

@@ -420,3 +420,18 @@ its scope and versioned evidence are described in
 new decision and exact current input/artifact bindings. The full integrated
 suite and final hosted receiving checks remain required. No release, empirical
 activation or independent review is claimed.
+
+## Preserve qualification after squash merge — 2026-12-19
+
+- [x] Receive the qualified dependency candidate in PR #383 at
+  `1f4240011f09be59a384319502512bd3b2731bb6` after all required hosted checks.
+- [x] Reproduce the missing approved-source object in a fresh main-only clone
+  and retain its exact Git commit payload as an authenticated offline proof.
+  Current input, lock, owner-decision and artifact bindings remain unchanged;
+  the source commit stays absent from the clone's Git database when both
+  Track 009/010 gates pass.
+
+The full follow-up harness and protected receiving checks remain required.
+The post-#383 Scorecard run still reports 68 advisory records despite the clean
+native dependency audits. That discrepancy remains assigned to central issue
+#60 until its concrete source and disposition are established.

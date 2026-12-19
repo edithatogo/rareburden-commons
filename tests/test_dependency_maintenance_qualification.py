@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
 
 from scripts.check_dependency_maintenance_qualification import (
     APPROVAL,
+    SOURCE_PROOF,
+    SOURCE_TREE,
     ApprovalError,
+    approved_source_tree,
     required_paths,
     validate,
 )
@@ -100,4 +104,33 @@ def test_new_implementation_or_schema_requires_requalification(
     root = _case_root(tmp_path)
     (root / relative).write_text("{}\n", encoding="utf-8")
     with pytest.raises(ApprovalError, match="approved current file inventory drift"):
+        validate(root)
+
+
+def test_approved_source_proof_works_without_git_or_network(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    proof = tmp_path / SOURCE_PROOF
+    proof.parent.mkdir(parents=True)
+    proof.write_bytes((ROOT / SOURCE_PROOF).read_bytes())
+
+    def refuse_process(*args: object, **kwargs: object) -> None:
+        raise AssertionError("the retained source proof must not invoke Git or a network client")
+
+    monkeypatch.setattr(subprocess, "run", refuse_process)
+    assert approved_source_tree(tmp_path) == SOURCE_TREE
+
+
+def test_changed_source_commit_proof_is_rejected(tmp_path: Path) -> None:
+    root = _case_root(tmp_path)
+    proof = root / SOURCE_PROOF
+    proof.write_bytes(proof.read_bytes() + b"\n")
+    with pytest.raises(ApprovalError, match="source commit proof hash drift"):
+        validate(root)
+
+
+def test_missing_source_commit_proof_is_rejected(tmp_path: Path) -> None:
+    root = _case_root(tmp_path)
+    (root / SOURCE_PROOF).unlink()
+    with pytest.raises(ApprovalError, match="source commit proof is missing"):
         validate(root)

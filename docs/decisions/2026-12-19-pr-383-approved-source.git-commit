@@ -1,0 +1,9 @@
+tree 7ba203a65d891bc7256ffd6e828773a46362ae9b
+parent ded6429d62af49d64864e66aefdd9ce57599c878
+parent f4d7c5e10078270938f952d1a3b764b22e565dff
+author Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1797669093 +1100
+committer Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1797669093 +1100
+
+Merge received Scorecard repairs into dependency qualification candidate
+
+Retain the native application security closure and all candidate-specific acceptance guards. Resolve Conductor receipt history and regenerate runtime projections. Current qualification remains pending: 2,218 tests pass and five existing Track009/010 binding tests require new evidence and owner disposition.
