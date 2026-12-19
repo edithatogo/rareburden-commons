@@ -197,3 +197,32 @@ policy. See `docs/scorecard-remediation-2026-12-19.md` for identities and scope.
 Current-head hosted qualification and default-branch remeasurement remain
 receiving gates; application dependencies remain owned by PR #383. Track 016
 stays blocked for its outstanding operations and release evidence.
+
+## Dependency requalification review — 2026-12-19
+
+The owner approved the exact PR #383 requalification packet by instructing
+“Complete the remaining work.” The attributable decision and bounded scope are
+recorded in `docs/dependency-requalification-2026-12-19.md` and its linked
+decision record. This records the owner's instruction; agent review remains
+repository-scoped technical advice.
+
+The separate agent review identified two enforcement gaps during implementation:
+new implementation/schema files could escape a list of existing hashes, and
+some historical Track 010 bindings were recorded but not checked. The fixes
+require the exact core Python/schema inventory and validate every historical
+binding in the Track 010 renewal. Original August receipts and the four original
+generator/check scripts remain unchanged.
+
+Current applicability requires the new attributable decision, the exact approved
+source and lock, all 148 current input bindings and the seven approved artifact
+hashes. Both Track 009 ledger generation and Track 010 metadata generation replay
+twice. The synthetic computation also repeats twice; supported interpreters may
+differ only in the honestly observed Python-version metadata. A historical lock
+or freeze cannot substitute for current approval and current implementation.
+
+The Track 009 focused suite passed all 66 tests. Central renewal tests reject
+current lock, implementation and schema drift, changed owner decisions, altered
+numerical artifacts, rewritten historical records and added unqualified source
+files. The full integrated and hosted results are receiving evidence in PR #383;
+this record does not assert a future protected merge or a future Scorecard result.
+Track 016 remains blocked for the separate operations and release requirements.

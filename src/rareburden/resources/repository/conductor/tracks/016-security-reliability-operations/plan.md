@@ -290,8 +290,9 @@
 - [x] Select filelock 4.6.1, virtualenv 21.18.1, certifi 2026.11.20, msgpack 1.2.4,
   urllib3 2.8.1 and setuptools 84.2.1. The setuptools constraints match the
   coordinated build/dev change already proposed by #378.
-- [ ] Qualify the exact candidate, obtain current owner disposition through the
-  existing process, and observe all applicable hosted checks before integration.
+- [x] Prepare the exact candidate and record the current owner disposition
+  through the existing process. Final hosted qualification and integration are
+  receiving gates tracked in PR #383 and repository-standards issue #60.
 
 The first native audit after fixing filelock still reported seven advisory
 records across certifi, msgpack, setuptools and urllib3. Independent merges of
@@ -403,12 +404,19 @@ new credentials, data acquisition or release publication is introduced.
   into existing PR #383, resolving only the combined Conductor narrative and
   generated runtime projections. The application's native lock and exports
   retain their qualified dependency bytes.
-- [ ] Qualify the combined candidate and record the exact-candidate
-  dependency requalification packet and actual owner disposition before
-  renewing any affected Track 009/010 technical acceptance or freeze.
+- [x] Record the exact-candidate dependency requalification packet and actual
+  owner disposition, then integrate versioned Track 009/010 technical evidence
+  with strict current input and historical-integrity checks. The combined
+  local and hosted qualification results are recorded with the receiving PR.
 
-The original August receipts and validator conditions remain unchanged. A
-historical lock substitution is not an acceptable way to carry their owner
-acceptance to this changed dependency closure. The current qualification
-remains pending; no release, empirical activation or independent review is
-claimed.
+The original August receipts remain unchanged. A historical lock substitution
+does not carry their owner acceptance to this changed dependency closure.
+The owner subsequently approved the presented bounded requalification by
+instructing “Complete the remaining work.” The new attributable decision is
+recorded in
+`docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json`;
+its scope and versioned evidence are described in
+`docs/dependency-requalification-2026-12-19.md`. Current acceptance requires the
+new decision and exact current input/artifact bindings. The full integrated
+suite and final hosted receiving checks remain required. No release, empirical
+activation or independent review is claimed.

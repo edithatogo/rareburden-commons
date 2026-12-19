@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.check_dependency_maintenance_qualification import APPROVAL, required_paths
 from scripts.check_track009_bounded_synthetic_receipt import (
     RECEIPT,
     SCHEMA,
@@ -24,6 +25,7 @@ def _receipt() -> dict:
 
 def _case_root(tmp_path: Path, receipt: dict) -> Path:
     for relative in (
+        *required_paths(),
         RECEIPT,
         SCHEMA,
         Path(receipt["candidate"]["profile_role_matrix"]),
@@ -150,3 +152,60 @@ def test_receipt_rejects_deferred_completed_disposition(tmp_path: Path) -> None:
     receipt["owner_disposition"]["decision"] = "defer_bounded_subcompletion"
     with pytest.raises(Track009SyntheticReceiptError, match="accepted bounded subcompletion"):
         validate(_case_root(tmp_path, receipt))
+
+
+def test_receipt_rejects_current_lock_even_with_a_rebound_digest(tmp_path: Path) -> None:
+    receipt = _receipt()
+    root = _case_root(tmp_path, receipt)
+    lock_path = root / receipt["candidate"]["lockfile"]
+    lock_path.write_bytes(lock_path.read_bytes() + b"\n")
+    receipt["candidate"]["lockfile_sha256"] = hashlib.sha256(lock_path.read_bytes()).hexdigest()
+    (root / RECEIPT).write_text(yaml.safe_dump(receipt, sort_keys=False), encoding="utf-8")
+    with pytest.raises(Track009SyntheticReceiptError, match="approved current input hash drift"):
+        validate(root)
+
+
+def test_receipt_rejects_rebound_current_artifact_and_review(tmp_path: Path) -> None:
+    receipt = _receipt()
+    root = _case_root(tmp_path, receipt)
+    manifest_path = root / receipt["candidate"]["manifest"]
+    manifest_path.write_bytes(manifest_path.read_bytes() + b"\n")
+    receipt["candidate"]["manifest_sha256"] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    review_path = root / receipt["review_packet"]["path"]
+    review = yaml.safe_load(review_path.read_text(encoding="utf-8"))
+    review["candidate"]["evidence_manifest_sha256"] = receipt["candidate"]["manifest_sha256"]
+    review_path.write_text(yaml.safe_dump(review, sort_keys=False), encoding="utf-8")
+    receipt["review_packet"]["sha256"] = hashlib.sha256(review_path.read_bytes()).hexdigest()
+    (root / RECEIPT).write_text(yaml.safe_dump(receipt, sort_keys=False), encoding="utf-8")
+    with pytest.raises(
+        Track009SyntheticReceiptError, match="approved proposal artifact hash drift"
+    ):
+        validate(root)
+
+
+@pytest.mark.parametrize("mutation", ["missing_approval_reference", "different_recording_time"])
+def test_receipt_requires_attributable_current_renewal(tmp_path: Path, mutation: str) -> None:
+    receipt = _receipt()
+    root = _case_root(tmp_path, receipt)
+    review_path = root / receipt["review_packet"]["path"]
+    review = yaml.safe_load(review_path.read_text(encoding="utf-8"))
+    if mutation == "missing_approval_reference":
+        review["evidence"]["references"].remove(APPROVAL.as_posix())
+    else:
+        review["owner_decision"]["decided_at_utc"] = "2026-08-22T00:00:00Z"
+    review_path.write_text(yaml.safe_dump(review, sort_keys=False), encoding="utf-8")
+    receipt["review_packet"]["sha256"] = hashlib.sha256(review_path.read_bytes()).hexdigest()
+    (root / RECEIPT).write_text(yaml.safe_dump(receipt, sort_keys=False), encoding="utf-8")
+    with pytest.raises(
+        Track009SyntheticReceiptError, match="current renewal owner attribution drift"
+    ):
+        validate(root)
+
+
+def test_receipt_rejects_current_implementation_drift(tmp_path: Path) -> None:
+    receipt = _receipt()
+    root = _case_root(tmp_path, receipt)
+    implementation = root / "src/rareburden/ledger.py"
+    implementation.write_bytes(implementation.read_bytes() + b"\n")
+    with pytest.raises(Track009SyntheticReceiptError, match="approved current input hash drift"):
+        validate(root)

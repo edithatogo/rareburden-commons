@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.check_dependency_maintenance_qualification import (
+    APPROVAL,
+    ApprovalError,
+    required_paths,
+    validate,
+)
+
+ROOT = Path(__file__).parents[1]
+
+
+def _case_root(tmp_path: Path) -> Path:
+    for relative in required_paths():
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+    return tmp_path
+
+
+def test_exact_renewal_is_bounded_and_preserves_history() -> None:
+    decision = validate(ROOT)
+    assert decision["authority"]["bounded_synthetic_technical_acceptance"] is True
+    assert decision["authority"]["bounded_alpha_interface_renewal"] is True
+    assert decision["authority"]["production_release_authority"] is False
+    assert decision["authority"]["track016_owner_acceptance_renewed"] is False
+    assert len(decision["historical_records"]) == 8
+
+
+@pytest.mark.parametrize(
+    "relative",
+    ["uv.lock", "src/rareburden/burden_assurance.py", "schemas/analysis-result.schema.json"],
+)
+def test_current_input_drift_cannot_use_historical_acceptance(
+    tmp_path: Path, relative: str
+) -> None:
+    root = _case_root(tmp_path)
+    path = root / relative
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ApprovalError, match="approved current input hash drift"):
+        validate(root)
+
+
+def test_changed_input_and_recomputed_local_binding_do_not_renew_approval(tmp_path: Path) -> None:
+    root = _case_root(tmp_path)
+    lock = root / "uv.lock"
+    lock.write_bytes(lock.read_bytes() + b"\n")
+    decision = json.loads((root / APPROVAL).read_text(encoding="utf-8"))
+    binding = next(row for row in decision["current_inputs"] if row["path"] == "uv.lock")
+    binding["sha256"] = hashlib.sha256(lock.read_bytes()).hexdigest()
+    binding["bytes"] = lock.stat().st_size
+    (root / APPROVAL).write_text(json.dumps(decision), encoding="utf-8")
+    with pytest.raises(ApprovalError, match="owner decision hash drift"):
+        validate(root)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("status", "revoked"), ("selected_option_id", "defer"), ("decided_by", "agent")],
+)
+def test_revoked_or_replaced_owner_decision_is_rejected(
+    tmp_path: Path, field: str, value: str
+) -> None:
+    root = _case_root(tmp_path)
+    decision = json.loads((root / APPROVAL).read_text(encoding="utf-8"))
+    decision["owner_decision"][field] = value
+    (root / APPROVAL).write_text(json.dumps(decision), encoding="utf-8")
+    with pytest.raises(ApprovalError, match="owner decision hash drift"):
+        validate(root)
+
+
+def test_historical_receipt_cannot_be_rewritten(tmp_path: Path) -> None:
+    root = _case_root(tmp_path)
+    path = root / "manifests/burden/track-010-bounded-synthetic-receipt-2026-08-27.json"
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ApprovalError, match="preserved historical record hash drift"):
+        validate(root)
+
+
+def test_new_numerical_receipt_cannot_be_replaced(tmp_path: Path) -> None:
+    root = _case_root(tmp_path)
+    path = root / "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-19.json"
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ApprovalError, match="approved proposal artifact hash drift"):
+        validate(root)
+
+
+@pytest.mark.parametrize(
+    "relative", ["src/rareburden/new_unqualified_module.py", "schemas/new-unqualified.json"]
+)
+def test_new_implementation_or_schema_requires_requalification(
+    tmp_path: Path, relative: str
+) -> None:
+    root = _case_root(tmp_path)
+    (root / relative).write_text("{}\n", encoding="utf-8")
+    with pytest.raises(ApprovalError, match="approved current file inventory drift"):
+        validate(root)

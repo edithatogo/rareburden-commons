@@ -459,6 +459,29 @@ def validate(path: Path, root: Path) -> None:
     elif freeze.get("state") != "pending":
         raise Track010ReadinessError("freeze gate state must be pending or satisfied")
 
+    # The August record is historical and remains byte-for-byte unchanged.
+    # Applying that bounded interface to the renewed dependency closure also
+    # requires the current exact owner decision, source bindings and replay.
+    # An old satisfied freeze is never a fallback for a changed current lock.
+    try:
+        from scripts.check_track010_post_dependency_candidate import (
+            Track010PostDependencyError,
+        )
+        from scripts.check_track010_post_dependency_candidate import (
+            validate as validate_current_dependency_renewal,
+        )
+    except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
+        from check_track010_post_dependency_candidate import (  # type: ignore[no-redef]
+            Track010PostDependencyError,
+        )
+        from check_track010_post_dependency_candidate import (
+            validate as validate_current_dependency_renewal,  # type: ignore[no-redef]
+        )
+    try:
+        validate_current_dependency_renewal(root)
+    except (OSError, Track010PostDependencyError) as exc:
+        raise Track010ReadinessError(f"current bounded dependency renewal failed: {exc}") from exc
+
 
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -471,8 +494,9 @@ def main() -> int:
         print(f"Track 010 alpha readiness failed: {exc}")
         return 1
     print(
-        "Track 010 bounded alpha readiness passed; agent-panel review and the "
-        "owner freeze are bound while independent review and activation remain false."
+        "Track 010 bounded alpha readiness passed; the historical freeze and "
+        "current dependency renewal are bound while independent review and "
+        "broader activation remain false."
     )
     return 0
 
