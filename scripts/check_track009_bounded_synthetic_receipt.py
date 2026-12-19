@@ -23,7 +23,9 @@ try:
     from scripts.build_track009_v04_candidate import build
     from scripts.check_dependency_maintenance_qualification import (
         APPROVAL,
+        SOURCE_COMMIT,
         ApprovalError,
+        approved_source_tree,
     )
     from scripts.check_dependency_maintenance_qualification import (
         validate as validate_approval,
@@ -41,7 +43,9 @@ except ModuleNotFoundError:  # Direct script execution has scripts/ on sys.path.
     from build_track009_v04_candidate import build
     from check_dependency_maintenance_qualification import (
         APPROVAL,
+        SOURCE_COMMIT,
         ApprovalError,
+        approved_source_tree,
     )
     from check_dependency_maintenance_qualification import (
         validate as validate_approval,
@@ -90,6 +94,11 @@ def _resolve(root: Path, value: object) -> Path:
 
 
 def _git_tree(root: Path, commit: str) -> str:
+    if commit == SOURCE_COMMIT:
+        try:
+            return approved_source_tree(root)
+        except ApprovalError as exc:
+            raise Track009SyntheticReceiptError(str(exc)) from exc
     # Mutation tests use an isolated artifact root without a .git directory;
     # production validation always runs from the repository root.
     git_root = root if (root / ".git").exists() else ROOT

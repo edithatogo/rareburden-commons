@@ -100,14 +100,31 @@ def build_sbom(
     }
 
 
+def _sbom_bytes(document: dict[str, Any]) -> bytes:
+    return (json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+
+
 def write_sbom(
     lockfile: Path, output: Path, *, name: str = "rareburden", version: str | None = None
 ) -> dict[str, Any]:
     document = build_sbom(lockfile, name=name, version=version)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8"
-    )
+    output.write_bytes(_sbom_bytes(document))
+    return document
+
+
+def check_sbom(
+    lockfile: Path, output: Path, *, name: str = "rareburden", version: str | None = None
+) -> dict[str, Any]:
+    """Require the current SBOM to be the exact deterministic lock projection."""
+    document = build_sbom(lockfile, name=name, version=version)
+    expected = _sbom_bytes(document)
+    try:
+        observed = output.read_bytes()
+    except OSError as exc:
+        raise SbomError(f"Cannot read current SBOM: {exc}") from exc
+    if observed != expected:
+        raise SbomError(f"Current SBOM is not the exact projection of {lockfile}: {output}")
     return document
 
 
@@ -117,13 +134,16 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("rareburden.cdx.json"))
     parser.add_argument("--name", default="rareburden")
     parser.add_argument("--version")
+    parser.add_argument("--check", action="store_true", help="Verify without rewriting the SBOM")
     args = parser.parse_args()
     try:
-        document = write_sbom(args.lock, args.output, name=args.name, version=args.version)
+        operation = check_sbom if args.check else write_sbom
+        document = operation(args.lock, args.output, name=args.name, version=args.version)
     except SbomError as exc:
         print(str(exc))
         return 1
-    print(f"SBOM written: {len(document['components'])} component(s).")
+    action = "verified" if args.check else "written"
+    print(f"SBOM {action}: {len(document['components'])} component(s).")
     return 0
 
 

@@ -11,6 +11,25 @@ from typing import TYPE_CHECKING, Any
 
 import yaml
 
+try:
+    from scripts.historical_validation_artifacts import (
+        REPORT_COMMIT,
+        SBOM_PATH,
+        SBOM_SHA256,
+        HistoricalArtifactError,
+        read_historical_sbom,
+        validate_historical_record,
+    )
+except ModuleNotFoundError:  # Direct script execution has scripts/ on sys.path.
+    from historical_validation_artifacts import (
+        REPORT_COMMIT,
+        SBOM_PATH,
+        SBOM_SHA256,
+        HistoricalArtifactError,
+        read_historical_sbom,
+        validate_historical_record,
+    )
+
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
@@ -117,6 +136,26 @@ def check(root: Path) -> None:
         raise ValidationArtifactError("candidate manifest is not bound to an exact commit")
     if report["source_commit"] != commit:
         raise ValidationArtifactError("validation report and candidate commit bindings differ")
+    if commit == REPORT_COMMIT:
+        # These dated records remain immutable. They describe the original
+        # SBOM, while `make sbom-check` independently guards today's inventory.
+        try:
+            for record in (
+                "docs/validation-report-artifacts-2026-08-03.yml",
+                "docs/release-manifest-candidate-2026-08-03.yml",
+                "docs/release-candidate-evidence-reconciliation-2026-08-04.yml",
+            ):
+                validate_historical_record(root, Path(record))
+            historical = read_historical_sbom(
+                root,
+                record_path=Path("docs/validation-report-artifacts-2026-08-03.yml"),
+                logical_path=SBOM_PATH,
+                expected_sha256=SBOM_SHA256,
+            )
+        except HistoricalArtifactError as exc:
+            raise ValidationArtifactError(str(exc)) from exc
+        records[SBOM_PATH]["sha256"] = hashlib.sha256(historical).hexdigest()
+        records[SBOM_PATH]["size_bytes"] = len(historical)
     documents: Iterable[tuple[dict[str, Any], str]] = (
         (manifest, "artefacts"),
         (report, "artifacts"),

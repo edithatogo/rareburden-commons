@@ -226,3 +226,62 @@ numerical artifacts, rewritten historical records and added unqualified source
 files. The full integrated and hosted results are receiving evidence in PR #383;
 this record does not assert a future protected merge or a future Scorecard result.
 Track 016 remains blocked for the separate operations and release requirements.
+
+## Squash-merge provenance review — 2026-12-19
+
+The repository's squash-only merge policy and automatic branch deletion made
+the approved source commit unavailable to fresh main-only clones after #383.
+This was reproduced directly and also appeared in the default-branch CI logs.
+The follow-up retains the exact raw source commit payload, verifies its SHA-256,
+recomputes its approved Git object ID and checks its tree. It does not import
+the object, fetch history over the network or substitute a historical lock.
+Only this exact approved commit uses the portable proof; other historical Git
+bindings are unchanged. Current authority and all 148 approved input bindings
+remain mandatory. Both Track 009/010 gates pass with the source object still
+absent, and changed or missing proof bytes are rejected.
+
+## Current SBOM and historical evidence review — 2026-12-19
+
+The post-#383 hosted Scorecard report measured the merged source at 6.5/10 but
+retained 68 vulnerability warning groups. Native official scanners reproduced
+the same warnings from an immutable source archive and attributed them all to
+the older root SBOM. Current production and development requirements produced
+zero findings in the same scan. Nine exact current-version OSV queries also
+returned zero findings. These observations establish the inventory defect;
+they do not assert absence of every possible vulnerability.
+
+The follow-up regenerates the active SBOM from the unchanged approved lock and
+adds a mandatory freshness check. Original August validation, release and
+bounded operations records retain their bytes and exact historical SBOM
+identity. The historical resolver is restricted to those original records and
+cannot satisfy the current SBOM check. The portable historical proof is
+authenticated as the original Git blob and with SHA-256; it is evidence of an
+old artifact, not a current dependency input or renewed acceptance.
+
+The full integrated qualification and final native scan results are recorded
+with PR #391. Its ordinary protected checks and central issue #60's subsequent
+default-branch measurement govern receipt. This remains agent technical advice;
+Track 016 metadata and production/release authority remain blocked.
+
+The native verification archived exact staged tree
+`bcc541c46a029bbb7b641759ff4a15b4bc40e9f3`, including the historical proof,
+without Git metadata. Official OSV v1.9.2 reported zero findings for all 88
+SBOM components, 87 development and eight production requirements. Official
+Scorecard v5.3.0 returned Vulnerabilities 10/10 with zero findings. The four
+artifact/approval gates passed in that same source archive, with all broader
+authority claims still false. Sixty focused tests and a separately executed
+45-test agent review passed. Two full local runs were terminated with exit 137
+during pytest without an assertion failure; both logs are retained. The runner
+had retained temporary fixtures in memory until session end. After environment
+recovery, pytest's `failed` retention policy removed each passing fixture at
+teardown while retaining any failing evidence. No test was skipped or weakened.
+
+The complete `make check` then passed all 2,290 tests in 33.29 seconds, with
+67.954 seconds for the full harness, on exact tree
+`ca0a87ce922180a60da679007206efaf52fffb4c`. The fresh main-only clone retained
+its existing historical evidence tags but had no approved source commit
+`0230dc9`, no alternate object store and no tracked drift. Both new proofs,
+current input bindings, package-size and reproducibility limits, types, lint,
+links and safety checks passed. These local results and native scans establish
+the prepared source; the final published head still requires its ordinary
+hosted receiving checks and subsequent default-branch remeasurement.

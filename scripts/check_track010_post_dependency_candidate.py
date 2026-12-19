@@ -45,6 +45,7 @@ try:
         APPROVAL,
         APPROVAL_SHA256,
         ApprovalError,
+        approved_source_tree,
     )
     from scripts.check_dependency_maintenance_qualification import validate as validate_approval
     from scripts.check_track009_bounded_synthetic_receipt import Track009SyntheticReceiptError
@@ -68,6 +69,7 @@ except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
         APPROVAL,
         APPROVAL_SHA256,
         ApprovalError,
+        approved_source_tree,
     )
     from check_dependency_maintenance_qualification import (
         validate as validate_approval,  # type: ignore[no-redef]
@@ -313,7 +315,7 @@ def validate(root: Path) -> None:
         raise Track010PostDependencyError(
             f"current dependency qualification failed: {exc}"
         ) from exc
-    if _git_tree(root, SOURCE_COMMIT) != SOURCE_TREE:
+    if approved_source_tree(root) != SOURCE_TREE:
         raise Track010PostDependencyError("source commit/tree drift")
     if _sha256(root / MANIFEST) != MANIFEST_SHA256:
         raise Track010PostDependencyError("candidate manifest hash drift")

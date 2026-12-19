@@ -3,12 +3,17 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
 import yaml
 
-from scripts.check_dependency_maintenance_qualification import APPROVAL, required_paths
+from scripts.check_dependency_maintenance_qualification import (
+    APPROVAL,
+    SOURCE_COMMIT,
+    required_paths,
+)
 from scripts.check_track009_bounded_synthetic_receipt import (
     RECEIPT,
     SCHEMA,
@@ -69,6 +74,20 @@ def test_bounded_receipt_passes_and_keeps_global_track_bounded() -> None:
         ).hexdigest()
         == receipt["candidate"]["profile_role_matrix_sha256"]
     )
+
+
+def test_receipt_passes_when_squash_merge_drops_approved_source_object(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    run = subprocess.run
+
+    def without_approved_source(args, **kwargs):
+        if args[:2] == ["git", "rev-parse"] and args[-1] == f"{SOURCE_COMMIT}^{{tree}}":
+            raise subprocess.CalledProcessError(128, args)
+        return run(args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", without_approved_source)
+    validate(ROOT)
 
 
 def test_receipt_rejects_claim_drift(tmp_path: Path) -> None:

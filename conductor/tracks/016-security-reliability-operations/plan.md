@@ -390,8 +390,9 @@ The decision and evidence record is `docs/scorecard-remediation-2026-12-19.md`.
   receive it at `f4d7c5e10078270938f952d1a3b764b22e565dff`. The existing
   application-development advisories remain owned by PR #383; the production
   and new archive audit scopes both passed.
-- [ ] Receive the qualified source work, remeasure the default branch and
-  reconcile central issue #60 and the bounded Track 016 issue #15.
+- [x] Receive the qualified #387 and #383 source work, measure both resulting
+  default-branch states and reconcile central issue #60 and Track 016 issue
+  #15 with the observed remaining SBOM finding and its follow-up receiver.
 
 The expired September receipt remains historical. Its corrected pending state
 does not authorize production, release, new scientific activation or renewed
@@ -420,3 +421,42 @@ its scope and versioned evidence are described in
 new decision and exact current input/artifact bindings. The full integrated
 suite and final hosted receiving checks remain required. No release, empirical
 activation or independent review is claimed.
+
+## Preserve qualification after squash merge — 2026-12-19
+
+- [x] Receive the qualified dependency candidate in PR #383 at
+  `1f4240011f09be59a384319502512bd3b2731bb6` after all required hosted checks.
+- [x] Reproduce the missing approved-source object in a fresh main-only clone
+  and retain its exact Git commit payload as an authenticated offline proof.
+  Current input, lock, owner-decision and artifact bindings remain unchanged;
+  the source commit stays absent from the clone's Git database when both
+  Track 009/010 gates pass.
+
+The proof-only follow-up passed the full harness with 2,269 tests in the fresh
+clone; the protected receiving checks remain required for its final integrated
+head. The post-#383 Scorecard run reported 68 advisory groups. Native scans
+attributed every group to the committed SBOM's older dependency versions; both
+current requirements files had zero findings in the same scan.
+
+## Keep current SBOM and historical receipts distinct — 2026-12-19
+
+- [x] Reproduce the 68 hosted advisory groups with official native OSV and
+  Scorecard on immutable main, and identify the old root SBOM as their source.
+- [x] Regenerate the current SBOM from the unchanged approved lock and require
+  exact inventory freshness in `make check`.
+- [x] Preserve the original dated records with narrowly scoped, authenticated
+  historical SBOM evidence and test drift, corruption and source-archive cases.
+- [x] Qualify the combined follow-up through the full harness and record the
+  actual native scan results for its exact source tree.
+
+The full combined gate passed 2,290 tests in the fresh main-only clone, with
+approved source commit `0230dc9` still absent. The current SBOM scan reported
+zero findings for all 88 components; the native Scorecard vulnerability check
+returned 10/10. Required hosted receipt and final remeasurement are recorded
+with the receiving PR and central issue.
+
+PR #391 receives the follow-up through normal protected checks. Central issue
+#60 owns the final default-branch measurement and reconciliation. Donor PRs
+#378–382 are already closed and have receiving evidence linking to the merged
+#383. No current lock substitution, advisory suppression, expired acceptance
+renewal or production/release authority is introduced by this repair.

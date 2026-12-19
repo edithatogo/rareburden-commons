@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from scripts.check_track016_bounded_operations import (
     validate_bounded_operations,
     validate_exercise_receipt,
 )
+from scripts.historical_validation_artifacts import SBOM_PATH, SBOM_PROOF, SBOM_SHA256
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "manifests/operations/track-016-bounded-operations-2026-08-16.json"
@@ -78,6 +80,38 @@ def test_bounded_operations_rejects_hash_path_and_candidate_drift() -> None:
         OperationsEvidenceError, match=r"commit/tree binding mismatch|receipt identity"
     ):
         validate_bounded_operations(payload, ROOT)
+
+
+def test_bounded_operations_cannot_rebind_old_receipt_to_current_sbom() -> None:
+    payload = _payload()
+    current_digest = hashlib.sha256((ROOT / SBOM_PATH).read_bytes()).hexdigest()
+    assert current_digest != SBOM_SHA256
+    sbom = next(item for item in payload["evidence"] if item["kind"] == "cyclonedx_sbom")
+    sbom["sha256"] = current_digest
+    with pytest.raises(OperationsEvidenceError, match="historical SBOM evidence binding"):
+        validate_bounded_operations(payload, ROOT)
+
+
+def test_bounded_operations_uses_exact_historical_proof_without_git(tmp_path: Path) -> None:
+    payload = _payload()
+    paths = {Path(item["path"]) for item in payload["evidence"]}
+    paths.update(
+        {
+            MANIFEST.relative_to(ROOT),
+            SBOM_PROOF,
+            Path(payload["candidate"]["track_014_manifest"]),
+            Path(payload["candidate"]["track_015_manifest"]),
+            Path("docs/track-016-owner-operated-exercise-receipt-2026-08-16.json"),
+        }
+    )
+    for relative in paths:
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+    result = validate_bounded_operations(payload, tmp_path)
+    assert result["candidate_git_object_verified"] is False
+    assert result["independent_evidence"] is False
+    assert result["pending_gate_count"] == 5
 
 
 def test_bounded_operations_rejects_duplicate_evidence_or_missing_gate() -> None:
