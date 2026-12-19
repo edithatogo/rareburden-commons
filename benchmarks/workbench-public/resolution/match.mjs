@@ -87,7 +87,7 @@ export function compare(a,b,cutoff){
   if(unknown.length||a.value===null||b.value===null)reasons.push('incomplete evidence')
   if(different.length)reasons.push('scope differs')
   if(a.n!==b.n)reasons.push('denominator differs or unavailable')
-  if(a.measure!=='date'&&[a.n,b.n].includes(null))reasons.push('denominator unknown')
+  if([a,b].some(r=>r.measure!=='date'&&r.n===null))reasons.push('denominator unknown')
   if(!sameFamily)reasons.push('different evidence families')
   const status=reasons.length?'review-scope':a.value===b.value?'same-value':'review-conflict'
   return {pair:[a.row,b.row],sameFamily,sharedSource:a.source.key===b.source.key,
