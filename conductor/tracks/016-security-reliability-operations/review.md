@@ -173,3 +173,27 @@ owner-operated audit is bound to baseline commit
 `e0d772f7d640f395ed6adf66cd611c228611e06c`. It confirms the retained evidence
 and keeps independent security/operator review, production operations, release
 authority and publication verification false. Track 016 remains blocked.
+
+## Scorecard maintenance review — 2026-12-19
+
+Repository-scoped agent review of the #387 source changes found no blocking
+source issue after correction of the two earlier findings: both forms of a
+later `--only-binary=:none:` reset are rejected, and one failed dependency
+audit no longer prevents the other scopes from running. Job failures remain
+blocking. The review checked all 13 archive workflows' manual triggers, rights
+gates, permissions and credential mappings against the receiving parent.
+Installation receives no archive credentials. Renovate remains the sole updater.
+
+The expired Track 016 owner disposition is now truthfully pending; the original
+receipt and validator are unchanged, and a regression rejects reactivation of
+expired acceptance. No new owner, independent review, production or release
+authority is claimed. This is agent technical advice, not human approval.
+
+`make check` passed on Python 3.13.5 with 2,223 tests. The shared archive closure
+passed clean strict-hash wheel installs, dependency consistency, client/schema
+smoke checks and the HF file-lock path on Python 3.12.16 and 3.13.5. Its native
+pip-audit reports no known vulnerabilities. All 24 workflows pass the static
+policy. See `docs/scorecard-remediation-2026-12-19.md` for identities and scope.
+Current-head hosted qualification and default-branch remeasurement remain
+receiving gates; application dependencies remain owned by PR #383. Track 016
+stays blocked for its outstanding operations and release evidence.

@@ -280,3 +280,79 @@
   after Tracks 004 and 014, and the owner's exact-candidate release
   decision. Track 016 stays **Planned**; status, register and roadmap
   entries are unchanged.
+
+## Dependency review follow-up — 2026-12-17
+
+- [x] Replace the 28 mutable Harden-Runner references in PR #387 with the
+  immutable upstream v2.24.0 commit
+  `a0aec960f8e7f7f2a0335a089fb53d28a4bedeab` across 24 workflows.
+  The upstream tag and action metadata were checked; audit mode is supported on
+  the existing Linux, macOS and Windows hosted runners.
+- [ ] Run `make check` and qualify all applicable exact-head hosted gates before
+  integration. The execution workspace was offline when this focused pin repair
+  was prepared; no local test success is claimed.
+
+The selected option retains the existing audit policy and trigger boundaries,
+with an immutable revision preventing a floating major tag from changing the
+reviewed implementation. Keeping the floating tag would avoid future pin
+maintenance but would not address the review finding. No release, publishing,
+source acquisition or production workflow was dispatched by this repair.
+
+This is bounded repository engineering. It does not renew the expired
+candidate-bound owner disposition or change Track 016's blocked status,
+scientific acceptance, production readiness or release authority.
+
+
+### Restore the existing updater configuration contract
+
+- [x] Remove the competing GitHub Actions Dependabot version-update file,
+  restoring the established Renovate-only repository configuration described in
+  `docs/quality-frontier-evidence-2026-08-15.md` and enforced by
+  `scripts/check_renovate_readiness.py`. The shared Renovate preset, bounded
+  update limits and generated-requirements exclusions are unchanged.
+- [ ] Qualify the repaired branch through the applicable current-head checks.
+
+This is a repair of configuration drift, not a new updater-policy decision.
+Keeping both version-update configurations would continue to violate the
+existing contract; changing the validator to permit competing updaters would
+weaken it. The recommended existing single-updater configuration is restored.
+Repository security-alert settings are unchanged, and this source-level check
+does not infer hosted updater execution or renew any owner disposition.
+
+Validation on CPython 3.12.16: all eight existing updater-readiness tests passed;
+the configuration checker passed without asserting hosted execution, and the
+800-file runtime projection regenerated and verified. `make check` passed its
+preceding contracts and stopped at the unchanged Track 016 production/release
+readiness gate because the recorded owner disposition is expired. The earlier
+shallow-history failure was resolved by fetching the exact declared historical
+commit; no history or receipt was rewritten. Full-check and merge acceptance
+remain blocked until the owner supplies qualifying current evidence.
+
+## Scorecard remediation — 2026-12-19
+
+Scoped by `edithatogo/repository-standards#60`, delivered through existing
+security PR #387. Application dependency repair remains owned by PR #383.
+The decision and evidence record is `docs/scorecard-remediation-2026-12-19.md`.
+
+- [x] Capture the default-branch Scorecard report and identify the top three
+  proportionate repairs, preserving the sole-maintainer operating model.
+- [x] Replace the 13 archive-tool pip installs with a complete, hash-locked,
+  wheel-only closure; separate installation from the HPO step receiving
+  credentials and retain the manual triggers and source-rights conditions.
+- [x] Restore the complete Apache 2.0 software licence with the existing
+  copyright, preserving the separate data and documentation licensing policy.
+- [x] Reject missing hashes and wheel-policy resets; audit the archive closure
+  even if another dependency scope fails, preserving the failing job result;
+  maintain its generated lock with the existing Renovate updater.
+- [x] Correct the expired owner disposition's live state to pending without
+  changing the original receipt or validator; test that reactivation still fails.
+- [x] Complete the full local harness (2,223 tests), archive audit and agent
+  review, and regenerate the 801 packaged runtime projections.
+- [ ] Qualify all applicable current-head hosted checks before integration.
+- [ ] Receive the qualified source work, remeasure the default branch and
+  reconcile central issue #60 and the bounded Track 016 issue #15.
+
+The expired September receipt remains historical. Its corrected pending state
+does not authorize production, release, new scientific activation or renewed
+owner acceptance. Track 016 remains blocked. No mandatory human approver,
+new credentials, data acquisition or release publication is introduced.

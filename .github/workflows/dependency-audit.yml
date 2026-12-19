@@ -10,6 +10,9 @@ on:
       - requirements.txt
       - requirements-dev.txt
       - pyproject.toml
+      - .github/requirements/archive.in
+      - .github/requirements/archive.txt
+      - .github/workflows/dependency-audit.yml
 
 permissions:
   contents: read
@@ -24,6 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -35,10 +43,16 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
       - name: Install locked audit environment
+        id: audit_environment
         run: |
           uv python install "3.13"
           uv sync --frozen --extra dev --python "3.13"
       - name: Audit locked production dependencies
+        if: ${{ !cancelled() && steps.audit_environment.outcome == 'success' }}
         run: uv run --python "3.13" pip-audit --require-hashes -r requirements.txt
       - name: Audit locked development dependencies
+        if: ${{ !cancelled() && steps.audit_environment.outcome == 'success' }}
         run: uv run --python "3.13" pip-audit --require-hashes -r requirements-dev.txt
+      - name: Audit locked archive dependencies
+        if: ${{ !cancelled() && steps.audit_environment.outcome == 'success' }}
+        run: uv run --python "3.13" pip-audit --require-hashes -r .github/requirements/archive.txt

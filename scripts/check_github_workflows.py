@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shlex
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,35 @@ _UNTRUSTED_CONTEXT_RE = re.compile(
     r"comment\.body|discussion\.(?:title|body)|review\.body|head_commit\.message)"
 )
 _DANGEROUS_TRIGGERS = {"pull_request_target", "workflow_run"}
+_PIP_INSTALL_RE = re.compile(
+    r"(?:^|[\n;&|])\s*(?:python[0-9.]*\s+-m\s+)?pip[0-9.]*\s+install\b([^\n;&|]*)"
+)
+
+
+def _pip_install_errors(run: str, *, location: str) -> list[str]:
+    """Check literal pip install commands without executing workflow content."""
+    errors: list[str] = []
+    for match in _PIP_INSTALL_RE.finditer(run.replace("\\\n", " ")):
+        try:
+            arguments = shlex.split(match.group(1), comments=True)
+        except ValueError:
+            errors.append(f"{location}: cannot parse pip install arguments")
+            continue
+        if "--require-hashes" not in arguments or "--no-require-hashes" in arguments:
+            errors.append(f"{location}: pip install must enforce --require-hashes")
+        binary_modes = []
+        for index, argument in enumerate(arguments):
+            if argument.startswith("--only-binary="):
+                binary_modes.append(argument.split("=", 1)[1])
+            elif argument == "--only-binary":
+                binary_modes.append(arguments[index + 1] if index + 1 < len(arguments) else "")
+        if (
+            not binary_modes
+            or any(mode != ":all:" for mode in binary_modes)
+            or any(argument.startswith("--no-binary") for argument in arguments)
+        ):
+            errors.append(f"{location}: pip install must enforce --only-binary=:all:")
+    return errors
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -120,6 +150,7 @@ def validate_workflow(path: Path) -> list[str]:
                         )
             run = step.get("run")
             if isinstance(run, str):
+                errors.extend(_pip_install_errors(run, location=f"{location}.steps[{index}]"))
                 if _UNTRUSTED_CONTEXT_RE.search(run):
                     errors.append(
                         f"{location}.steps[{index}]: untrusted GitHub context is interpolated "
