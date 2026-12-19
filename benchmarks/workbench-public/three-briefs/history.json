@@ -1,0 +1,560 @@
+[
+  {
+    "id": "current/R1.1",
+    "name": "SUPER-1",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/16291984/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R1.2",
+    "name": "PHIRST",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/19470885/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R1.3",
+    "name": "PATENT-1",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/23883378/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R1.4",
+    "name": "CHEST-1",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/23883377/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R2.1",
+    "name": "NEURO-TTR",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611561/",
+      "https://pubmed.ncbi.nlm.nih.gov/29972757/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R2.2",
+    "name": "HELIOS-A",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13172095/",
+      "https://pubmed.ncbi.nlm.nih.gov/29972753/",
+      "https://pubmed.ncbi.nlm.nih.gov/35875890/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R2.3",
+    "name": "ATTRibute-CM",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/38197816/",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/216540Orig1s000IntegratedR.pdf#page=54"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R2.4",
+    "name": "HELIOS-B",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/39213194/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R3.1",
+    "name": "FACETS",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/27509102/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R3.2",
+    "name": "ATTRACT",
+    "kind": "report",
+    "links": [
+      "https://jmg.bmj.com/content/54/4/288",
+      "https://jmg.bmj.com/content/jmedgenet/early/2016/11/10/jmedgenet-2016-104178.full.pdf#page=5",
+      "https://pubmed.ncbi.nlm.nih.gov/27834756/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R3.3",
+    "name": "ENGAGE",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/25688781/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R3.4",
+    "name": "ENCORE",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/25819691/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R4.1",
+    "name": "SUSTAIN",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/27959701/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R4.2",
+    "name": "HOPE",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/31199090/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R4.3",
+    "name": "Niihara L-glutamine",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/30021096/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R4.4",
+    "name": "TWiTCH",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/26670617/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R5.1",
+    "name": "PEGASUS",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/33730455/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R5.2",
+    "name": "APPLY-PNH and APPOINT-PNH",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/38477987/",
+      "https://www.nejm.org/doi/full/10.1056/NEJMoa2308695"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R5.3",
+    "name": "TRIUMPH",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/16990386/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "current/R5.4",
+    "name": "Ravulizumab Study 301",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/30510080/"
+    ],
+    "sourceHash": "67481c18282c41be5458f48235f34869269950c9418146ff287ae8bcd22fc7f6"
+  },
+  {
+    "id": "legacy/cohorts:1",
+    "name": "SCID / 11 US programmes",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492158/",
+      "https://pubmed.ncbi.nlm.nih.gov/25138334/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:10",
+    "name": "Carrier screening / Mackenzie",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/39565987/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:11",
+    "name": "Carrier screening / Archibald",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/29261177/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:12",
+    "name": "Carrier screening / Arjunan",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8248057/",
+      "https://pubmed.ncbi.nlm.nih.gov/33450092/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:2",
+    "name": "SCID / California",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6361357/",
+      "https://pubmed.ncbi.nlm.nih.gov/30683812/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:3",
+    "name": "SCID / Massachusetts",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/33607339/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:4",
+    "name": "Pompe / Illinois",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/28728811/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:5",
+    "name": "Pompe / Missouri",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7422965/",
+      "https://pubmed.ncbi.nlm.nih.gov/33073009/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:6",
+    "name": "Pompe / California",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/33073007/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:7",
+    "name": "X-ALD / Minnesota",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6619352/",
+      "https://pubmed.ncbi.nlm.nih.gov/31074578/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:8",
+    "name": "X-ALD / Pennsylvania",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9036281/",
+      "https://pubmed.ncbi.nlm.nih.gov/35466195/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/cohorts:9",
+    "name": "X-ALD / California",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8167547/",
+      "https://pubmed.ncbi.nlm.nih.gov/33920672/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/mld:1",
+    "name": "MLD / German pilot",
+    "kind": "PubMed",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/39292923/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/mld:2",
+    "name": "MLD / German pilot",
+    "kind": "NEJM",
+    "links": [
+      "https://www.nejm.org/doi/full/10.1056/NEJMc2407165"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/sma:1",
+    "name": "SMA / New York",
+    "kind": "abstract",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/35835557/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/sma:2",
+    "name": "SMA / Massachusetts",
+    "kind": "abstract",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/34071063/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/sma:3",
+    "name": "SMA / New York",
+    "kind": "full text",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576300/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/sma:4",
+    "name": "SMA / Massachusetts",
+    "kind": "full text",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8162354/#IJNS-07-00026-t001"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/sma:5",
+    "name": "SMA / Australia",
+    "kind": "abstract",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/34839535/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "legacy/sma:6",
+    "name": "SMA / Germany",
+    "kind": "pilot report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/33789695/"
+    ],
+    "sourceHash": "74aa0b79c63d7f81875f51314d1e613d58cdcff104473c5eeafa29a1a67758a9"
+  },
+  {
+    "id": "prior/R1.1",
+    "name": "TRAFFIC and TRANSPORT",
+    "kind": "report",
+    "links": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4764353/",
+      "https://pubmed.ncbi.nlm.nih.gov/25981758/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R1.2",
+    "name": "EVOLVE",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/29099344/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R1.3",
+    "name": "EXPAND",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/29099333/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R1.4",
+    "name": "SIMPLIFY",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/36343646/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R2.1",
+    "name": "ASCEND",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/24836312/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R2.2",
+    "name": "CAPACITY",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/21571362/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R2.3",
+    "name": "INPULSIS",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/24836310/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R2.4",
+    "name": "INBUILD",
+    "kind": "report",
+    "links": [
+      "https://clinicaltrials.gov/study/NCT02999178",
+      "https://pubmed.ncbi.nlm.nih.gov/31566307/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R3.1",
+    "name": "FAST-1 and FAST-2",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/20818888/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R3.2",
+    "name": "FAST-3",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/22123383/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R3.3",
+    "name": "COMPACT",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/28328347/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R3.4",
+    "name": "VANGUARD",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/36868261/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R4.1",
+    "name": "REGAIN",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/29066163/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R4.2",
+    "name": "ADAPT",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/34146511/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R4.3",
+    "name": "CHAMPION MG",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/38319212/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R4.4",
+    "name": "MycarinG",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/37059507/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R5.1",
+    "name": "A-LONG",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/24227821/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R5.2",
+    "name": "B-LONG",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/24304002/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R5.3",
+    "name": "XTEND-1",
+    "kind": "report",
+    "links": [
+      "https://clinicaltrials.gov/study/NCT04161495",
+      "https://pubmed.ncbi.nlm.nih.gov/36720133/",
+      "https://pubmed.ncbi.nlm.nih.gov/39414418/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  },
+  {
+    "id": "prior/R5.4",
+    "name": "ATLAS-INH",
+    "kind": "report",
+    "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/37003287/"
+    ],
+    "sourceHash": "e4b87f00b671348d2b450af5a01513282b8c102338e6e01736d953e1d095a57c"
+  }
+]

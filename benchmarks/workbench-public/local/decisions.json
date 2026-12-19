@@ -1,0 +1,40 @@
+{
+  "project": "R",
+  "name": "RareBurden Commons",
+  "cutoff": "2025-12-31",
+  "pins": {
+    "R.json": "91d059c25c092716abe934c8c80e5ee26a5c2614c83dfd10f6b022c3500fdfd8",
+    "R.index.json": "4d9cac29675c445e03c9ce6656356097cb2d3b993b155fe0669f59fb055b22b5",
+    "R.receipts.json": "32edb4845d517b095e9f83b4812250bcf456a3273f13c6125403c87d66aa649e",
+    "R.bounds.json": "13c34c5de44b1d3e19d704234532955d4d70d3b4d293d6fe645f93e40c0b09ec",
+    "R.groups.json": "926d28836c9be07a3a2f5ddb521f89a0822867833bf9bfcb8d912ab170cacdc1"
+  },
+  "decisions": {
+    "R1": {
+      "title": "CENTAUR and PHOENIX functional outcomes",
+      "route": "hold",
+      "decision": "Keep the monthly slope, the week 24 model contrasts and the week 48 change separate. Model sensitivity in CENTAUR does not establish why PHOENIX differed. A non-significant subset result cannot establish equivalence.",
+      "reopen": "a harmonised public analysis supplies comparable effects, death handling and a subgroup interaction.",
+      "receipts": [
+        0
+      ]
+    },
+    "R2": {
+      "title": "Survival after treatment switching",
+      "route": "local",
+      "decision": "Separate original assignment, hypothetical uninterrupted exposure and extension participation. PHOENIX supplies a separate randomised comparison. Its reported interval includes both benefit and harm. The conference file date alone cannot establish first publication.",
+      "reopen": "a public sensitivity analysis tests the switching assumptions with comparable follow-up and censoring.",
+      "receipts": [
+        0,
+        1
+      ]
+    },
+    "R3": {
+      "title": "PRO-ACT matching and comparator reuse",
+      "route": "hold",
+      "decision": "The paper describes 85 matches and displays the original 89-person treated cohort. The original treated curve also underlies other comparisons. Changing controls cannot create an independent treated sample or recover a matched-only effect.",
+      "reopen": "a report explicitly identifies the treated risk set and estimator for the matched pairs alone.",
+      "receipts": []
+    }
+  }
+}

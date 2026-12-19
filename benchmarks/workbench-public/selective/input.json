@@ -1,0 +1,69 @@
+{
+  "id": "R4",
+  "publicOnly": true,
+  "cutoff": "2026-12-18",
+  "sources": [
+    {
+      "id": "centaur",
+      "identifier": "32877582",
+      "family": "CENTAUR",
+      "date": "2020-12-31",
+      "locator": "Methods and modified intention-to-treat ALSFRS-R analysis"
+    },
+    {
+      "id": "phoenix",
+      "identifier": "https://www.sec.gov/Archives/edgar/data/1658551/000119312524062878/d787565dex991.htm",
+      "family": "PHOENIX",
+      "date": "2024-03-08",
+      "locator": "Exhibit 99.1, study results and subset meeting CENTAUR criteria"
+    }
+  ],
+  "rows": [
+    {
+      "row": "slope",
+      "ref": "centaur",
+      "population": "modified ITT",
+      "endpoint": "ALSFRS-R",
+      "time": "24w",
+      "measure": "points/month",
+      "analysis": "PB vs placebo",
+      "value": 0.42,
+      "n": null
+    },
+    {
+      "row": "early",
+      "ref": "centaur",
+      "population": "modified ITT",
+      "endpoint": "ALSFRS-R",
+      "time": "24w",
+      "measure": "p",
+      "analysis": "slope difference",
+      "value": 0.03,
+      "n": null
+    },
+    {
+      "row": "late",
+      "ref": "phoenix",
+      "population": "PHOENIX enrolled",
+      "endpoint": "ALSFRS-R",
+      "time": "48w",
+      "measure": "p",
+      "analysis": "change difference",
+      "value": 0.667,
+      "n": null
+    },
+    {
+      "row": "enrolled",
+      "ref": "phoenix",
+      "population": "PHOENIX enrolled",
+      "endpoint": "enrolment",
+      "time": "baseline",
+      "measure": "count",
+      "analysis": "both arms",
+      "value": 664,
+      "n": 664
+    }
+  ],
+  "decision": "Slope and fixed-time change are different estimands. Death handling and a transportable interaction require direct verification.",
+  "history": []
+}
