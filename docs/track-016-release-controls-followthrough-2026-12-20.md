@@ -111,3 +111,26 @@ metadata-audit identity. The full harness and required hosted checks must pass
 on the receiving change before ordinary protected integration. Actual command
 receipts and final commit/tree identities are retained with the receiving PR
 and linked issues; this document does not claim a future run.
+
+
+## Executed engineering-candidate recovery
+
+The clean committed implementation at `19ecd28d34a6b91a0f6dfa7337e6854b1473835a`, tree
+`4d609dd5a0e7810d1982d38c35bb96f87f101eb0`, passed the actual recovery drill. Both
+bundle and source-archive restorations matched 2,313 regular tracked files
+(45,201,460 bytes) and separately passed offline programme validation.
+All 22 recorded commands succeeded; temporary restorations were removed.
+The recognized Conductor gitlink was verified as metadata only.
+
+The exact [recovery receipt](track-016-release-recovery-receipt-2026-12-20.json)
+is retained with SHA-256 `b96e7bc398fd91207eaa1bcc9d6d93a120694dfdd6b15f19e9755218b57c36b5`. Its
+supporting bundle, archive, inventory and command logs are retained in the
+receiving evidence packet. The receipt describes the earlier committed
+engineering candidate; this later evidence record is not part of that candidate.
+Technical evidence is now recorded in readiness, while owner acceptance,
+production and release authorization remain pending.
+
+The implementation passed the complete local `make check` with 2,456 tests.
+An actual invocation of `make release-check` without the required release inputs
+stopped at its authorization prerequisite, before preparation. Hosted checks and
+receiving-main identity are recorded with the PR and issues after execution.

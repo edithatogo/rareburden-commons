@@ -347,3 +347,20 @@ historical index and all its remaining evidence bindings retain their bytes;
 this is neither a regenerated historical receipt nor a current-policy bypass.
 The failed run and subsequent receiving checks are retained with the change's
 evidence packet.
+
+
+### Executed technical receipt
+
+The full source gate passed 2,456 tests in 39.26 seconds (74.61 seconds for
+`make check`) before source commit `19ecd28d34a6b91a0f6dfa7337e6854b1473835a` was published.
+Its tree is `4d609dd5a0e7810d1982d38c35bb96f87f101eb0`. The actual clean-candidate
+recovery then passed both Git-bundle and source-archive restoration with 2,313
+regular files and 45,201,460 tracked bytes, followed by offline programme
+validation in each restoration. All 22 command records passed, both temporary
+restorations were removed, and all 47 retained file bindings were verified.
+The real receipt is `docs/track-016-release-recovery-receipt-2026-12-20.json`.
+
+This later evidence commit records that observed candidate without pretending
+that it contained its own receipt. Current owner, production and release gates
+remain pending. The explicit missing-input release gate was also observed to
+stop before preparation. Hosted and receiving-main checks remain required.

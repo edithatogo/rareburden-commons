@@ -64,12 +64,12 @@ continuity:
 # A later executed, exact-candidate receipt may be recorded without accepting
 # its candidate or satisfying the owner, production, or release gates below.
 technical_recovery_evidence:
-  state: "pending"
+  state: "recorded"
   scope: "offline_repository_recovery"
-  receipt_locator: null
-  receipt_sha256: null
-  candidate_commit: null
-  candidate_tree: null
+  receipt_locator: "docs/track-016-release-recovery-receipt-2026-12-20.json"
+  receipt_sha256: "b96e7bc398fd91207eaa1bcc9d6d93a120694dfdd6b15f19e9755218b57c36b5"
+  candidate_commit: "19ecd28d34a6b91a0f6dfa7337e6854b1473835a"
+  candidate_tree: "4d609dd5a0e7810d1982d38c35bb96f87f101eb0"
 
 production_operations_gate:
   state: "pending"
