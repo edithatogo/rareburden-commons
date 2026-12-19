@@ -327,3 +327,32 @@ readiness gate because the recorded owner disposition is expired. The earlier
 shallow-history failure was resolved by fetching the exact declared historical
 commit; no history or receipt was rewritten. Full-check and merge acceptance
 remain blocked until the owner supplies qualifying current evidence.
+
+## Scorecard remediation — 2026-12-19
+
+Scoped by `edithatogo/repository-standards#60`, delivered through existing
+security PR #387. Application dependency repair remains owned by PR #383.
+The decision and evidence record is `docs/scorecard-remediation-2026-12-19.md`.
+
+- [x] Capture the default-branch Scorecard report and identify the top three
+  proportionate repairs, preserving the sole-maintainer operating model.
+- [x] Replace the 13 archive-tool pip installs with a complete, hash-locked,
+  wheel-only closure; separate installation from the HPO step receiving
+  credentials and retain the manual triggers and source-rights conditions.
+- [x] Restore the complete Apache 2.0 software licence with the existing
+  copyright, preserving the separate data and documentation licensing policy.
+- [x] Reject missing hashes and wheel-policy resets; audit the archive closure
+  even if another dependency scope fails, preserving the failing job result;
+  maintain its generated lock with the existing Renovate updater.
+- [x] Correct the expired owner disposition's live state to pending without
+  changing the original receipt or validator; test that reactivation still fails.
+- [x] Complete the full local harness (2,223 tests), archive audit and agent
+  review, and regenerate the 801 packaged runtime projections.
+- [ ] Qualify all applicable current-head hosted checks before integration.
+- [ ] Receive the qualified source work, remeasure the default branch and
+  reconcile central issue #60 and the bounded Track 016 issue #15.
+
+The expired September receipt remains historical. Its corrected pending state
+does not authorize production, release, new scientific activation or renewed
+owner acceptance. Track 016 remains blocked. No mandatory human approver,
+new credentials, data acquisition or release publication is introduced.

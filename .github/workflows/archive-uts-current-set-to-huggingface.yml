@@ -24,8 +24,11 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Install pinned archive client
-        run: python3 -m pip install --disable-pip-version-check "huggingface-hub==0.36.0"
+      - name: Install hash-locked archive tools
+        run: >-
+          python3 -m pip install --disable-pip-version-check
+          --require-hashes --only-binary=:all:
+          --requirement .github/requirements/archive.txt
       - name: Archive missing current releases
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

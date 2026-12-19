@@ -1,0 +1,5 @@
+# Direct dependencies for the manually dispatched archive and metadata tools.
+# Keep application/release dependencies in pyproject.toml and uv.lock.
+# Regenerate archive.txt with the documented hash-locked compile command.
+huggingface-hub==0.36.0
+jsonschema==4.26.0

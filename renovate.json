@@ -19,6 +19,11 @@
     "requirements.txt",
     "requirements-dev.txt"
   ],
+  "pip-compile": {
+    "managerFilePatterns": [
+      "/^\\.github/requirements/archive\\.txt$/"
+    ]
+  },
   "packageRules": [
     {
       "description": "Group non-major GitHub Actions updates",
