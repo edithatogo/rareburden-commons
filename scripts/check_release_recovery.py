@@ -242,7 +242,11 @@ def _tree_inventory(
         _require(len(files) < MAX_FILES, "tracked file count exceeds limit")
         disk_path = root.joinpath(*path.parts)
         _require(
-            not any(parent.is_symlink() for parent in disk_path.parents if parent != root),
+            not any(
+                parent.is_symlink()
+                for parent in disk_path.parents
+                if parent != root and parent.is_relative_to(root)
+            ),
             f"symlink parent in source: {name}",
         )
         _check_mode(disk_path, mode)

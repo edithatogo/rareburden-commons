@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import tarfile
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,7 @@ from scripts.check_release_recovery import (
     _extract_archive,
     _inspect_source,
     _sha256,
+    _tree_inventory,
     _verify_files,
     main,
     qualify,
@@ -115,6 +117,39 @@ def test_ignored_output_does_not_dirty_source(candidate: Path) -> None:
     )
     assert git(candidate, "status", "--porcelain") == ""
     assert (candidate / "outputs" / "recovery" / "receipt.json").is_file()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX temporary-directory symlink regression")
+def test_recovery_allows_symlinked_temporary_ancestor_outside_root(
+    candidate: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    physical = tmp_path / "physical-temp"
+    physical.mkdir()
+    linked = tmp_path / "linked-temp"
+    linked.symlink_to(physical, target_is_directory=True)
+    monkeypatch.setattr(tempfile, "tempdir", str(linked))
+
+    receipt = validate_receipt(qualify(candidate, tmp_path / "linked-temp-recovery"))
+    restored_inventory = next(
+        command for command in receipt["commands"] if command["label"] == "bundle_inventory"
+    )
+    assert Path(restored_inventory["cwd"]).is_relative_to(linked)
+    assert receipt["outcome"] == "passed"
+    assert receipt["claims"] == CLAIMS
+    assert receipt["temporary_restorations_removed"] is True
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX repository-directory symlink rejection")
+def test_inventory_rejects_symlinked_parent_inside_root(candidate: Path, tmp_path: Path) -> None:
+    commit = git(candidate, "rev-parse", "HEAD")
+    tree = git(candidate, "rev-parse", "HEAD^{tree}")
+    original = candidate / "src"
+    outside = tmp_path / "outside-source"
+    original.rename(outside)
+    original.symlink_to(outside, target_is_directory=True)
+
+    with pytest.raises(RecoveryError, match="symlink parent in source: src/rareburden/"):
+        _tree_inventory(candidate, commit, tree, _Commands(), "fixture_inventory")
 
 
 @pytest.mark.parametrize("change", ["tracked", "staged", "untracked"])

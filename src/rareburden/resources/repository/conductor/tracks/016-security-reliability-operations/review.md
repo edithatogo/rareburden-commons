@@ -364,3 +364,21 @@ This later evidence commit records that observed candidate without pretending
 that it contained its own receipt. Current owner, production and release gates
 remain pending. The explicit missing-input release gate was also observed to
 stop before preparation. Hosted and receiving-main checks remain required.
+
+
+### Hosted portability finding and repair
+
+PR #394's first hosted candidate passed every required context, all supported
+Linux Python versions, Windows portability and the coverage/distribution job.
+Its macOS portability job failed 12 recovery tests after 2,444 passes because
+an ancestor check continued above the trusted restored repository and rejected
+macOS's normal /var symlink. That broader matrix failure prevented integration.
+The actual failed log is retained with the receiving evidence.
+
+The defect was reproduced locally with a complete fixture recovery below a
+linked temporary-directory ancestor. The minimal repair checks only ancestors
+strictly inside the repository root, preserving rejection of an internal src
+directory link. Both cases are explicit POSIX regressions; all 32 focused
+recovery tests pass. This does not change archive member checks, candidate
+identity, receipt format or authority. Final full and hosted qualification
+remain receiving evidence for the repaired head.

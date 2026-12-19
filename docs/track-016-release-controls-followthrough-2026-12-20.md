@@ -134,3 +134,13 @@ The implementation passed the complete local `make check` with 2,456 tests.
 An actual invocation of `make release-check` without the required release inputs
 stopped at its authorization prerequisite, before preparation. Hosted checks and
 receiving-main identity are recorded with the PR and issues after execution.
+
+
+## Hosted portability correction
+
+The first hosted candidate exposed a macOS recovery-path defect: the checker
+inspected filesystem ancestors above the trusted restored repository and
+rejected the system /var symlink. The repair limits that check to paths inside
+the repository. A real fixture round trip through an external linked temporary
+ancestor now succeeds, while an internal source-directory symlink still fails.
+The original failure and final receiving results are retained with PR #394.

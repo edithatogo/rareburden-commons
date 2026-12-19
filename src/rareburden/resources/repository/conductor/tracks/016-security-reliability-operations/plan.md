@@ -489,3 +489,11 @@ version remains 0.3.0rc2; its published tag and assets are immutable. A new
 versioned candidate, exact qualification, advisory review and attributable owner
 release decision remain separate requirements. No production, controlled-data,
 empirical or independent-human acceptance is created by these source repairs.
+
+
+### Hosted portability repair — 2026-12-20
+
+- [x] Restrict recovery's symlink-parent check to ancestors inside the repository
+  and retain internal-link rejection. Reproduce the macOS temporary-path failure
+  with a real fixture recovery through an external symlink, then add both boundary
+  regressions. Required hosted receiving checks still govern integration.
