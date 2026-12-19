@@ -1,0 +1,50 @@
+[
+  {
+    "id": "RH1",
+    "title": "Healing may precede pain relief",
+    "refs": [
+      "R1",
+      "R2",
+      "R7"
+    ]
+  },
+  {
+    "id": "RH2",
+    "title": "Limited room to improve may mask durable relief",
+    "refs": [
+      "R3",
+      "R4"
+    ]
+  },
+  {
+    "id": "RC1",
+    "title": "Mineral response and symptom hierarchy diverge",
+    "refs": [
+      "R1",
+      "R2"
+    ]
+  },
+  {
+    "id": "RC2",
+    "title": "Radiographs and pain give different signals over time",
+    "refs": [
+      "R3",
+      "R4"
+    ]
+  },
+  {
+    "id": "RE1",
+    "title": "Dental morbidity escapes the skeletal summary",
+    "refs": [
+      "R3",
+      "R5"
+    ]
+  },
+  {
+    "id": "RE2",
+    "title": "A tissue endpoint offers a limited bridge",
+    "refs": [
+      "R6"
+    ]
+  }
+]
