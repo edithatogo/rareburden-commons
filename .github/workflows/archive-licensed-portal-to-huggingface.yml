@@ -36,13 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Install pinned archive client
+      - name: Install hash-locked archive tools
         run: >-
           python3 -m pip install --disable-pip-version-check
-          "huggingface-hub==0.36.0" "jsonschema==4.26.0"
+          --require-hashes --only-binary=:all:
+          --requirement .github/requirements/archive.txt
       - name: Archive exact authorized batch, verify and discard
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

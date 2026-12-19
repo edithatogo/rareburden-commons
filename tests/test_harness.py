@@ -4,6 +4,9 @@ import json
 import tarfile
 import zipfile
 from pathlib import Path
+from textwrap import indent
+
+import pytest
 
 from scripts.build_distributions import _canonicalise_sdist, _canonicalise_wheel
 from scripts.check_built_package import PackageCheckError, inspect_sdist, inspect_wheel
@@ -103,6 +106,64 @@ def test_workflow_policy_reports_malformed_and_missing_jobs(tmp_path: Path) -> N
     empty = _workflow(tmp_path / "empty.yml", "name: empty\non: push\npermissions: {}\njobs: {}\n")
     assert "cannot parse" in validate_workflow(malformed)[0]
     assert any("non-empty mapping" in item for item in validate_workflow(empty))
+
+
+@pytest.mark.parametrize(
+    ("command", "failure"),
+    [
+        (
+            "python3 -m pip install --require-hashes --only-binary=:all: -r tools.txt",
+            None,
+        ),
+        ("pip3 install --require-hashes --only-binary :all: -r tools.txt", None),
+        ("pip install --only-binary=:all: -r tools.txt", "--require-hashes"),
+        ("pip install --require-hashes -r tools.txt", "--only-binary=:all:"),
+        (
+            "pip install --require-hashes --no-require-hashes --only-binary=:all: -r tools.txt",
+            "--require-hashes",
+        ),
+        (
+            "pip install --require-hashes --only-binary=:all: --no-binary=:all: -r tools.txt",
+            "--only-binary=:all:",
+        ),
+        (
+            "pip install --require-hashes --only-binary=:all: --only-binary=:none: -r tools.txt",
+            "--only-binary=:all:",
+        ),
+        (
+            "pip install --require-hashes --only-binary :all: --only-binary :none: -r tools.txt",
+            "--only-binary=:all:",
+        ),
+        (
+            "pip install --require-hashes --only-binary=:all: -r tools.txt\npip install mutable",
+            "--require-hashes",
+        ),
+        (
+            "pip install --require-hashes --only-binary=:all: -r tools.txt && pip install mutable",
+            "--require-hashes",
+        ),
+        ("python3 scripts/audit_hpo_history.py --help", None),
+    ],
+)
+def test_workflow_policy_enforces_hash_locked_wheel_installs(
+    tmp_path: Path, command: str, failure: str | None
+) -> None:
+    path = _workflow(
+        tmp_path / "archive.yml",
+        "on: workflow_dispatch\n"
+        "permissions: {contents: read}\n"
+        "jobs:\n"
+        "  archive:\n"
+        "    runs-on: ubuntu-latest\n"
+        "    timeout-minutes: 10\n"
+        "    steps:\n"
+        "      - run: |\n" + indent(command, "          ") + "\n",
+    )
+    errors = validate_workflow(path)
+    if failure is None:
+        assert errors == []
+    else:
+        assert any(failure in error for error in errors)
 
 
 def test_schema_collection_check_detects_duplicates_and_invalid_ids(tmp_path: Path) -> None:
