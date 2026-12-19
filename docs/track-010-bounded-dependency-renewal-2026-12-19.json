@@ -1,0 +1,100 @@
+{
+  "artifact_relocations": [
+    {
+      "path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-19.json",
+      "proposal_path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-08-27.json",
+      "sha256": "b8ce55c59fecfc973015d9830fd536dfa0a447701992e162b11e6d9e32053d35"
+    }
+  ],
+  "artifacts": {
+    "candidate_manifest": {
+      "path": "manifests/burden/track-010-maintenance-proposed-2026-12-19.json",
+      "sha256": "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
+    },
+    "compatibility_receipt": {
+      "path": "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-19.json",
+      "sha256": "e6585401c0bb717e189282a6e0b5941039f7096aae6018f293a3f73e8c742a1e"
+    },
+    "engine_receipt": {
+      "path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-19.json",
+      "sha256": "b8ce55c59fecfc973015d9830fd536dfa0a447701992e162b11e6d9e32053d35"
+    }
+  },
+  "authority": {
+    "bounded_alpha_interface_renewal": true,
+    "bounded_synthetic_technical_acceptance": true,
+    "community_representation": false,
+    "controlled_data_activation": false,
+    "empirical_parameter_activation": false,
+    "engineering_approval": false,
+    "independent_review": false,
+    "patient_community_approval": false,
+    "production_operations": false,
+    "production_release_authority": false,
+    "public_aggregate_execution": false,
+    "publication_authority": false,
+    "release_authority": false,
+    "scientific_approval": false,
+    "track009_dependency_satisfied_for_new_candidate": true,
+    "track016_owner_acceptance_renewed": false
+  },
+  "candidate_version": "2026-12-19",
+  "historical_records": [
+    {
+      "path": "manifests/burden/track-010-post-dependency-candidate-2026-08-27.json",
+      "sha256": "985f60fb2c7a254db11e4d7b3ae359e1df9e11260933092e09417132a2ab05b7"
+    },
+    {
+      "path": "manifests/burden/track-010-post-dependency-compatibility-2026-08-27.json",
+      "sha256": "0c24eeb018d41f72b664d62db8122137a117fdbb96f37b1c40e38cdfb95227e3"
+    },
+    {
+      "path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-08-27.json",
+      "sha256": "1fd16ee544eb08daedebc8a74f0dabd35cd813bcf8b0489edfab5f12ff287dbf"
+    },
+    {
+      "path": "docs/decisions/2026-08-29-track-010-bounded-alpha-freeze.yml",
+      "sha256": "b54ed949229c91ee85901185e4eb167a3102cc341dc6d42cab5251ba09ff2fb9"
+    },
+    {
+      "path": "docs/track-010-alpha-freeze-readiness-2026-08-21.yml",
+      "sha256": "f319deab276b8a5fd7396222b40fa9d5e3d3b890e6792e6a620c049aa70044a7"
+    },
+    {
+      "path": "docs/track-010-alpha-assurance-receipt-2026-08-29.yml",
+      "sha256": "3fd9740be61e0e6b1a3b31eab3094e4572a5f3abc73d470e1172dcb57f0c19e7"
+    }
+  ],
+  "invalidation": [
+    "Any approved current source, schema, fixture, generator, dependency lock or artifact drift requires a new exact owner decision.",
+    "Any missing or altered central approval, historical record, versioned renewal or current Track009 qualification fails closed.",
+    "Any numerical, provenance, containment or deterministic replay failure blocks current applicability.",
+    "No additional relocation, historical lock fallback, expiry extension, broader authority or new empirical/controlled/public-aggregate execution is permitted."
+  ],
+  "owner_decision": {
+    "path": "docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json",
+    "sha256": "820bcdfbb14b713cd7ddfdbe2f5a2ad22dd823bc3b246e93058e5a4e792f659d"
+  },
+  "record_type": "bounded_dependency_technical_renewal",
+  "relocation_policy": "The original proposal manifest and compatibility receipt retain their exact approved bytes. Their historical logical engine pathname resolves only to the fresh dated receipt listed above. Only disposable replay roots stage those fresh bytes at the logical pathname; no August repository record is replaced.",
+  "reproduction": {
+    "approved_receipt_python": "3.13.5",
+    "logical_analysis_created_at": "2026-12-19T00:00:00Z",
+    "manifest_and_compatibility": "Two isolated builds from current approved inputs must reproduce the exact approved proposal bytes.",
+    "observed_runtime_policy": "The actual interpreter version is retained; this comparison does not claim execution on an untested runtime.",
+    "synthetic_computation": "Two current-runtime executions must agree byte for byte. CPython 3.13.5 must reproduce the approved engine receipt exactly. On supported Python 3.12-3.14 only the observed runtime.python_version metadata may differ; every other numerical, provenance and authority field must match. Neither the approved receipt nor the observed results are rewritten."
+  },
+  "schema_version": "1.0.0",
+  "scope": "Renew the bounded synthetic technical acceptance and alpha interface applicability only for the exact approved dependency closure. The unchanged historical freeze does not confer current authority without this versioned qualification and the recorded owner decision.",
+  "source": {
+    "commit": "0230dc944be8cf86d6ebe9f39466a79d8ba86030",
+    "lockfile_sha256": "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45",
+    "tree": "7ba203a65d891bc7256ffd6e828773a46362ae9b"
+  },
+  "track": "010-public-burden-engine",
+  "track016_effect": "The expired Track016 owner disposition stays expired and its current state stays pending. This renewal creates no production operations, publication or release authority.",
+  "track_009_current_qualification": {
+    "path": "docs/track-009-bounded-synthetic-technical-receipt-2026-12-19.yml",
+    "sha256": "ecd96cfa3ab75f51cc6c07a8c77ef261179f2674ec1471729efebda8af744ee1"
+  }
+}

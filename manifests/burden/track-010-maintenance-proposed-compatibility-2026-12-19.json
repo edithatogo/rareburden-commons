@@ -1,0 +1,57 @@
+{
+  "adapter": {
+    "direct_empirical_input": false,
+    "stable_surface": false,
+    "state": "versioned_provisional"
+  },
+  "analysis_result_schema": {
+    "path": "schemas/analysis-result.schema.json",
+    "sha256": "55624184689e8ce7089ec85abf01ea8aba672ea3a0ce55eabb772a8b3559a094"
+  },
+  "analysis_specification": {
+    "path": "examples/analyses/expected-population-synthetic.yml",
+    "sha256": "0261fdc53f786a42af39a5c80bac9b5d2dfb258c8129952977fd6379636d5320"
+  },
+  "cli_implementation": {
+    "path": "src/rareburden/cli.py",
+    "sha256": "83fcc813dd7bee803cc0fa179c2147c5293bb42d1be7be74edf622da02fdf55e"
+  },
+  "comparison": "corrected Track 010 interface bound to completed Track 009 contract",
+  "dependency_lock": {
+    "path": "uv.lock",
+    "sha256": "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45"
+  },
+  "engine_receipt": {
+    "path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-08-27.json",
+    "sha256": "b8ce55c59fecfc973015d9830fd536dfa0a447701992e162b11e6d9e32053d35"
+  },
+  "interpretation": "Corrected fail-closed interface and deterministic synthetic execution only; not empirical activation, independent review, Track 003 eligibility, alpha freeze, publication or release authority.",
+  "model_implementation": {
+    "path": "src/rareburden/model.py",
+    "sha256": "45a46dca0a00ace72c2293845cee158910cf4317dc288e64a691048b9ee8fda5"
+  },
+  "reference_contract": {
+    "path": "docs/burden-engine-010-reference.md",
+    "sha256": "f44bae5abd28e0208b10f6e9217109552b3ba9f9f5553412b0194d8c578dbf87"
+  },
+  "schema_version": "1.0.0",
+  "status": "bounded_post_dependency_preparation_only_not_alpha",
+  "synthetic_quality_disposition": {
+    "path": "docs/track-010-post-dependency-quality-disposition-2026-08-27.yml",
+    "sha256": "6aa181220ffc822ec9ec0418cffd74cdee12a91c56f8133c0999e52bc276d440"
+  },
+  "track": "010-public-burden-engine",
+  "track_003_interface_profile": {
+    "binding_state": "feature_disabled_provisional_not_eligible",
+    "path": "examples/demonstrators/003-ledger-profile.yml",
+    "sha256": "b79a41752279db0b73ca721b9a8eaed383be63513c083eefc0d43635ccfaec98"
+  },
+  "track_009_bounded_completion": {
+    "path": "docs/decisions/2026-08-26-track-009-bounded-completion-authorization.yml",
+    "sha256": "c8a0618e0c667f6fd5c3bdb4f2f2956b0946e7786a6a6f0d422f887bc0944e84"
+  },
+  "track_009_contract_freeze": {
+    "path": "manifests/ledger/track-009-v0.4-contract-freeze.json",
+    "sha256": "0b655589377921e55b88109aa121be6070718d6ebf21bc31602019a25039557a"
+  }
+}

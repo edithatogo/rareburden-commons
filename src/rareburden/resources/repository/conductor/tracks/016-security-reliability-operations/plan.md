@@ -281,6 +281,41 @@
   decision. Track 016 stays **Planned**; status, register and roadmap
   entries are unchanged.
 
+
+## Coordinated security dependency repair — 17 December 2026
+
+- [x] Regenerate the native lock and hash-bearing requirement exports for the
+  security updates represented by PRs #378–383, using #383 as the integration
+  candidate. Retain supported Python 3.12–3.14 and the existing project APIs.
+- [x] Select filelock 4.6.1, virtualenv 21.18.1, certifi 2026.11.20, msgpack 1.2.4,
+  urllib3 2.8.1 and setuptools 84.2.1. The setuptools constraints match the
+  coordinated build/dev change already proposed by #378.
+- [x] Prepare the exact candidate and record the current owner disposition
+  through the existing process. Final hosted qualification and integration are
+  receiving gates tracked in PR #383 and repository-standards issue #60.
+
+The first native audit after fixing filelock still reported seven advisory
+records across certifi, msgpack, setuptools and urllib3. Independent merges of
+the old security candidates would retain those known findings. The recommended
+integration candidate therefore preserves all six intended updates together,
+with native lock generation, generated exports and package projections in one
+reviewable change. Alternative separate branches remain open until a canonical
+merge is verified; none is treated as accepted or superseded merely because this
+candidate exists. No advisory exception, support-floor change, expiry refresh,
+scientific acceptance or release authority is introduced.
+
+Native preparation evidence: the 88-package lock was generated with uv 0.13.15;
+all 84 packages in the native audit report have zero reported advisories. Lock,
+hash-export and runtime-asset consistency checks pass. The required `make check`
+reaches the unchanged Track 010 post-dependency candidate and refuses its stale
+dependency binding. Track 009's exact-candidate owner receipt explicitly requires
+regeneration and a new disposition after lock drift; the separate Track 016
+owner disposition is expired. Those records and their refusal conditions remain
+unchanged. A fresh full pytest attempt was terminated by the constrained shared
+executor (exit 137), so it is not a successful validation result. Current-head
+hosted tests and refreshed candidate-specific evidence remain required before
+merge; the security repair itself does not confer those approvals.
+
 ## Dependency review follow-up — 2026-12-17
 
 - [x] Replace the 28 mutable Harden-Runner references in PR #387 with the
@@ -288,9 +323,10 @@
   `a0aec960f8e7f7f2a0335a089fb53d28a4bedeab` across 24 workflows.
   The upstream tag and action metadata were checked; audit mode is supported on
   the existing Linux, macOS and Windows hosted runners.
-- [ ] Run `make check` and qualify all applicable exact-head hosted gates before
-  integration. The execution workspace was offline when this focused pin repair
-  was prepared; no local test success is claimed.
+- [x] Run `make check` and qualify the PR #387 candidate before integration.
+  Candidate `6fcc5e9f0863a5de4456eab0392a794300ea6997` passed the full local
+  harness and all required hosted gates before merge
+  `f4d7c5e10078270938f952d1a3b764b22e565dff` on 19 December.
 
 The selected option retains the existing audit policy and trigger boundaries,
 with an immutable revision preventing a floating major tag from changing the
@@ -310,7 +346,9 @@ scientific acceptance, production readiness or release authority.
   `docs/quality-frontier-evidence-2026-08-15.md` and enforced by
   `scripts/check_renovate_readiness.py`. The shared Renovate preset, bounded
   update limits and generated-requirements exclusions are unchanged.
-- [ ] Qualify the repaired branch through the applicable current-head checks.
+- [x] Qualify the PR #387 updater repair through its current-head checks;
+  CI run `50464909689` passed the supported Python and portability matrices
+  plus coverage, reproducibility and distribution assurance.
 
 This is a repair of configuration drift, not a new updater-policy decision.
 Keeping both version-update configurations would continue to violate the
@@ -348,7 +386,10 @@ The decision and evidence record is `docs/scorecard-remediation-2026-12-19.md`.
   changing the original receipt or validator; test that reactivation still fails.
 - [x] Complete the full local harness (2,223 tests), archive audit and agent
   review, and regenerate the 801 packaged runtime projections.
-- [ ] Qualify all applicable current-head hosted checks before integration.
+- [x] Qualify PR #387 through all required current-head hosted checks and
+  receive it at `f4d7c5e10078270938f952d1a3b764b22e565dff`. The existing
+  application-development advisories remain owned by PR #383; the production
+  and new archive audit scopes both passed.
 - [ ] Receive the qualified source work, remeasure the default branch and
   reconcile central issue #60 and the bounded Track 016 issue #15.
 
@@ -356,3 +397,26 @@ The expired September receipt remains historical. Its corrected pending state
 does not authorize production, release, new scientific activation or renewed
 owner acceptance. Track 016 remains blocked. No mandatory human approver,
 new credentials, data acquisition or release publication is introduced.
+
+## Dependency candidate integration — 2026-12-19
+
+- [x] Carry the received #387 workflow, licence and pending-readiness repairs
+  into existing PR #383, resolving only the combined Conductor narrative and
+  generated runtime projections. The application's native lock and exports
+  retain their qualified dependency bytes.
+- [x] Record the exact-candidate dependency requalification packet and actual
+  owner disposition, then integrate versioned Track 009/010 technical evidence
+  with strict current input and historical-integrity checks. The combined
+  local and hosted qualification results are recorded with the receiving PR.
+
+The original August receipts remain unchanged. A historical lock substitution
+does not carry their owner acceptance to this changed dependency closure.
+The owner subsequently approved the presented bounded requalification by
+instructing “Complete the remaining work.” The new attributable decision is
+recorded in
+`docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json`;
+its scope and versioned evidence are described in
+`docs/dependency-requalification-2026-12-19.md`. Current acceptance requires the
+new decision and exact current input/artifact bindings. The full integrated
+suite and final hosted receiving checks remain required. No release, empirical
+activation or independent review is claimed.

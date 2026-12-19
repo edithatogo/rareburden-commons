@@ -6,8 +6,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +20,17 @@ except ModuleNotFoundError:  # Direct script execution from a source checkout.
     from rareburden.schema import SchemaValidationError, validate_document_files
 
 try:
+    from scripts.build_track009_v04_candidate import build
+    from scripts.check_dependency_maintenance_qualification import (
+        APPROVAL,
+        ApprovalError,
+    )
+    from scripts.check_dependency_maintenance_qualification import (
+        validate as validate_approval,
+    )
     from scripts.check_track009_candidate_containment import (
+        ALLOWED_EXPORTS,
+        ALLOWED_INPUTS,
         CandidateContainmentError,
     )
     from scripts.check_track009_candidate_containment import (
@@ -26,7 +38,17 @@ try:
     )
     from scripts.check_track009_source_profile_role import validate as validate_profile_role
 except ModuleNotFoundError:  # Direct script execution has scripts/ on sys.path.
+    from build_track009_v04_candidate import build
+    from check_dependency_maintenance_qualification import (
+        APPROVAL,
+        ApprovalError,
+    )
+    from check_dependency_maintenance_qualification import (
+        validate as validate_approval,
+    )
     from check_track009_candidate_containment import (
+        ALLOWED_EXPORTS,
+        ALLOWED_INPUTS,
         CandidateContainmentError,
     )
     from check_track009_candidate_containment import (
@@ -40,10 +62,14 @@ class Track009SyntheticReceiptError(ValueError):
 
 
 ROOT = Path(__file__).parents[1]
-RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-08-22.yml")
+RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-12-19.yml")
 SCHEMA = Path("schemas/track-009-bounded-synthetic-technical-receipt.schema.json")
 MATRIX = Path("examples/ledger/source-profile-role-structural-synthetic.yml")
 MATRIX_SCHEMA = Path("schemas/source-profile-role-structural-assessment.schema.json")
+CURRENT_MANIFEST = Path("manifests/ledger/track-009-maintenance-proposed-2026-12-19.json")
+CURRENT_MIGRATION = Path(
+    "manifests/ledger/track-009-maintenance-proposed-migration-2026-12-19.json"
+)
 
 
 def _sha256(path: Path) -> str:
@@ -84,6 +110,75 @@ def _git_tree_commit(root: Path, commit: str, expected_tree: str) -> str:
     if tree != expected_tree:
         raise Track009SyntheticReceiptError("candidate commit/tree binding drift")
     return commit
+
+
+def _validate_current_renewal(
+    root: Path,
+    candidate: dict[str, Any],
+    manifest: dict[str, Any],
+    review_document: dict[str, Any],
+) -> None:
+    """Require the owner's current decision and replay the current locked candidate."""
+    try:
+        approval = validate_approval(root)
+    except ApprovalError as exc:
+        raise Track009SyntheticReceiptError(f"current dependency approval failed: {exc}") from exc
+    source = approval["source"]
+    if (
+        candidate["repository_commit"] != source["commit"]
+        or candidate["repository_tree"] != source["tree"]
+        or candidate["commit"] != source["commit"]
+        or candidate["tree"] != source["tree"]
+        or candidate["lockfile"] != "uv.lock"
+        or candidate["lockfile_sha256"] != source["lockfile_sha256"]
+        or candidate["manifest"] != CURRENT_MANIFEST.as_posix()
+        or candidate["migration_receipt"] != CURRENT_MIGRATION.as_posix()
+        or candidate["profile_role_matrix"] != MATRIX.as_posix()
+    ):
+        raise Track009SyntheticReceiptError("current renewal candidate binding drift")
+    if (
+        APPROVAL.as_posix() not in review_document["evidence"]["references"]
+        or review_document["owner_decision"]["decided_at_utc"] != approval["recorded_at_utc"]
+    ):
+        raise Track009SyntheticReceiptError("current renewal owner attribution drift")
+
+    ledgers = [Path(row["path"]) for row in manifest["input_ledgers"]]
+    exports = [Path(row["path"]) for row in manifest["exports"]]
+    if {path.as_posix() for path in ledgers} != ALLOWED_INPUTS or {
+        path.as_posix() for path in exports
+    } != ALLOWED_EXPORTS:
+        raise Track009SyntheticReceiptError("current renewal synthetic inventory drift")
+    schema = Path(candidate["schema"])
+    regenerated = [*exports, CURRENT_MANIFEST, CURRENT_MIGRATION]
+    runs: list[Path] = []
+    with tempfile.TemporaryDirectory(prefix="track009-current-renewal-") as temporary:
+        for index in range(2):
+            run_root = Path(temporary) / f"run-{index + 1}"
+            runs.append(run_root)
+            for relative in [schema, *ledgers]:
+                target = run_root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(_resolve(root, relative.as_posix()), target)
+            build(
+                root=run_root,
+                source_commit=source["commit"],
+                source_tree=source["tree"],
+                schema=schema,
+                ledgers=ledgers,
+                exports=exports,
+                manifest=CURRENT_MANIFEST,
+                migration=CURRENT_MIGRATION,
+            )
+        for relative in regenerated:
+            first = (runs[0] / relative).read_bytes()
+            if first != (runs[1] / relative).read_bytes():
+                raise Track009SyntheticReceiptError(
+                    f"current renewal nondeterministic regeneration: {relative}"
+                )
+            if first != _resolve(root, relative.as_posix()).read_bytes():
+                raise Track009SyntheticReceiptError(
+                    f"current renewal checked-in regeneration drift: {relative}"
+                )
 
 
 def validate(root: Path, receipt_path: Path = RECEIPT, schema_path: Path = SCHEMA) -> None:
@@ -155,6 +250,7 @@ def validate(root: Path, receipt_path: Path = RECEIPT, schema_path: Path = SCHEM
     ):
         raise Track009SyntheticReceiptError("candidate manifest overstates synthetic scope")
 
+    _validate_current_renewal(root, candidate, manifest, review_document)
     validate_profile_role(root, MATRIX, MATRIX_SCHEMA)
     try:
         validate_containment(root)
@@ -190,8 +286,8 @@ def main() -> int:
         print(f"Track 009 bounded synthetic receipt failed: {exc}")
         return 1
     print(
-        "Track 009 bounded synthetic technical receipt passed; global empirical "
-        "gates remain blocked."
+        "Track 009 current dependency renewal passed; approved source, live inputs and lock "
+        "match, current exports regenerate, and global empirical gates remain blocked."
     )
     return 0
 
