@@ -119,7 +119,7 @@ The stable tag may be created only when every criterion marked **Blocking** has 
 | V1-REL-01 | The release includes source, Git history, checksums, citation metadata and a provenance-rich research object | Blocking | Release manifest and archive |
 | V1-REL-02 | The public API/data package is versioned and generated from reviewed release artefacts rather than mutable working data | Blocking | Release pipeline evidence |
 | V1-REL-03 | Two clean release-candidate builds and one separately executed owner-operated reproduction produce equivalent reviewed outputs | Blocking | Verification records |
-| V1-SUS-01 | Primary and privacy-preserving backup operational roles have recorded scope and acceptance | Blocking | Owner roster, acceptance and handoff evidence |
+| V1-SUS-01 | The sole accountable owner has recorded operational scope and acceptance; tested recovery, incapacity and credential-compromise procedures fail closed without creating a backup owner or transferring authority | Blocking | Sole-owner scope and acceptance, hash-bound recovery exercises, and freeze/recovery procedures under ADR-0011 and the 2026-09-08 ownership decision |
 | V1-SUS-02 | Infrastructure, node support and release costs have a funded or institutionally committed operating model | Blocking | Approved sustainability plan |
 | V1-SUS-03 | A contribution, succession and deprecation pathway exists if the founding maintainer withdraws | Blocking | Governance and support policies |
 | V1-SUS-04 | Partner-facing claims distinguish confirmed relationships from invitations or proposals | Blocking | Communications review |
