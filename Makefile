@@ -3,6 +3,8 @@ UV ?= uv
 VERSION := $(shell $(PYTHON) -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
 WHEEL := dist/rareburden-$(subst -,_,$(VERSION))-py3-none-any.whl
 SDIST := dist/rareburden-$(VERSION).tar.gz
+RECOVERY_OUTPUT ?= outputs/release-recovery
+COVERAGE_OUTPUT ?= .
 
 .PHONY: install sync validate validate-catalog validate-roadmap validate-landscape \
 	test coverage critical-coverage typecheck lint format-check links safety compile schemas \
@@ -39,7 +41,8 @@ SDIST := dist/rareburden-$(VERSION).tar.gz
 	track-016-production-release-readiness-check \
 	mutation mutation-score \
 	reproducibility burden-benchmark burden-memory node-bundle-check release-attestation-verify \
-	offline-node-install offline-node-ci build package-check installed-package-check sbom external-receipt-check qualifying-receipts-check package-size-check check ci release-check clean
+	offline-node-install offline-node-ci build package-check installed-package-check sbom external-receipt-check qualifying-receipts-check package-size-check check ci \
+	release-authorization-check release-recovery-check release-prepare release-check clean
 
 package-size-check: build
 	PYTHONPATH=src:. $(PYTHON) scripts/check_package_size_policy.py \
@@ -175,7 +178,7 @@ burden-memory:
 
 track-016-production-release-readiness-check:
 	PYTHONPATH=src:. $(PYTHON) scripts/check_track_016_production_release_readiness.py \
-		docs/track-016-production-release-readiness-2026-08-21.yml --root .
+		docs/track-016-production-release-readiness-2026-12-20.yml --root .
 
 install:
 	$(UV) sync --frozen --extra dev
@@ -202,12 +205,13 @@ test-fast:
 	PYTHONPATH=src:. $(PYTHON) -m pytest -m 'not slow'
 
 coverage:
+	$(PYTHON) -c "import pathlib, sys; pathlib.Path(sys.argv[1]).mkdir(parents=True, exist_ok=True)" "$(COVERAGE_OUTPUT)"
 	PYTHONPATH=src:. $(PYTHON) -m pytest --cov=rareburden --cov-branch \
-		--cov-report=term-missing --cov-report=json:coverage.json \
-		--cov-report=xml:coverage.xml --junitxml=junit.xml
+		--cov-report=term-missing --cov-report=json:"$(COVERAGE_OUTPUT)/coverage.json" \
+		--cov-report=xml:"$(COVERAGE_OUTPUT)/coverage.xml" --junitxml="$(COVERAGE_OUTPUT)/junit.xml"
 
-critical-coverage:
-	PYTHONPATH=src:. $(PYTHON) scripts/check_critical_coverage.py coverage.json
+critical-coverage: coverage
+	PYTHONPATH=src:. $(PYTHON) scripts/check_critical_coverage.py "$(COVERAGE_OUTPUT)/coverage.json"
 
 typecheck:
 	$(PYTHON) -m mypy src/rareburden
@@ -300,12 +304,12 @@ clean:
 build:
 	$(PYTHON) scripts/build_distributions.py --root . --output dist --source-date-epoch 1760000000
 
-package-check:
+package-check: build
 	$(PYTHON) scripts/check_built_package.py --wheel $(WHEEL) --sdist $(SDIST) \
 		--name rareburden --version $(VERSION)
 	$(PYTHON) -m twine check $(WHEEL) $(SDIST)
 
-installed-package-check:
+installed-package-check: build
 	$(PYTHON) scripts/check_installed_package.py --wheel $(WHEEL)
 
 sbom:
@@ -355,4 +359,26 @@ node-staging-provenance-check:
 
 check: node-staging-provenance-check
 
-release-check: ci build package-check installed-package-check sbom
+release-recovery-check:
+	PYTHONPATH=src:. $(PYTHON) -B scripts/check_release_recovery.py \
+		--root . --output "$(RECOVERY_OUTPUT)"
+
+release-authorization-check:
+	@test -n "$(RELEASE_TAG)" || (echo "RELEASE_TAG is required" >&2; exit 2)
+	@test -n "$(AUTHORIZATION_REF)" || (echo "AUTHORIZATION_REF is required" >&2; exit 2)
+	$(PYTHON) -B scripts/check_release_authorization.py --root . \
+		--tag "$(RELEASE_TAG)" --authorization-commit "$(AUTHORIZATION_REF)" \
+		$(if $(AUTHORIZATION_SHA256),--expected-authorization-sha256 "$(AUTHORIZATION_SHA256)")
+
+# Preparation produces reviewable evidence without granting release authority.
+release-prepare: COVERAGE_OUTPUT = outputs/release-preparation
+release-prepare: ci build package-check installed-package-check sbom-check release-recovery-check
+
+# Recursive calls preserve the authorization-before-preparation order with make -j.
+release-check:
+	$(MAKE) release-authorization-check
+	$(MAKE) release-prepare
+	$(PYTHON) -B scripts/check_release_authorization.py --root . \
+		--tag "$(RELEASE_TAG)" --authorization-commit "$(AUTHORIZATION_REF)" \
+		$(if $(AUTHORIZATION_SHA256),--expected-authorization-sha256 "$(AUTHORIZATION_SHA256)") \
+		--check-artifacts

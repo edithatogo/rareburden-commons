@@ -1,52 +1,54 @@
 #!/usr/bin/env python3
-"""Check the owner-operated Track 016 audit boundary."""
+"""Audit current Track 016 preparation without claiming an executed exercise."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
-EXPECTED_COMMIT = "8da7c861a8502e762a7245fe56408ed8c6911bb1"
-EXPECTED_TREE = "e0d772f7d640f395ed6adf66cd611c228611e06c"
+import yaml
+
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.audit_source_identity import inspect_source
+from scripts.check_track_016_production_release_readiness import validate
+
 REQUIRED = (
-    "docs/track-016-production-release-readiness-2026-08-21.yml",
-    "docs/track-016-operations-review-packet.md",
+    "docs/track-016-production-release-readiness-2026-12-20.yml",
+    "docs/decisions/2026-09-08-single-person-repository-operating-model.yml",
     "docs/track-016-owner-operated-exercise-receipt-2026-08-16.json",
     "docs/track-016-real-data-operations-boundary-2026-09-08.yml",
 )
 
 
 def audit(root: Path) -> dict[str, object]:
+    validate(root / REQUIRED[0], root)
     hashes: dict[str, str] = {}
     for relative in REQUIRED:
         path = root / relative
         if not path.is_file():
             raise ValueError(f"missing Track 016 evidence: {relative}")
         hashes[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
-    readiness = (root / REQUIRED[0]).read_text(encoding="utf-8")
-    for marker in (
-        'status: "blocked"',
-        "production_operations_enabled: false",
-        "independent_operator_review_complete: false",
-        "independent_security_review_complete: false",
-        "release_authorized: false",
-    ):
-        if marker not in readiness:
-            raise ValueError(f"Track 016 readiness boundary missing: {marker}")
+    readiness = yaml.safe_load((root / REQUIRED[0]).read_text(encoding="utf-8"))
     return {
+        "schema_version": "2.0.0",
         "track_id": "016-security-reliability-operations",
-        "candidate_commit": EXPECTED_COMMIT,
-        "candidate_tree": EXPECTED_TREE,
+        "preparation_input": readiness["candidate_input"],
+        "inspected_source": inspect_source(root),
         "evidence_sha256": hashes,
-        "owner_operated_checks": "passed_against_exact_baseline",
+        "audit_result": "current_preparation_contract_consistent",
+        "execution_evidence": "not_generated_by_this_metadata_audit",
+        "owner_acceptance": False,
         "independent_security_review": False,
         "independent_operator_review": False,
         "production_operations": False,
         "release_authorized": False,
         "publication_verified": False,
-        "status": "blocked_external_gates_remain",
+        "status": "blocked_applicable_operations_and_release_gates_remain",
     }
 
 

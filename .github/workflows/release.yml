@@ -13,18 +13,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  authorize:
+    name: Verify exact owner publication authority
+    if: github.repository == 'edithatogo/rareburden-commons'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      candidate_commit: ${{ steps.authority.outputs.candidate_commit }}
+      version: ${{ steps.authority.outputs.version }}
+      authorization_commit: ${{ steps.authority.outputs.authorization_commit }}
+      authorization_sha256: ${{ steps.authority.outputs.authorization_sha256 }}
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - name: Check out tagged source with read-only permissions
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate protected-main decision and unused release identity
+        id: authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          approval_commit=$(git rev-parse refs/remotes/origin/main)
+          python3 -B scripts/check_release_authorization.py \
+            --root . --tag "$GITHUB_REF_NAME" \
+            --repository "$GITHUB_REPOSITORY" \
+            --authorization-commit "$approval_commit" \
+            --check-release-absent --github-output "$GITHUB_OUTPUT"
+
   build-attest-release:
     name: Build, attest and publish pre-release
+    needs: authorize
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: release
     permissions:
-      # Required to create the GitHub release and upload its assets.
-      contents: write
-      # Required to obtain short-lived identity for attestations.
-      id-token: write
-      # Required to publish GitHub artifact attestations.
-      attestations: write
+      contents: write # Create a new GitHub release and upload its approved assets.
+      id-token: write # Obtain short-lived identity for attestations.
+      attestations: write # Publish GitHub artifact attestations.
+    env:
+      AUTHORIZATION_REF: ${{ needs.authorize.outputs.authorization_commit }}
+      AUTHORIZATION_SHA256: ${{ needs.authorize.outputs.authorization_sha256 }}
+      RELEASE_VERSION: ${{ needs.authorize.outputs.version }}
+      RELEASE_TAG: ${{ github.ref_name }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -34,8 +72,21 @@ jobs:
       - name: Check out tagged source
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          ref: ${{ needs.authorize.outputs.candidate_commit }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Recheck authorization before release preparation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' "RELEASE_STAGE=$RUNNER_TEMP/release-staging" >> "$GITHUB_ENV"
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          git fetch --no-tags origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          python3 -B scripts/check_release_authorization.py \
+            --root . --tag "$RELEASE_TAG" --repository "$GITHUB_REPOSITORY" \
+            --authorization-commit "$AUTHORIZATION_REF" \
+            --expected-authorization-sha256 "$AUTHORIZATION_SHA256" \
+            --check-release-absent
       - name: Install uv
         uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
         with:
@@ -45,19 +96,33 @@ jobs:
         run: |
           uv python install "3.13"
           uv sync --frozen --extra dev --python "3.13"
-      - name: Verify exact tag and run release harness
+      - name: Run the authorized release harness
         run: |
-          uv run --python "3.13" python scripts/check_release_identity.py --root . --tag "$GITHUB_REF_NAME"
           uv run --python "3.13" make release-check
+      - name: Recheck decision and approved artifact bytes before attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          python3 -B scripts/check_release_authorization.py \
+            --root . --tag "$RELEASE_TAG" --repository "$GITHUB_REPOSITORY" \
+            --authorization-commit "$AUTHORIZATION_REF" \
+            --expected-authorization-sha256 "$AUTHORIZATION_SHA256" \
+            --check-artifacts --check-release-absent
       - name: Stage offline verification inputs
         run: |
-          mkdir -p attestation-evidence
-          cp scripts/verify_release_attestation.py attestation-evidence/verify_release_attestation.py
-          cp examples/config/release-attestation-profile.json attestation-evidence/profile.json
+          mkdir -p "$RELEASE_STAGE/attestation-evidence"
+          cp "dist/rareburden-$RELEASE_VERSION-py3-none-any.whl" "$RELEASE_STAGE/"
+          cp "dist/rareburden-$RELEASE_VERSION.tar.gz" "$RELEASE_STAGE/"
+          cp rareburden.cdx.json "$RELEASE_STAGE/"
+          cp scripts/verify_release_attestation.py "$RELEASE_STAGE/attestation-evidence/verify_release_attestation.py"
+          cp examples/config/release-attestation-profile.json "$RELEASE_STAGE/attestation-evidence/profile.json"
       - name: Generate checksums
         run: |
+          cd "$RELEASE_STAGE"
           sha256sum \
-            dist/* \
+            "rareburden-$RELEASE_VERSION-py3-none-any.whl" \
+            "rareburden-$RELEASE_VERSION.tar.gz" \
             rareburden.cdx.json \
             attestation-evidence/profile.json \
             attestation-evidence/verify_release_attestation.py \
@@ -67,24 +132,27 @@ jobs:
         uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6
         with:
           subject-path: |
-            dist/*
-            rareburden.cdx.json
-            SHA256SUMS
-            attestation-evidence/profile.json
-            attestation-evidence/verify_release_attestation.py
+            ${{ env.RELEASE_STAGE }}/*.whl
+            ${{ env.RELEASE_STAGE }}/*.tar.gz
+            ${{ env.RELEASE_STAGE }}/rareburden.cdx.json
+            ${{ env.RELEASE_STAGE }}/SHA256SUMS
+            ${{ env.RELEASE_STAGE }}/attestation-evidence/profile.json
+            ${{ env.RELEASE_STAGE }}/attestation-evidence/verify_release_attestation.py
       - name: Attest SBOM
         id: attest_sbom
         uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6
         with:
-          subject-path: dist/*
-          sbom-path: rareburden.cdx.json
+          subject-path: |
+            ${{ env.RELEASE_STAGE }}/*.whl
+            ${{ env.RELEASE_STAGE }}/*.tar.gz
+          sbom-path: ${{ env.RELEASE_STAGE }}/rareburden.cdx.json
       - name: Prepare offline attestation evidence
         env:
           GH_TOKEN: ${{ github.token }}
           PROVENANCE_BUNDLE: ${{ steps.attest_provenance.outputs.bundle-path }}
           SBOM_BUNDLE: ${{ steps.attest_sbom.outputs.bundle-path }}
         run: |
-          mkdir -p attestation-evidence
+          cd "$RELEASE_STAGE"
           cp "$PROVENANCE_BUNDLE" attestation-evidence/provenance.sigstore.json
           cp "$SBOM_BUNDLE" attestation-evidence/sbom.sigstore.json
           gh attestation trusted-root > attestation-evidence/trusted_root.jsonl
@@ -94,30 +162,37 @@ jobs:
             attestation-evidence/sbom.sigstore.json \
             attestation-evidence/trusted_root.jsonl \
             attestation-evidence/verify_release_attestation.py \
-            > attestation-evidence/SHA256SUMS
+            > attestation-evidence/ATTESTATION_SHA256SUMS
+      - name: Recheck authority, tag and staged bytes immediately before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          git fetch --no-tags origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          python3 -B scripts/check_release_authorization.py \
+            --root . --tag "$RELEASE_TAG" --repository "$GITHUB_REPOSITORY" \
+            --authorization-commit "$AUTHORIZATION_REF" \
+            --expected-authorization-sha256 "$AUTHORIZATION_SHA256" \
+            --staging-dir "$RELEASE_STAGE" --check-release-absent
+          cd "$RELEASE_STAGE"
+          sha256sum --check SHA256SUMS
+          sha256sum --check attestation-evidence/ATTESTATION_SHA256SUMS
       - name: Publish immutable GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            release_id=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${GITHUB_REF_NAME}" --jq '.id')
-            for asset in SHA256SUMS rareburden.cdx.json profile.json \
-              provenance.sigstore.json sbom.sigstore.json trusted_root.jsonl \
-              verify_release_attestation.py; do
-              asset_id=$(gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets" \
-                --paginate --jq ".[] | select(.name == \"${asset}\") | .id")
-              if [ -n "$asset_id" ]; then
-                gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${asset_id}"
-              fi
-            done
-            gh release upload "$GITHUB_REF_NAME" \
-              dist/* rareburden.cdx.json SHA256SUMS attestation-evidence/* \
-              --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" \
-              dist/* rareburden.cdx.json SHA256SUMS attestation-evidence/* \
-              --verify-tag --generate-notes
-          fi
+          cd "$RELEASE_STAGE"
+          gh release create "$RELEASE_TAG" \
+            "rareburden-$RELEASE_VERSION-py3-none-any.whl" \
+            "rareburden-$RELEASE_VERSION.tar.gz" \
+            rareburden.cdx.json SHA256SUMS \
+            attestation-evidence/profile.json \
+            attestation-evidence/verify_release_attestation.py \
+            attestation-evidence/provenance.sigstore.json \
+            attestation-evidence/sbom.sigstore.json \
+            attestation-evidence/trusted_root.jsonl \
+            attestation-evidence/ATTESTATION_SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --generate-notes
       - name: Retain release evidence
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
@@ -125,7 +200,8 @@ jobs:
           if-no-files-found: error
           retention-days: 90
           path: |
-            dist/*
-            rareburden.cdx.json
-            SHA256SUMS
-            attestation-evidence/*
+            ${{ env.RELEASE_STAGE }}/*.whl
+            ${{ env.RELEASE_STAGE }}/*.tar.gz
+            ${{ env.RELEASE_STAGE }}/rareburden.cdx.json
+            ${{ env.RELEASE_STAGE }}/SHA256SUMS
+            ${{ env.RELEASE_STAGE }}/attestation-evidence/*

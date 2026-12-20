@@ -285,3 +285,100 @@ current input bindings, package-size and reproducibility limits, types, lint,
 links and safety checks passed. These local results and native scans establish
 the prepared source; the final published head still requires its ordinary
 hosted receiving checks and subsequent default-branch remeasurement.
+
+
+## Operations and release control review — 2026-12-20
+
+**Disposition:** repository engineering implemented; Track 016 remains blocked.
+
+The new release preflight has contents-read permission and gates the privileged
+job. It binds a later protected-main decision to the exact earlier candidate,
+canonical tag, tree, lock, evidence and artifact digests. Fresh main checks and
+the original decision digest prevent changed or revoked authority from being
+silently reused during a run. The workflow stages artifacts outside the checkout,
+refuses an existing release and has no asset deletion or replacement path. A
+missing or expired owner publication decision still blocks publication. This
+change does not supply such a decision or authenticate a human signature.
+
+The current version 2 readiness envelope implements the accepted sole-owner
+continuity policy, with protected changes, production and release frozen during
+owner unavailability or credential compromise. Historical August readiness and
+owner disposition bytes remain pinned and unchanged. Current validation rejects
+a downgrade to the historical contract, false independent-review claims and
+production or release authority. Technical recovery evidence can be recorded
+without satisfying those decisions.
+
+The recovery runner executes Git-bundle and source-archive restoration, checks
+all regular tracked bytes and modes, and runs offline programme validation in
+both restored trees. It records actual commands, timings, inventories and
+failure outputs. Its bounded archive handling rejects missing, extra, changed
+and unsupported members. The existing Conductor gitlink is explicitly metadata
+only; no external plugin payload is acquired or claimed recovered.
+
+The operations/release audit scripts now identify the observed checkout or
+source archive and distinguish dated receipts from current execution. They no
+longer report a fixed September candidate or claim newly executed builds.
+Review found and corrected a direct-execution import regression: both audit
+CLIs now work from an unrelated directory without PYTHONPATH.
+
+Sixty focused release-authorization/identity/attestation tests passed. The
+current and historical readiness suites plus the initial audit suite passed 85
+tests. Recovery's 30 fixture tests passed, and all seven final audit tests passed.
+Ruff and workflow-policy checks passed; an offline strict Zizmor review reported
+zero findings. These are advisory agent technical checks, not independent human
+review or an owner's exact-candidate release disposition.
+
+The full local harness, actual recovery on the committed engineering candidate,
+and required hosted receiving checks are recorded in the change's PR and linked
+issues. Their future outcomes are not asserted here. The current application
+lock, all 148 approved current inputs, seven approved artifacts and retained
+historical evidence remain qualification-bound. The published 0.3.0rc2 identity
+is unchanged; any future release requires a new qualified versioned candidate
+and an attributable owner publication decision.
+
+
+The first aggregate run passed 2,430 tests and failed four historical v1-index
+checks because the corrected current V1-SUS-01 text changed a contract bound by
+the August index. The original source was recovered from that index's recorded
+candidate, preserving its SHA-256 and Git blob identity. The repair restricts
+historical substitution to the unchanged original index, requires the portable
+proof, and separately binds the current revised contract in v2 governance. The
+historical index and all its remaining evidence bindings retain their bytes;
+this is neither a regenerated historical receipt nor a current-policy bypass.
+The failed run and subsequent receiving checks are retained with the change's
+evidence packet.
+
+
+### Executed technical receipt
+
+The full source gate passed 2,456 tests in 39.26 seconds (74.61 seconds for
+`make check`) before source commit `19ecd28d34a6b91a0f6dfa7337e6854b1473835a` was published.
+Its tree is `4d609dd5a0e7810d1982d38c35bb96f87f101eb0`. The actual clean-candidate
+recovery then passed both Git-bundle and source-archive restoration with 2,313
+regular files and 45,201,460 tracked bytes, followed by offline programme
+validation in each restoration. All 22 command records passed, both temporary
+restorations were removed, and all 47 retained file bindings were verified.
+The real receipt is `docs/track-016-release-recovery-receipt-2026-12-20.json`.
+
+This later evidence commit records that observed candidate without pretending
+that it contained its own receipt. Current owner, production and release gates
+remain pending. The explicit missing-input release gate was also observed to
+stop before preparation. Hosted and receiving-main checks remain required.
+
+
+### Hosted portability finding and repair
+
+PR #394's first hosted candidate passed every required context, all supported
+Linux Python versions, Windows portability and the coverage/distribution job.
+Its macOS portability job failed 12 recovery tests after 2,444 passes because
+an ancestor check continued above the trusted restored repository and rejected
+macOS's normal /var symlink. That broader matrix failure prevented integration.
+The actual failed log is retained with the receiving evidence.
+
+The defect was reproduced locally with a complete fixture recovery below a
+linked temporary-directory ancestor. The minimal repair checks only ancestors
+strictly inside the repository root, preserving rejection of an internal src
+directory link. Both cases are explicit POSIX regressions; all 32 focused
+recovery tests pass. This does not change archive member checks, candidate
+identity, receipt format or authority. Final full and hosted qualification
+remain receiving evidence for the repaired head.

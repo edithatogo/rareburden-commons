@@ -6,7 +6,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.check_track_016_production_release_readiness import Track016ReadinessError, validate
+from scripts.check_track_016_production_release_readiness import (
+    Track016ReadinessError,
+    _validate_v1,
+)
 
 ROOT = Path(__file__).parents[1]
 READINESS = ROOT / "docs/track-016-production-release-readiness-2026-08-21.yml"
@@ -18,8 +21,8 @@ def _candidate(tmp_path: Path, document: dict[str, object]) -> Path:
     return path
 
 
-def test_current_track_016_readiness_is_consistent() -> None:
-    validate(READINESS, ROOT)
+def test_received_legacy_track_016_contract_is_consistent() -> None:
+    _validate_v1(READINESS, ROOT)
 
 
 @pytest.mark.parametrize(
@@ -37,14 +40,14 @@ def test_rejects_premature_claims(
     document = copy.deepcopy(yaml.safe_load(READINESS.read_text(encoding="utf-8")))
     document[section][field] = value
     with pytest.raises(Track016ReadinessError, match=message):
-        validate(_candidate(tmp_path, document), ROOT)
+        _validate_v1(_candidate(tmp_path, document), ROOT)
 
 
 def test_rejects_unexercised_backup_handoff(tmp_path: Path) -> None:
     document = copy.deepcopy(yaml.safe_load(READINESS.read_text(encoding="utf-8")))
     document["backup_owner_handoff"]["state"] = "satisfied"
     with pytest.raises(Track016ReadinessError, match="scoped, expiring exercised receipt"):
-        validate(_candidate(tmp_path, document), ROOT)
+        _validate_v1(_candidate(tmp_path, document), ROOT)
 
 
 def test_rejects_non_independent_security_receipt(tmp_path: Path) -> None:
@@ -59,14 +62,14 @@ def test_rejects_non_independent_security_receipt(tmp_path: Path) -> None:
         }
     )
     with pytest.raises(Track016ReadinessError, match="reviewer independence"):
-        validate(_candidate(tmp_path, document), ROOT)
+        _validate_v1(_candidate(tmp_path, document), ROOT)
 
 
 def test_rejects_evidence_hash_drift(tmp_path: Path) -> None:
     document = copy.deepcopy(yaml.safe_load(READINESS.read_text(encoding="utf-8")))
     document["candidate_input"]["evidence"][0]["sha256"] = "0" * 64
     with pytest.raises(Track016ReadinessError, match="hash drift"):
-        validate(_candidate(tmp_path, document), ROOT)
+        _validate_v1(_candidate(tmp_path, document), ROOT)
 
 
 def test_expired_owner_disposition_remains_historical_and_pending() -> None:
@@ -93,11 +96,11 @@ def test_rejects_reactivation_of_expired_owner_disposition(tmp_path: Path) -> No
     disposition["state"] = "satisfied"
     document["claims"]["exact_candidate_owner_disposed"] = True
     with pytest.raises(Track016ReadinessError, match="owner disposition is expired"):
-        validate(_candidate(tmp_path, document), ROOT)
+        _validate_v1(_candidate(tmp_path, document), ROOT)
 
 
 def test_rejects_owner_disposition_claim_mismatch(tmp_path: Path) -> None:
     document = copy.deepcopy(yaml.safe_load(READINESS.read_text(encoding="utf-8")))
     document["claims"]["exact_candidate_owner_disposed"] = True
     with pytest.raises(Track016ReadinessError, match="claim must match"):
-        validate(_candidate(tmp_path, document), ROOT)
+        _validate_v1(_candidate(tmp_path, document), ROOT)
