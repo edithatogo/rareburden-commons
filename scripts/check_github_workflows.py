@@ -109,7 +109,7 @@ def validate_workflow(path: Path) -> list[str]:
         if not isinstance(job, dict):
             errors.append(f"{location}: job must be a mapping")
             continue
-        if "timeout-minutes" not in job:
+        if "timeout-minutes" not in job and "uses" not in job:
             errors.append(f"{location}: timeout-minutes is required")
         if str(job.get("continue-on-error", "false")).lower() == "true":
             errors.append(f"{location}: continue-on-error is forbidden for blocking jobs")
