@@ -1,0 +1,60 @@
+[
+  {
+    "id": "RH1",
+    "title": "Structural joint disease may limit improvement",
+    "refs": [
+      "R1",
+      "R7",
+      "R15"
+    ],
+    "status": "overlap"
+  },
+  {
+    "id": "RH2",
+    "title": "Look for renal changes despite phosphate control",
+    "refs": [
+      "R8",
+      "R13"
+    ],
+    "status": "added"
+  },
+  {
+    "id": "RC1",
+    "title": "Same monitoring programme, different symptom results",
+    "refs": [
+      "R9",
+      "R10",
+      "R1"
+    ],
+    "status": "added"
+  },
+  {
+    "id": "RC2",
+    "title": "Dental events change direction across designs",
+    "refs": [
+      "R17",
+      "R11",
+      "R4"
+    ],
+    "status": "added"
+  },
+  {
+    "id": "RE1",
+    "title": "Count rollovers and retain surgical outcomes",
+    "refs": [
+      "R12",
+      "R13",
+      "R14"
+    ],
+    "status": "added"
+  },
+  {
+    "id": "RE2",
+    "title": "Stopping opioids and use at a visit are different outcomes",
+    "refs": [
+      "R15",
+      "R16"
+    ],
+    "status": "added"
+  }
+]
