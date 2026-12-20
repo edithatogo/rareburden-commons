@@ -26,6 +26,10 @@ export function identity(raw){
     assert.match(doi,/^10\.\d{4,9}\/[^\s]+$/i)
     return 'doi:'+doi.toLowerCase()
   }
+  if(['clinicaltrials.gov','www.clinicaltrials.gov'].includes(u.hostname)){
+    const nct=u.pathname.match(/^\/study\/(NCT\d{8})\/?$/i)
+    if(nct)return 'https://clinicaltrials.gov/study/'+nct[1].toUpperCase()
+  }
   u.hash=''
   return u.href
 }
@@ -222,6 +226,9 @@ export function decide(packet,raw,review,index=[]){
       for(const [key,field] of Object.entries(scope)){
         assert.ok(dims.includes(key)&&key!=='measure'&&clean(field),'Invalid dimension override')
         if(r[key]!==field)flags.push('different '+key)
+      }
+      for(const key of dims){
+        if(key!=='measure'&&r[key]===null&&!flags.includes('different '+key))flags.push('unknown '+key)
       }
       if(unit!==r.measure)flags.push('unit')
       if(r.value===null||value===null)flags.push('unknown value')
