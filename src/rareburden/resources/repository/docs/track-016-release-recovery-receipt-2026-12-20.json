@@ -1,0 +1,1074 @@
+{
+  "artifacts": [
+    {
+      "bytes": 5762595,
+      "path": "candidate.bundle",
+      "role": "git_bundle",
+      "sha256": "257db12758ab7bcc1388a0bfe1fae08be65a8f2caa9aaf9ff8ca61b04441d886"
+    },
+    {
+      "bytes": 5551127,
+      "path": "source.tar.gz",
+      "role": "source_archive",
+      "sha256": "15935b1755224418ddc0d4f8b06e30d99c36dfd4b9b438603739dbc42ec659ca"
+    }
+  ],
+  "candidate": {
+    "commit": "19ecd28d34a6b91a0f6dfa7337e6854b1473835a",
+    "tree": "4d609dd5a0e7810d1982d38c35bb96f87f101eb0"
+  },
+  "claims": {
+    "independent_review": false,
+    "owner_acceptance": false,
+    "production_authorized": false,
+    "release_authorized": false
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.002465638994181063,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.626758Z",
+      "id": "001-git_version",
+      "label": "git_version",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.624273Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/001-git_version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19,
+        "path": "commands/001-git_version.stdout.log",
+        "sha256": "0eff67955296e123526d7f9b9146fff8d8dc8d6dbf4f49ba5f838923d2b4af71"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.002163413999369368,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.628981Z",
+      "id": "002-source_root",
+      "label": "source_root",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.626822Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/002-source_root.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 56,
+        "path": "commands/002-source_root.stdout.log",
+        "sha256": "178983bee567de09c6b18bda677a272bf0de4c6d0947a30d4ca0ec383d6b7ce7"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.0014662449975730851,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.630540Z",
+      "id": "003-source_history",
+      "label": "source_history",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.629077Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/003-source_history.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6,
+        "path": "commands/003-source_history.stdout.log",
+        "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "--show-object-format"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.0020571709974319674,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.632624Z",
+      "id": "004-source_object_format",
+      "label": "source_object_format",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.630572Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/004-source_object_format.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5,
+        "path": "commands/004-source_object_format.stdout.log",
+        "sha256": "335277ee77cfc8d51d6602e4137232cf6041aac2bc663777e384b90d5ae74d51"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "--git-path",
+        "objects/info/alternates"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.0015432779982802458,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.634190Z",
+      "id": "005-source_alternates",
+      "label": "source_alternates",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.632650Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/005-source_alternates.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 29,
+        "path": "commands/005-source_alternates.stdout.log",
+        "sha256": "57b53f5cec48f06c069d83fa3ee3fd465b82fa356232d5d39f86e43312e697b6"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all",
+        "--ignore-submodules=none"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.005973357998300344,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.640213Z",
+      "id": "006-source_status",
+      "label": "source_status",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.634246Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/006-source_status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/006-source_status.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "HEAD^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.0019496979948598891,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.642192Z",
+      "id": "007-source_commit",
+      "label": "source_commit",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.640246Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/007-source_commit.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/007-source_commit.stdout.log",
+        "sha256": "b627f89f44defd9d40e6bc196d52c8ec7c15a79b468639b16f65095cc4b6ffa7"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.003742403998330701,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.645951Z",
+      "id": "008-source_tree",
+      "label": "source_tree",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.642213Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/008-source_tree.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/008-source_tree.stdout.log",
+        "sha256": "ed1c194e378d4c1621849d3ae39727612d4bc6cf96fbac11d7fec0d8c18c8f6f"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "count-objects",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.003389748999325093,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.649305Z",
+      "id": "009-source_object_size",
+      "label": "source_object_size",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.645991Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/009-source_object_size.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 106,
+        "path": "commands/009-source_object_size.stdout.log",
+        "sha256": "b1af2ccf2a8d8f18408ea354212f0e95e8ced8985c2397782f7c2b144ea8f71b"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "ls-tree",
+        "-rlz",
+        "--full-tree",
+        "19ecd28d34a6b91a0f6dfa7337e6854b1473835a"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.013925696999649517,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:13.663342Z",
+      "id": "010-source_inventory",
+      "label": "source_inventory",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:13.649425Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/010-source_inventory.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 284620,
+        "path": "commands/010-source_inventory.stdout.log",
+        "sha256": "79f30309745155a7c0c6a65847e3f3577ff2154e8db195934875c0863a700786"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "bundle",
+        "create",
+        "/dev/shm/rareburden-recovery-sm16npez/candidate.bundle",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.15204434099723585,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:14.188166Z",
+      "id": "011-bundle_create",
+      "label": "bundle_create",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:14.036078Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/011-bundle_create.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/011-bundle_create.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "bundle",
+        "verify",
+        "/dev/shm/rareburden-recovery-sm16npez/candidate.bundle"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.0019219570021959953,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:14.190337Z",
+      "id": "012-bundle_verify",
+      "label": "bundle_verify",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:14.188418Z",
+      "stderr": {
+        "bytes": 63,
+        "path": "commands/012-bundle_verify.stderr.log",
+        "sha256": "635dbbaee766a26d11d70f9d7a0fcb1dfda99ec75777d61a0327ec4956919420"
+      },
+      "stdout": {
+        "bytes": 157,
+        "path": "commands/012-bundle_verify.stdout.log",
+        "sha256": "055dc8d281419b986cd43570e2ca0a7da92d90870246aed97d937113ddca78ba"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "archive",
+        "--format=tar.gz",
+        "--prefix=source/",
+        "--output=/dev/shm/rareburden-recovery-sm16npez/source.tar.gz",
+        "19ecd28d34a6b91a0f6dfa7337e6854b1473835a"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.7929184280001209,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:15.011374Z",
+      "id": "013-archive_create",
+      "label": "archive_create",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:14.218461Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/013-archive_create.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/013-archive_create.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/dev/shm/rareburden-recovery-sm16npez",
+        "clone",
+        "--no-checkout",
+        "--no-recurse-submodules",
+        "--no-hardlinks",
+        "--template=",
+        "/dev/shm/rareburden-recovery-sm16npez/candidate.bundle",
+        "/dev/shm/rareburden-recovery-sm16npez/git-restored"
+      ],
+      "cwd": "/dev/shm/rareburden-recovery-sm16npez",
+      "elapsed_seconds": 0.2444317699992098,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:15.283499Z",
+      "id": "014-bundle_clone",
+      "label": "bundle_clone",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:15.039104Z",
+      "stderr": {
+        "bytes": 69,
+        "path": "commands/014-bundle_clone.stderr.log",
+        "sha256": "2e1083cfd424558f375a20c20d86b028d3ff40b3120e91724717b49b40d27ad1"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/014-bundle_clone.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+        "checkout",
+        "--detach",
+        "19ecd28d34a6b91a0f6dfa7337e6854b1473835a"
+      ],
+      "cwd": "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+      "elapsed_seconds": 0.23648941599822138,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:15.520253Z",
+      "id": "015-bundle_checkout",
+      "label": "bundle_checkout",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:15.283781Z",
+      "stderr": {
+        "bytes": 93,
+        "path": "commands/015-bundle_checkout.stderr.log",
+        "sha256": "9fd0554bc6ee5cf4def6b4b1b319906d1f3e872fe3c79f9586e5895f31b2bdf3"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/015-bundle_checkout.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+      "elapsed_seconds": 0.0026211790027446114,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:15.523120Z",
+      "id": "016-bundle_tree",
+      "label": "bundle_tree",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:15.520503Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/016-bundle_tree.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/016-bundle_tree.stdout.log",
+        "sha256": "ed1c194e378d4c1621849d3ae39727612d4bc6cf96fbac11d7fec0d8c18c8f6f"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+        "ls-tree",
+        "-rlz",
+        "--full-tree",
+        "19ecd28d34a6b91a0f6dfa7337e6854b1473835a"
+      ],
+      "cwd": "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+      "elapsed_seconds": 0.00728098199761007,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:15.530503Z",
+      "id": "017-bundle_inventory",
+      "label": "bundle_inventory",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:15.523261Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/017-bundle_inventory.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 284620,
+        "path": "commands/017-bundle_inventory.stdout.log",
+        "sha256": "79f30309745155a7c0c6a65847e3f3577ff2154e8db195934875c0863a700786"
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/c99e672bbb70/issue60-deps-venv313/bin/python",
+        "-m",
+        "rareburden",
+        "validate-programme",
+        "--root",
+        "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+        "--json"
+      ],
+      "cwd": "/dev/shm/rareburden-recovery-sm16npez/git-restored",
+      "elapsed_seconds": 0.35755869400600204,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "/dev/shm/rareburden-recovery-sm16npez/git-restored/src",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:17.074850Z",
+      "id": "018-git_bundle_programme",
+      "label": "git_bundle_programme",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:16.717295Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/018-git_bundle_programme.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1256,
+        "path": "commands/018-git_bundle_programme.stdout.log",
+        "sha256": "43585d47741fd86fc4c278d7359eefcae795c72d34e2e09dcd02ba4f1bba6a03"
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/c99e672bbb70/issue60-deps-venv313/bin/python",
+        "-m",
+        "rareburden",
+        "validate-programme",
+        "--root",
+        "/dev/shm/rareburden-recovery-sm16npez/archive-restored/source",
+        "--json"
+      ],
+      "cwd": "/dev/shm/rareburden-recovery-sm16npez/archive-restored/source",
+      "elapsed_seconds": 0.2725855600001523,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "/dev/shm/rareburden-recovery-sm16npez/archive-restored/source/src",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:17.515808Z",
+      "id": "019-source_archive_programme",
+      "label": "source_archive_programme",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:17.243225Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/019-source_archive_programme.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1256,
+        "path": "commands/019-source_archive_programme.stdout.log",
+        "sha256": "43585d47741fd86fc4c278d7359eefcae795c72d34e2e09dcd02ba4f1bba6a03"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "rev-parse",
+        "HEAD^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.002423266996629536,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:17.673267Z",
+      "id": "020-source_final_commit",
+      "label": "source_final_commit",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:17.670834Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/020-source_final_commit.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/020-source_final_commit.stdout.log",
+        "sha256": "b627f89f44defd9d40e6bc196d52c8ec7c15a79b468639b16f65095cc4b6ffa7"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all",
+        "--ignore-submodules=none"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.00574310799856903,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:17.679202Z",
+      "id": "021-source_final_status",
+      "label": "source_final_status",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:17.673462Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/021-source_final_status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/021-source_final_status.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.autocrlf=false",
+        "-C",
+        "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+        "ls-tree",
+        "-rlz",
+        "--full-tree",
+        "19ecd28d34a6b91a0f6dfa7337e6854b1473835a"
+      ],
+      "cwd": "/workspace/scratch/c99e672bbb70/issue60-main-only-clone",
+      "elapsed_seconds": 0.007530225004302338,
+      "environment_overrides": {
+        "GIT_ALLOW_PROTOCOL": "file",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+        "PIP_NO_INDEX": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONUTF8": "1",
+        "UV_OFFLINE": "1"
+      },
+      "finished_at_utc": "2026-12-19T14:20:17.686833Z",
+      "id": "022-source_final_inventory",
+      "label": "source_final_inventory",
+      "returncode": 0,
+      "started_at_utc": "2026-12-19T14:20:17.679307Z",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/022-source_final_inventory.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 284620,
+        "path": "commands/022-source_final_inventory.stdout.log",
+        "sha256": "79f30309745155a7c0c6a65847e3f3577ff2154e8db195934875c0863a700786"
+      }
+    }
+  ],
+  "elapsed_seconds": 4.377374194002186,
+  "environment": {
+    "filesystem_executable_modes_checked": true,
+    "git_version": "git version 2.56.1",
+    "network_acquisition": false,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python_executable": "/workspace/scratch/c99e672bbb70/issue60-deps-venv313/bin/python",
+    "python_version": "3.13.5"
+  },
+  "exclusions": {
+    "controlled_data": true,
+    "deployed_services": true,
+    "gitlink_payloads": [
+      ".agents/plugins/conductor"
+    ],
+    "secrets_and_credentials": true,
+    "untracked_and_ignored_files": true
+  },
+  "executed_by": {
+    "independent": false,
+    "kind": "agent"
+  },
+  "finished_at_utc": "2026-12-19T14:20:18.001559Z",
+  "inventory": {
+    "bytes": 652594,
+    "file_count": 2313,
+    "gitlinks": [
+      {
+        "mode": "160000",
+        "object": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+        "path": ".agents/plugins/conductor"
+      }
+    ],
+    "path": "inventory.json",
+    "sha256": "65c18a7db8579b08806f5677d21866471fa37fdce3421ece453d47bb5927d6ee",
+    "tracked_bytes": 45201460
+  },
+  "outcome": "passed",
+  "record_type": "repository_release_recovery_qualification",
+  "restorations": [
+    {
+      "candidate": {
+        "commit": "19ecd28d34a6b91a0f6dfa7337e6854b1473835a",
+        "tree": "4d609dd5a0e7810d1982d38c35bb96f87f101eb0"
+      },
+      "file_count": 2313,
+      "gitlink_metadata_verified": true,
+      "gitlink_payload_recovered": false,
+      "inventory_sha256": "65c18a7db8579b08806f5677d21866471fa37fdce3421ece453d47bb5927d6ee",
+      "inventory_verified": true,
+      "kind": "git_bundle",
+      "programme": {
+        "command_id": "018-git_bundle_programme",
+        "outcome": "passed"
+      },
+      "tracked_bytes": 45201460
+    },
+    {
+      "candidate": {
+        "commit": "19ecd28d34a6b91a0f6dfa7337e6854b1473835a",
+        "tree": "4d609dd5a0e7810d1982d38c35bb96f87f101eb0"
+      },
+      "file_count": 2313,
+      "gitlink_metadata_verified": true,
+      "gitlink_payload_recovered": false,
+      "inventory_sha256": "65c18a7db8579b08806f5677d21866471fa37fdce3421ece453d47bb5927d6ee",
+      "inventory_verified": true,
+      "kind": "source_archive",
+      "programme": {
+        "command_id": "019-source_archive_programme",
+        "outcome": "passed"
+      },
+      "tracked_bytes": 45201460
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "offline_repository_recovery",
+  "source": {
+    "alternate_object_store": false,
+    "clean": true,
+    "shallow": false
+  },
+  "started_at_utc": "2026-12-19T14:20:13.624273Z",
+  "temporary_restorations_removed": true
+}
