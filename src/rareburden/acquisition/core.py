@@ -227,15 +227,15 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(
         self,
-        request: urllib.request.Request,
-        file_pointer: IO[bytes],
+        req: urllib.request.Request,
+        fp: IO[bytes],
         code: int,
-        message: str,
+        msg: str,
         headers: http.client.HTTPMessage,
-        new_url: str,
+        newurl: str,
     ) -> urllib.request.Request | None:
-        _validate_url(new_url, self._policy, self._allowed_hosts)
-        return super().redirect_request(request, file_pointer, code, message, headers, new_url)
+        _validate_url(newurl, self._policy, self._allowed_hosts)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _content_type(headers: Any) -> str:
