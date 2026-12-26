@@ -60,7 +60,8 @@ def _semver_tuple(version: str) -> tuple[int, int, int]:
     match = SEMVER_RE.fullmatch(version)
     if not match:
         raise RoadmapValidationError(f"Invalid semantic version: {version}")
-    return tuple(int(part) for part in match.groups())  # type: ignore[return-value]
+    major, minor, patch = (int(part) for part in match.groups())
+    return (major, minor, patch)
 
 
 def _track_document_errors(track_dir: Path, metadata: dict[str, Any]) -> list[str]:

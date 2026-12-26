@@ -72,12 +72,15 @@ def _validate_trusted_dimension_value(value: object, *, dimension: str) -> None:
             diagnoses = json.loads(value)
         except (TypeError, ValueError) as exc:
             raise SyntheticOrchestrationError("trusted aggregate input is malformed") from exc
+        if type(diagnoses) is not list or not diagnoses:
+            raise SyntheticOrchestrationError("trusted aggregate input is malformed")
+        diagnoses_str = [
+            item for item in diagnoses if type(item) is str and item and item.strip() == item
+        ]
         if (
-            type(diagnoses) is not list
-            or not diagnoses
-            or any(type(item) is not str or not item or item.strip() != item for item in diagnoses)
-            or diagnoses != sorted(set(diagnoses))
-            or json.dumps(diagnoses, ensure_ascii=True, separators=(",", ":")) != value
+            len(diagnoses_str) != len(diagnoses)
+            or diagnoses_str != sorted(set(diagnoses_str))
+            or json.dumps(diagnoses_str, ensure_ascii=True, separators=(",", ":")) != value
         ):
             raise SyntheticOrchestrationError("trusted aggregate input is malformed")
     elif not value or value.strip() != value:
