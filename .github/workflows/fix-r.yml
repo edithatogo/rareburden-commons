@@ -3,29 +3,23 @@ on:
   push: {branches: [fix/actions-main]}
 permissions:
   contents: write
-  actions: read
 jobs:
   fix:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Fetch failed main logs and run checks
+      - name: Inspect track010 alpha
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          gh run list --branch main --limit 20 --json databaseId,workflowName,conclusion,headSha,createdAt --jq '.[]|select(.conclusion=="failure")|[.databaseId,.workflowName,.headSha[0:7],.createdAt]|@tsv'
-          for id in $(gh run list --branch main --limit 20 --json databaseId,conclusion --jq '.[]|select(.conclusion=="failure")|.databaseId' | head -4); do echo ==RUN $id; gh run view $id --log-failed 2>&1 | tail -60; done
-          echo ---local---
-          make sbom-check; echo sbom:$?
-          uv run --locked python scripts/check_track016_harness.py; echo t016:$?
-          uv run --locked python scripts/sync_validation.py --check; echo sync:$?
-          grep -Rln 'hash drift\|approved-current\|approved_current' scripts/ tests/ | head
+          grep -Rln 'track_010_alpha_readiness\|alpha_readiness' scripts/ tests/ Makefile .github/workflows/ | head -20
+          ls scripts/ | grep -i '010\|alpha\|renewal\|qualification'
+          grep -Rn 'alpha' Makefile | head -20
+          for f in $(grep -Rln 'approved-current input hash drift' scripts/ tests/ | head -3); do echo ==$f; grep -n -B5 -A40 'approved-current input hash drift' "$f" | head -90; done
           echo '```'
           true
