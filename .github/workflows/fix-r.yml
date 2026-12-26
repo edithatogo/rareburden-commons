@@ -12,17 +12,15 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect requalification process
+      - name: Inspect decision and validator
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          git log --oneline -12; git diff origin/main --stat
-          ls docs/ | head -80; ls scripts/ | head -100
-          echo ---decision-records---; find docs -iname '*decision*' -o -iname '*requal*' -o -iname '*renewal*' | head -40
-          for f in $(find docs -iname '*decision*' -o -iname '*requal*' -o -iname '*renewal*' | head -6); do echo ==$f; head -120 "$f"; done
-          echo ---validator---; grep -Rln 'approved current input hash drift\|148 bindings\|hash drift' scripts tests docs 2>/dev/null | head -20
-          for f in $(grep -Rln 'hash drift' scripts tests 2>/dev/null | head -4); do echo ==$f; sed -n '1,220p' "$f"; done
-          echo ---make---; grep -nE '^[a-zA-Z0-9_-]+:' Makefile 2>/dev/null | head -80; grep -Rn -i 'sbom\|runtime.projection\|renew' Makefile pyproject.toml 2>/dev/null | head -60
+          cat docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json
+          echo ---renewal---; head -c 3000 docs/track-010-bounded-dependency-renewal-2026-12-19.json; echo
+          echo ---validator-head---; sed -n '1,120p' scripts/check_dependency_maintenance_qualification.py
+          echo ---refs---; grep -Rln '2026-12-19-pr-383\|track-010-bounded' --exclude-dir=.git . | head -30
+          echo ---run-validator---; uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo exit:$?
           echo '```'
           true
