@@ -12,16 +12,14 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Generate bounded renewal corrected
+      - name: Build bounded renewal
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git fetch origin main; git merge origin/main --no-edit; echo merge:$?
-          ls docs/track-010* docs/decisions/ | head -40
-          grep -n 'add_argument' scripts/build_track010_post_dependency_candidate.py
-          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); echo $SRC $TREE
+          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree})
           python3 - "$SRC" "$TREE" <<'PY'
           import json,pathlib,re,sys
           src,tree=sys.argv[1],sys.argv[2]
@@ -34,14 +32,14 @@ jobs:
            if isinstance(o,list): return [repl(x) for x in o]
            if isinstance(o,dict): return {k:repl(v) for k,v in o.items()}
            return o
-          for a in pathlib.Path('docs').glob('*2026-12-19*.json'):
+          for a in list(pathlib.Path('docs').glob('*2026-12-19*.json')):
            b=pathlib.Path(str(a).replace('2026-12-19','2026-12-27')); b.write_text(json.dumps(repl(json.load(open(a))),indent=2)+'\n'); print(a,b)
           for a in pathlib.Path('docs/decisions').glob('*2026-12-19*.json'):
-           b=pathlib.Path('docs/decisions/2026-12-27-bounded-dependency-requalification.json'); b.write_text(json.dumps(repl(json.load(open(a))),indent=2)+'\n'); print(a,b)
+           b=pathlib.Path('docs/decisions/2026-12-27-bounded-dependency-requalification.json'); b.write_text(json.dumps(repl(json.load(open(a))),indent=2)+'\n')
           PY
-          uv run --locked python scripts/build_track010_post_dependency_candidate.py --help 2>&1 | head -40
+          uv run --locked python scripts/build_track010_post_dependency_candidate.py --root .; echo build:$?
           uv run --locked python scripts/check_track010_post_dependency_candidate.py; echo check010:$?
           uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo checkqual:$?
-          git status --short | head -60
+          git status --short | head -80
           echo '```'
           true
