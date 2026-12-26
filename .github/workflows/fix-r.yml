@@ -12,15 +12,18 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect decision and validator
+      - name: Merge main and inspect drift
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          cat docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json
-          echo ---renewal---; head -c 3000 docs/track-010-bounded-dependency-renewal-2026-12-19.json; echo
-          echo ---validator-head---; sed -n '1,120p' scripts/check_dependency_maintenance_qualification.py
-          echo ---refs---; grep -Rln '2026-12-19-pr-383\|track-010-bounded' --exclude-dir=.git . | head -30
-          echo ---run-validator---; uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo exit:$?
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git fetch origin main; git log --oneline HEAD..origin/main | head -20
+          git merge origin/main --no-edit; echo merge:$?; git status --short
+          grep -Rn docutils requirements-dev.txt pyproject.toml uv.lock | head -20
+          uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo validator:$?
+          grep -Rln 'sbom' Makefile scripts/*.py | head -20; grep -n -i 'sbom\|runtime.*projection\|projection' Makefile | head -40
+          ls docs/*sbom* sbom* 2>/dev/null; find . -iname '*sbom*' | grep -v .git | head -20
+          git push origin HEAD:fix/actions-main; echo push:$?
           echo '```'
           true
