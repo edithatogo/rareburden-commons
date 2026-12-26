@@ -12,14 +12,15 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect track010 alpha
+      - name: Print renewal structures
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          grep -Rln 'track_010_alpha_readiness\|alpha_readiness' scripts/ tests/ Makefile .github/workflows/ | head -20
-          ls scripts/ | grep -i '010\|alpha\|renewal\|qualification'
-          grep -Rn 'alpha' Makefile | head -20
-          for f in $(grep -Rln 'approved-current input hash drift' scripts/ tests/ | head -3); do echo ==$f; grep -n -B5 -A40 'approved-current input hash drift' "$f" | head -90; done
+          git fetch origin main; git rev-parse origin/main origin/main^{tree}
+          cat docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json
+          echo ---renewal-keys---; python3 -c "import json; d=json.load(open('docs/track-010-bounded-dependency-renewal-2026-12-19.json')); print(list(d)); print({k:v for k,v in d.items() if not isinstance(v,(dict,list))})"
+          echo ---refs---; grep -Rln '2026-12-19' --exclude-dir=.git scripts/ tests/ docs/ Makefile | head -40
+          echo ---build---; grep -n 'def build\|def main\|SOURCE_\|CANDIDATE\|RENEWAL\|MANIFEST\|COMPAT\|ENGINE\|TRACK009\|APPROVAL' scripts/check_track010_post_dependency_candidate.py scripts/check_dependency_maintenance_qualification.py | head -60
           echo '```'
           true
