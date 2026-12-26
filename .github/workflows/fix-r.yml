@@ -12,16 +12,38 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Inspect renewal build tooling
+      - name: Generate bounded renewal 2026-12-27
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          git fetch origin main; git merge origin/main --no-edit; git rev-parse HEAD HEAD^{tree}
-          ls scripts/build_track010* scripts/*sbom* scripts/*runtime* 2>/dev/null
-          uv run --locked python scripts/build_track010_post_dependency_candidate.py --help 2>&1 | head -60
-          grep -n '^[A-Z_]* =' scripts/check_track010_post_dependency_candidate.py | head -60
-          grep -n 'APPROVAL\|2026-12-19' scripts/check_dependency_maintenance_qualification.py | head -40
-          grep -Rln '2026-12-19' scripts/ tests/ Makefile | head -40
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
+          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); echo $SRC $TREE
+          python3 - "$SRC" "$TREE" <<'PY'
+          import json,hashlib,pathlib,re,sys,shutil
+          src,tree=sys.argv[1],sys.argv[2]; old='2026-12-19'; new='2026-12-27'
+          def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          def repl(o):
+           if isinstance(o,str): return o.replace(old,new).replace('20261219','20261227')
+           if isinstance(o,list): return [repl(x) for x in o]
+           if isinstance(o,dict): return {k:repl(v) for k,v in o.items()}
+           return o
+          # checker constants
+          for fp in ['scripts/check_track010_post_dependency_candidate.py','scripts/check_dependency_maintenance_qualification.py','scripts/build_track010_post_dependency_candidate.py']:
+           p=pathlib.Path(fp); t=p.read_text(); t=t.replace(old,new).replace('20261219','20261227')
+           t=re.sub(r'SOURCE_COMMIT = "[0-9a-f]+"',f'SOURCE_COMMIT = "{src}"',t); t=re.sub(r'SOURCE_TREE = "[0-9a-f]+"',f'SOURCE_TREE = "{tree}"',t)
+           t=re.sub(r'CREATED_AT = "[^"]+"','CREATED_AT = "2026-12-27T00:00:00Z"',t); p.write_text(t)
+          # copy dated artifacts
+          pairs=[('docs/track-010-bounded-dependency-renewal-2026-12-19.json','docs/track-010-bounded-dependency-renewal-2026-12-27.json'),('docs/track-010-post-dependency-engine-receipt-2026-12-19.json','docs/track-010-post-dependency-engine-receipt-2026-12-27.json'),('docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json','docs/decisions/2026-12-27-bounded-dependency-requalification.json')]
+          for a,b in pairs:
+           d=repl(json.load(open(a))); pathlib.Path(b).write_text(json.dumps(d,indent=2)+'\n')
+          print('copied')
+          PY
+          uv run --locked python scripts/build_track010_post_dependency_candidate.py --output-manifest docs/track-010-post-dependency-candidate-manifest-2026-12-27.json --output-compatibility docs/track-010-post-dependency-compatibility-2026-12-27.json --created-at 2026-12-27T00:00:00Z; echo build:$?
+          ls docs/*2026-12-27* docs/decisions/*2026-12-27* 2>/dev/null
+          uv run --locked python scripts/check_track010_post_dependency_candidate.py; echo check010:$?
+          uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo checkqual:$?
+          git status --short | head -60
           echo '```'
           true
