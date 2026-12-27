@@ -178,7 +178,7 @@ burden-memory:
 
 track-016-production-release-readiness-check:
 	PYTHONPATH=src:. $(PYTHON) scripts/check_track_016_production_release_readiness.py \
-		docs/track-016-production-release-readiness-2026-12-20.yml --root .
+		docs/track-016-production-release-readiness-2026-12-27.yml --root .
 
 install:
 	$(UV) sync --frozen --extra dev
