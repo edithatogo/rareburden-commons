@@ -10,7 +10,7 @@ from typing import Any
 
 ROOT = Path(__file__).parents[1]
 APPROVAL = Path("docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json")
-APPROVAL_SHA256 = "60079099d3d57fc8258adbdf47383261f0206e2aef949d4efb7d6dbe3fd7375d"
+APPROVAL_SHA256 = "daedd618ff14b8bcf62e1ba94c5300cc088046cb98cfec98d15253c5a95c98f0"
 SOURCE_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
 SOURCE_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
 SOURCE_PROOF = Path("docs/decisions/2026-12-27-pr-383-approved-source.git-commit")
