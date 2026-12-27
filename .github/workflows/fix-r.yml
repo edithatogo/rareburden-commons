@@ -12,34 +12,16 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Build bounded renewal
+      - name: Diagnose renewal
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
-          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree})
-          python3 - "$SRC" "$TREE" <<'PY'
-          import json,pathlib,re,sys
-          src,tree=sys.argv[1],sys.argv[2]
-          for fp in ['scripts/check_track010_post_dependency_candidate.py','scripts/check_dependency_maintenance_qualification.py','scripts/build_track010_post_dependency_candidate.py']:
-           p=pathlib.Path(fp); t=p.read_text().replace('2026-12-19','2026-12-27').replace('20261219','20261227')
-           t=re.sub(r'SOURCE_COMMIT = "[0-9a-f]+"',f'SOURCE_COMMIT = "{src}"',t); t=re.sub(r'SOURCE_TREE = "[0-9a-f]+"',f'SOURCE_TREE = "{tree}"',t)
-           t=re.sub(r'CREATED_AT = "[^"]+"','CREATED_AT = "2026-12-27T00:00:00Z"',t); p.write_text(t)
-          def repl(o):
-           if isinstance(o,str): return o.replace('2026-12-19','2026-12-27').replace('20261219','20261227')
-           if isinstance(o,list): return [repl(x) for x in o]
-           if isinstance(o,dict): return {k:repl(v) for k,v in o.items()}
-           return o
-          for a in list(pathlib.Path('docs').glob('*2026-12-19*.json')):
-           b=pathlib.Path(str(a).replace('2026-12-19','2026-12-27')); b.write_text(json.dumps(repl(json.load(open(a))),indent=2)+'\n'); print(a,b)
-          for a in pathlib.Path('docs/decisions').glob('*2026-12-19*.json'):
-           b=pathlib.Path('docs/decisions/2026-12-27-bounded-dependency-requalification.json'); b.write_text(json.dumps(repl(json.load(open(a))),indent=2)+'\n')
-          PY
-          uv run --locked python scripts/build_track010_post_dependency_candidate.py --root .; echo build:$?
-          uv run --locked python scripts/check_track010_post_dependency_candidate.py; echo check010:$?
-          uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo checkqual:$?
-          git status --short | head -80
+          git fetch origin main; git log --oneline -3 origin/main; git merge origin/main --no-edit; echo merge:$?; git status --short | head -60
+          ls docs/*2026* docs/decisions/*2026* 2>/dev/null
+          grep -Rn 'owner decision\|OWNER\|APPROVAL\|decision' scripts/check_track010_post_dependency_candidate.py scripts/build_track010_post_dependency_candidate.py scripts/check_dependency_maintenance_qualification.py | head -120
+          python3 scripts/build_track010_post_dependency_candidate.py --help
+          grep -Rn '2026-12-19\|2026-12-27\|SOURCE_COMMIT\|SOURCE_TREE\|CREATED_AT' scripts/check_track010_post_dependency_candidate.py scripts/build_track010_post_dependency_candidate.py | head -80
           echo '```'
           true
