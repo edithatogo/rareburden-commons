@@ -84,14 +84,6 @@ except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
     )
 
 ROOT = Path(__file__).parents[1]
-<<<<<<< HEAD
-CURRENT_VERSION = "2026-12-27"
-SOURCE_COMMIT = "a2db567afc1e1d6b645d92b2fbd981099b4342b0"
-SOURCE_TREE = "c378495747999dbfabe913b3b009786d60e55665"
-MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-27.json")
-MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
-COMPATIBILITY = Path(
-=======
 PARENT_VERSION = "2026-12-27"
 SOURCE_COMMIT = CURRENT_COMMIT
 SOURCE_TREE = CURRENT_TREE
@@ -102,7 +94,6 @@ COMPATIBILITY_SHA256 = "5552cab4334b9533ea1369ea10e8046a99a818888819ee6579c03ef3
 PARENT_MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-27.json")
 PARENT_MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
 PARENT_COMPATIBILITY = Path(
->>>>>>> origin/main
     "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-27.json"
 )
 PARENT_COMPATIBILITY_SHA256 = "e6585401c0bb717e189282a6e0b5941039f7096aae6018f293a3f73e8c742a1e"

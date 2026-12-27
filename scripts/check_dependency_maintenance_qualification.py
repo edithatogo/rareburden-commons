@@ -9,15 +9,6 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).parents[1]
-<<<<<<< HEAD
-APPROVAL = Path("docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json")
-APPROVAL_SHA256 = "daedd618ff14b8bcf62e1ba94c5300cc088046cb98cfec98d15253c5a95c98f0"
-SOURCE_COMMIT = "a2db567afc1e1d6b645d92b2fbd981099b4342b0"
-SOURCE_TREE = "c378495747999dbfabe913b3b009786d60e55665"
-SOURCE_PROOF = Path("docs/decisions/2026-12-27-pr-383-approved-source.git-commit")
-SOURCE_PROOF_SHA256 = "0709d19a341c4f4bb434581eaed1bd51cc560bb6921e8b7ad9690842c8a07ff8"
-LOCK_SHA256 = "9a7be212df1e0d5a3d8f677b59bfc19b5fe01d96d19babf89e012742e70252f4"
-=======
 APPROVAL = Path("docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json")
 APPROVAL_SHA256 = "daedd618ff14b8bcf62e1ba94c5300cc088046cb98cfec98d15253c5a95c98f0"
 SOURCE_COMMIT = "a2db567afc1e1d6b645d92b2fbd981099b4342b0"
@@ -31,7 +22,6 @@ CURRENT_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
 CURRENT_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
 CURRENT_PROOF = Path("manifests/burden/track-010-inputs-2026-12-27.git-commit")
 CURRENT_LOCK_SHA256 = "9a7be212df1e0d5a3d8f677b59bfc19b5fe01d96d19babf89e012742e70252f4"
->>>>>>> origin/main
 PROPOSAL_URL = "https://github.com/edithatogo/rareburden-commons/pull/383#issuecomment-7863990592"
 ALLOWED_AUTHORITY = {
     "bounded_synthetic_technical_acceptance",
