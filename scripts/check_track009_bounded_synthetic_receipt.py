@@ -66,11 +66,11 @@ class Track009SyntheticReceiptError(ValueError):
 
 
 ROOT = Path(__file__).parents[1]
-RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-12-19.yml")
+RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-12-27.yml")
 SCHEMA = Path("schemas/track-009-bounded-synthetic-technical-receipt.schema.json")
 MATRIX = Path("examples/ledger/source-profile-role-structural-synthetic.yml")
 MATRIX_SCHEMA = Path("schemas/source-profile-role-structural-assessment.schema.json")
-CURRENT_MANIFEST = Path("manifests/ledger/track-009-maintenance-proposed-2026-12-19.json")
+CURRENT_MANIFEST = Path("manifests/ledger/track-009-maintenance-proposed-2026-12-27.json")
 CURRENT_MIGRATION = Path(
     "manifests/ledger/track-009-maintenance-proposed-migration-2026-12-19.json"
 )

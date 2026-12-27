@@ -82,10 +82,10 @@ except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
     )
 
 ROOT = Path(__file__).parents[1]
-CURRENT_VERSION = "2026-12-19"
-SOURCE_COMMIT = "0230dc944be8cf86d6ebe9f39466a79d8ba86030"
-SOURCE_TREE = "7ba203a65d891bc7256ffd6e828773a46362ae9b"
-MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-19.json")
+CURRENT_VERSION = "2026-12-27"
+SOURCE_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
+SOURCE_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
+MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-27.json")
 MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
 COMPATIBILITY = Path(
     "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-19.json"
@@ -95,14 +95,14 @@ RENEWED_ENGINE_RECEIPT = Path(
     "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-19.json"
 )
 ENGINE_RECEIPT_SHA256 = "b8ce55c59fecfc973015d9830fd536dfa0a447701992e162b11e6d9e32053d35"
-RENEWAL = Path("docs/track-010-bounded-dependency-renewal-2026-12-19.json")
+RENEWAL = Path("docs/track-010-bounded-dependency-renewal-2026-12-27.json")
 RENEWAL_SHA256 = "43e0e506d0d69b04074c3230a0e6e192df436a0aa10a39f7f2bebfa51b42c1c9"
 TRACK009_CURRENT_RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-12-19.yml")
 TRACK009_CURRENT_RECEIPT_SHA256 = "ecd96cfa3ab75f51cc6c07a8c77ef261179f2674ec1471729efebda8af744ee1"
 SYNTHETIC_LEDGER = Path("examples/ledger/public-foundation-synthetic.yml")
 LEDGER_SCHEMA = Path("schemas/parameter-ledger.schema.json")
 SOURCE_BINDINGS = Path("manifests/ledger/track-009-source-release-bindings-2026-08-16.json")
-CREATED_AT = "2026-12-19T00:00:00Z"
+CREATED_AT = "2026-12-27T00:00:00Z"
 RELOCATIONS = {ENGINE_RECEIPT: RENEWED_ENGINE_RECEIPT}
 BUILD_INPUTS = [
     ENGINE_RECEIPT,

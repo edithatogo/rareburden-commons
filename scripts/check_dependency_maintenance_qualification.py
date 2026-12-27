@@ -9,13 +9,13 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).parents[1]
-APPROVAL = Path("docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json")
-APPROVAL_SHA256 = "820bcdfbb14b713cd7ddfdbe2f5a2ad22dd823bc3b246e93058e5a4e792f659d"
-SOURCE_COMMIT = "0230dc944be8cf86d6ebe9f39466a79d8ba86030"
-SOURCE_TREE = "7ba203a65d891bc7256ffd6e828773a46362ae9b"
-SOURCE_PROOF = Path("docs/decisions/2026-12-19-pr-383-approved-source.git-commit")
-SOURCE_PROOF_SHA256 = "11a983d3ad29602e11e10ac7225550bb112a0c0ae6031313ea29d5a69b838bd1"
-LOCK_SHA256 = "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45"
+APPROVAL = Path("docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json")
+APPROVAL_SHA256 = "60079099d3d57fc8258adbdf47383261f0206e2aef949d4efb7d6dbe3fd7375d"
+SOURCE_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
+SOURCE_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
+SOURCE_PROOF = Path("docs/decisions/2026-12-27-pr-383-approved-source.git-commit")
+SOURCE_PROOF_SHA256 = "d1fb619807562a9a199bff25038a2968a7345bfb2e15f880ff8a0e4256296f9e"
+LOCK_SHA256 = "9a7be212df1e0d5a3d8f677b59bfc19b5fe01d96d19babf89e012742e70252f4"
 PROPOSAL_URL = "https://github.com/edithatogo/rareburden-commons/pull/383#issuecomment-7863990592"
 ALLOWED_AUTHORITY = {
     "bounded_synthetic_technical_acceptance",
@@ -106,7 +106,7 @@ def validate(root: Path) -> dict[str, Any]:
         owner["status"] != "recorded"
         or owner["decided_by"] != "edithatogo"
         or owner["selected_option_id"] != "accept_bounded_requalification"
-        or owner["user_response"] != "Complete the remaining work."
+        or owner["user_response"] != "Dylan approved recommendations: rareburden record bounded requalification decision + bindings/SBOM"
         or owner["proposal_url"] != PROPOSAL_URL
     ):
         raise ApprovalError("exact bounded owner acceptance is not recorded")

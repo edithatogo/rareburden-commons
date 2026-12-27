@@ -38,8 +38,8 @@ except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
 
 MERGED_CANDIDATE_COMMIT = "22edd34e3bedeabe57fa9deb4b45be6b9498034a"
 MERGED_CANDIDATE_TREE = "eda9bbcc46a3a63fd1ee5999dae1b2de32d8f3e8"
-SOURCE_COMMIT = "b99615dfc72c1133d9c18a0530415ce639d628aa"
-SOURCE_TREE = "0fc30cf4235aa6d03a9c0b2dc98b21aacbde5cfc"
+SOURCE_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
+SOURCE_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
 BUILD_INPUT_COMMIT = "3fdc5076a4ea64b307421a4967fa962cc0413547"
 MANIFEST = Path("manifests/burden/track-010-synthetic-candidate-2026-08-21.json")
 MANIFEST_SHA256 = "a1883f906053367a4129bd8780e83ee2f170879e00bcf019c61a5e1388bfa716"

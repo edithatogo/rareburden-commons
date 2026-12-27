@@ -1,0 +1,76 @@
+schema_version: 1.0.0
+track: 009-evidence-parameter-ledger
+status: bounded_synthetic_nonclinical_candidate_complete
+scope:
+  mode: synthetic_internal_preparation
+  target_estimand_state: undefined_nonbinding_profile_role
+  source_state: repository_owned_synthetic_only
+  alternative_scope: current_bound_profile_inventory_only_not_empirical_alternatives
+  supported_effects:
+  - schema-validated synthetic ledger exports
+  - deterministic regeneration and migration self-baseline checks
+  - source-to-bound-profile-role structural compatibility checks
+  - owner-operated preparation for a later exact candidate review
+  - current dependency requalification of the exact owner-approved synthetic candidate
+  prohibited_effects:
+  - empirical parameter activation
+  - estimand or denominator fitness
+  - selection among empirical alternatives
+  - calibrated uncertainty or transportability validation
+  - source rights, retention or redistribution authorization
+  - contract freeze, Track 010 alpha eligibility or Track 003 eligibility
+candidate:
+  repository_commit: 0230dc944be8cf86d6ebe9f39466a79d8ba86030
+  repository_tree: 7ba203a65d891bc7256ffd6e828773a46362ae9b
+  commit: 0230dc944be8cf86d6ebe9f39466a79d8ba86030
+  tree: 7ba203a65d891bc7256ffd6e828773a46362ae9b
+  manifest: manifests/ledger/track-009-maintenance-proposed-2026-12-19.json
+  manifest_sha256: c8c4add4c3c11d944f6dd9c1ac6de45f803c7488a4d40b7f99f9d71f808968f9
+  migration_receipt: manifests/ledger/track-009-maintenance-proposed-migration-2026-12-19.json
+  migration_sha256: 79f95631d38b6020c308ae01050f6a41a12e5aa3e3e4437d6f9c03002c7f8372
+  schema: schemas/parameter-ledger.schema.json
+  schema_sha256: f58ffd67c9b55d9cffecbc4c050e957e3092ca1bb2c383a54f0a9310d0ad4821
+  profile_role_matrix: examples/ledger/source-profile-role-structural-synthetic.yml
+  profile_role_matrix_sha256: 6b4098089f7b6f0935d934b0900a455a19d4cfa85d45f598cb9fd6b30e7c7ef0
+  lockfile: uv.lock
+  lockfile_sha256: e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45
+review_packet:
+  path: docs/decisions/2026-12-19-track-009-bounded-synthetic-technical-review.yml
+  sha256: 587f3b305b206b48c6fd32b54448b8536a76c8fd79dac71dd59ecfc46606d9d5
+  candidate_commit: 0230dc944be8cf86d6ebe9f39466a79d8ba86030
+  candidate_tree: 7ba203a65d891bc7256ffd6e828773a46362ae9b
+claims:
+  empirical_estimand_fitness: false
+  alternative_selection: false
+  calibrated_uncertainty: false
+  transportability_validation: false
+  rights_authorized: false
+  contract_frozen: false
+  track_complete: false
+  track_010_alpha_eligible: false
+  track_003_eligible: false
+  independent_review: false
+  community_authority: false
+global_blockers:
+- id: EPI-MED-01
+  status: pending_globally
+  scope: outside_synthetic_candidate
+- id: EPI-MED-02
+  status: pending_globally
+  scope: outside_synthetic_candidate
+- id: GOV-MED-01
+  status: pending_globally
+  scope: outside_synthetic_candidate
+owner_disposition:
+  status: recorded
+  decided_by: edithatogo
+  governance_status: owner_operated_not_independent_review
+  decision: accept_bounded_subcompletion
+  rationale: Accept this exact bounded synthetic technical renewal under docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json.
+    The owner instruction follows the concrete proposal and is recorded separately from agent advice.
+    Preserve every original August receipt; retain EPI-MED-01, EPI-MED-02 and GOV-MED-01 outside this
+    synthetic scope. No empirical, independent-review, contract-freeze, production, publication or release
+    authority is granted.
+invalidation: Any current candidate, input, implementation, export, schema, profile, matrix, upstream
+  semantic, lockfile, approval record or evidence-hash drift invalidates this renewal and requires regeneration
+  and a new exact owner disposition.
