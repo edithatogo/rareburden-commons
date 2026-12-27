@@ -12,28 +12,15 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Diagnose renewal
+      - name: Diagnose renewal constants
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git fetch origin main; git merge origin/main --no-edit; echo merge:$?; git rev-parse origin/main origin/main^{tree}
-          sed -n '1,120p' scripts/check_dependency_maintenance_qualification.py
-          sed -n '120,380p' scripts/check_track010_post_dependency_candidate.py
-          python3 - <<'PY'
-          import json,pathlib
-          for f in ['docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json','docs/track-010-bounded-dependency-renewal-2026-12-19.json','docs/track-010-alpha-readiness-2026-12-19.json']:
-           p=pathlib.Path(f); print(f,p.exists())
-           if p.exists():
-            d=json.loads(p.read_text())
-            def walk(x,pre=''):
-             if isinstance(x,dict):
-              for k,v in x.items(): walk(v,pre+'/'+k)
-             elif isinstance(x,list): print(pre,'list',len(x))
-             else: print(pre,repr(x)[:160])
-            walk(d)
-          PY
-          grep -Rn 'sbom' Makefile scripts/build_sbom.py 2>/dev/null | head -40
+          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
+          sed -n '1,130p' scripts/check_track010_post_dependency_candidate.py
+          sed -n '120,260p' scripts/check_dependency_maintenance_qualification.py
+          ls docs/track-009* docs/*pending* docs/decisions/ 2>/dev/null; grep -Rn '2026-12-19' scripts/ tests/test_track010_dependency_renewal.py Makefile 2>/dev/null | head -80
           echo '```'
           true
