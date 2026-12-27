@@ -497,3 +497,13 @@ empirical or independent-human acceptance is created by these source repairs.
   and retain internal-link rejection. Reproduce the macOS temporary-path failure
   with a real fixture recovery through an external symlink, then add both boundary
   regressions. Required hosted receiving checks still govern integration.
+
+
+### Five-input maintenance renewal — 2026-12-27
+
+- [x] Bind the Docutils update in #397 and three typing corrections in #398
+  to the owner's bounded input renewal at `e91b3ef6`. Retain the 143 other
+  inputs and the historical evidence. Replay the synthetic exports and engine
+  with the current lock and check that any further drift fails validation.
+  See `manifests/burden/bounded-input-renewal-2026-12-27.json`. This renewal
+  grants no clinical, empirical, production or release authority.

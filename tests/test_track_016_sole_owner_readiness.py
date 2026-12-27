@@ -52,7 +52,7 @@ def _fixture_root(tmp_path: Path) -> Path:
 def test_current_sole_owner_preparation_retains_pending_authority() -> None:
     readiness.validate(ROOT / readiness.CURRENT_READINESS, ROOT)
     document = _document(pending_recovery=False)
-    assert document["prepared_at"] == "2026-12-20"
+    assert document["prepared_at"] == "2026-12-27"
     assert document["continuity"]["backup_owner_or_co_maintainer"] == "none"
     assert document["technical_recovery_evidence"]["state"] in {"pending", "recorded"}
     assert document["exact_candidate_owner_disposition"]["state"] == "pending"
@@ -165,6 +165,7 @@ def test_independent_evidence_cannot_be_renamed_or_invented(tmp_path: Path, muta
         ("governance_bindings", "docs/decisions/ADR-0011-single-accountable-human-enforcement.md"),
         ("governance_bindings", "docs/v1-acceptance-criteria.md"),
         ("historical_bindings", readiness.LEGACY_READINESS.as_posix()),
+        ("historical_bindings", "docs/track-016-production-release-readiness-2026-12-20.yml"),
         ("historical_bindings", "docs/track-016-owner-operated-exercise-receipt-2026-08-16.json"),
         ("preparation_bindings", "uv.lock"),
         ("preparation_bindings", "rareburden.cdx.json"),

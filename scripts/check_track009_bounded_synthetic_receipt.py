@@ -23,6 +23,7 @@ try:
     from scripts.build_track009_v04_candidate import build
     from scripts.check_dependency_maintenance_qualification import (
         APPROVAL,
+        CURRENT_LOCK_SHA256,
         SOURCE_COMMIT,
         ApprovalError,
         approved_source_tree,
@@ -43,6 +44,7 @@ except ModuleNotFoundError:  # Direct script execution has scripts/ on sys.path.
     from build_track009_v04_candidate import build
     from check_dependency_maintenance_qualification import (
         APPROVAL,
+        CURRENT_LOCK_SHA256,
         SOURCE_COMMIT,
         ApprovalError,
         approved_source_tree,
@@ -132,6 +134,10 @@ def _validate_current_renewal(
         approval = validate_approval(root)
     except ApprovalError as exc:
         raise Track009SyntheticReceiptError(f"current dependency approval failed: {exc}") from exc
+    # PR383 binds the original receipt to the original lock. The five-input
+    # renewal binds the current checkout separately, before the export replay.
+    if _sha256(_resolve(root, "uv.lock")) != CURRENT_LOCK_SHA256:
+        raise Track009SyntheticReceiptError("candidate hash drift: uv.lock")
     source = approval["source"]
     if (
         candidate["repository_commit"] != source["commit"]
@@ -235,7 +241,6 @@ def validate(root: Path, receipt_path: Path = RECEIPT, schema_path: Path = SCHEM
         ("migration_receipt", "migration_sha256"),
         ("schema", "schema_sha256"),
         ("profile_role_matrix", "profile_role_matrix_sha256"),
-        ("lockfile", "lockfile_sha256"),
     ):
         path = _resolve(root, candidate[path_field])
         if _sha256(path) != candidate[hash_field]:
@@ -295,8 +300,8 @@ def main() -> int:
         print(f"Track 009 bounded synthetic receipt failed: {exc}")
         return 1
     print(
-        "Track 009 current dependency renewal passed; approved source, live inputs and lock "
-        "match, current exports regenerate, and global empirical gates remain blocked."
+        "Track 009 current dependency renewal passed; original receipt and renewed live inputs "
+        "match their decisions, exports regenerate, and empirical gates remain blocked."
     )
     return 0
 

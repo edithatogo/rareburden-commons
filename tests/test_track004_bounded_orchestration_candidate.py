@@ -40,6 +40,7 @@ def test_bounded_orchestration_candidate_binds_every_candidate_file() -> None:
             continue
         path = ROOT / relative
         historical_sources = {
+            "src/rareburden/node_orchestration.py": "track004-node-orchestration-20260901.txt",
             "src/rareburden/node_policy.py": "track004-node-policy-20260901.txt",
             "src/rareburden/node_policy_store.py": "track004-node-policy-store-20260901.txt",
             "tests/test_node_policy.py": "track004-node-policy-test-20260901.txt",

@@ -44,8 +44,9 @@ try:
     from scripts.check_dependency_maintenance_qualification import (
         APPROVAL,
         APPROVAL_SHA256,
+        CURRENT_COMMIT,
+        CURRENT_TREE,
         ApprovalError,
-        approved_source_tree,
     )
     from scripts.check_dependency_maintenance_qualification import validate as validate_approval
     from scripts.check_track009_bounded_synthetic_receipt import Track009SyntheticReceiptError
@@ -68,8 +69,9 @@ except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
     from check_dependency_maintenance_qualification import (  # type: ignore[no-redef]
         APPROVAL,
         APPROVAL_SHA256,
+        CURRENT_COMMIT,
+        CURRENT_TREE,
         ApprovalError,
-        approved_source_tree,
     )
     from check_dependency_maintenance_qualification import (
         validate as validate_approval,  # type: ignore[no-redef]
@@ -82,15 +84,28 @@ except ModuleNotFoundError:  # Direct execution places scripts/ on sys.path.
     )
 
 ROOT = Path(__file__).parents[1]
+<<<<<<< HEAD
 CURRENT_VERSION = "2026-12-27"
-SOURCE_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
-SOURCE_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
+SOURCE_COMMIT = "a2db567afc1e1d6b645d92b2fbd981099b4342b0"
+SOURCE_TREE = "c378495747999dbfabe913b3b009786d60e55665"
 MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-27.json")
 MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
 COMPATIBILITY = Path(
+=======
+PARENT_VERSION = "2026-12-19"
+SOURCE_COMMIT = CURRENT_COMMIT
+SOURCE_TREE = CURRENT_TREE
+MANIFEST = Path("manifests/burden/track-010-maintenance-candidate-2026-12-27.json")
+MANIFEST_SHA256 = "3dafd3f8d38029c663679aeecd4d6a0540dd05a14ed802a1706c7e1c532c640b"
+COMPATIBILITY = Path("manifests/burden/track-010-maintenance-compatibility-2026-12-27.json")
+COMPATIBILITY_SHA256 = "5552cab4334b9533ea1369ea10e8046a99a818888819ee6579c03ef3cb01c78e"
+PARENT_MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-19.json")
+PARENT_MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
+PARENT_COMPATIBILITY = Path(
+>>>>>>> origin/main
     "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-19.json"
 )
-COMPATIBILITY_SHA256 = "e6585401c0bb717e189282a6e0b5941039f7096aae6018f293a3f73e8c742a1e"
+PARENT_COMPATIBILITY_SHA256 = "e6585401c0bb717e189282a6e0b5941039f7096aae6018f293a3f73e8c742a1e"
 RENEWED_ENGINE_RECEIPT = Path(
     "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-19.json"
 )
@@ -174,7 +189,7 @@ def _validate_renewal(root: Path, approval: dict[str, Any]) -> None:
         renewal.get("schema_version") != "1.0.0"
         or renewal.get("record_type") != "bounded_dependency_technical_renewal"
         or renewal.get("track") != "010-public-burden-engine"
-        or renewal.get("candidate_version") != CURRENT_VERSION
+        or renewal.get("candidate_version") != PARENT_VERSION
         or renewal.get("source") != approval["source"]
     ):
         raise Track010PostDependencyError("unsupported Track 010 renewal version or source")
@@ -197,10 +212,13 @@ def _validate_renewal(root: Path, approval: dict[str, Any]) -> None:
     if renewal.get("artifact_relocations") != expected_relocations:
         raise Track010PostDependencyError("Track 010 logical artifact relocation drift")
     if renewal.get("artifacts") != {
-        "candidate_manifest": {"path": MANIFEST.as_posix(), "sha256": MANIFEST_SHA256},
+        "candidate_manifest": {
+            "path": PARENT_MANIFEST.as_posix(),
+            "sha256": PARENT_MANIFEST_SHA256,
+        },
         "compatibility_receipt": {
-            "path": COMPATIBILITY.as_posix(),
-            "sha256": COMPATIBILITY_SHA256,
+            "path": PARENT_COMPATIBILITY.as_posix(),
+            "sha256": PARENT_COMPATIBILITY_SHA256,
         },
         "engine_receipt": {
             "path": RENEWED_ENGINE_RECEIPT.as_posix(),
@@ -315,8 +333,7 @@ def validate(root: Path) -> None:
         raise Track010PostDependencyError(
             f"current dependency qualification failed: {exc}"
         ) from exc
-    if approved_source_tree(root) != SOURCE_TREE:
-        raise Track010PostDependencyError("source commit/tree drift")
+    # validate_approval authenticates both Git proofs before replay.
     if _sha256(root / MANIFEST) != MANIFEST_SHA256:
         raise Track010PostDependencyError("candidate manifest hash drift")
     if _sha256(root / COMPATIBILITY) != COMPATIBILITY_SHA256:

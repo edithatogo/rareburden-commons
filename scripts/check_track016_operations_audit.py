@@ -18,7 +18,7 @@ from scripts.audit_source_identity import inspect_source
 from scripts.check_track_016_production_release_readiness import validate
 
 REQUIRED = (
-    "docs/track-016-production-release-readiness-2026-12-20.yml",
+    "docs/track-016-production-release-readiness-2026-12-27.yml",
     "docs/decisions/2026-09-08-single-person-repository-operating-model.yml",
     "docs/track-016-owner-operated-exercise-receipt-2026-08-16.json",
     "docs/track-016-real-data-operations-boundary-2026-09-08.yml",
