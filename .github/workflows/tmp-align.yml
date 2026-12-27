@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
       - run: |
           git fetch origin main
-          git checkout origin/main -- scripts/check_dependency_maintenance_qualification.py scripts/check_maintenance_workflow_alignment.py scripts/check_track_009_bounded_synthetic_receipt.py
+          git checkout origin/main -- scripts/check_dependency_maintenance_qualification.py && git rm -f scripts/check_maintenance_workflow_alignment.py scripts/check_track_009_bounded_synthetic_receipt.py
           git rm -f --ignore-unmatch docs/decisions/2026-12-27-pr-383-approved-source.git-commit docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json docs/decisions/2026-12-27-pr-383-pending-qualification.json docs/decisions/2026-12-27-track-009-bounded-synthetic-technical-review.yml docs/dependency-requalification-2026-12-27.md docs/scorecard-remediation-2026-12-27.md docs/track-009-bounded-synthetic-technical-receipt-2026-12-27.yml docs/track-010-bounded-dependency-renewal-2026-12-27.json docs/track-010-compatibility-2026-12-27.json manifests/burden/track-010-bounded-synthetic-receipt-2026-12-27.json manifests/burden/track-010-maintenance-proposed-2026-12-27.json manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-27.json manifests/ledger/track-009-maintenance-proposed-2026-12-27.json manifests/ledger/track-009-maintenance-proposed-migration-2026-12-27.json
           python3 scripts/sync_runtime_assets.py
           PYTHONPATH=src:. python3 scripts/check_runtime_assets.py
