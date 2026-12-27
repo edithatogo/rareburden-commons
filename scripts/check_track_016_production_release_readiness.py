@@ -36,11 +36,11 @@ CURRENT_FALSE_CLAIMS = FALSE_CLAIMS | {
     "public_aggregate_execution",
     "publication_authority",
 }
-CURRENT_READINESS = Path("docs/track-016-production-release-readiness-2026-12-20.yml")
+CURRENT_READINESS = Path("docs/track-016-production-release-readiness-2026-12-27.yml")
 LEGACY_READINESS = Path("docs/track-016-production-release-readiness-2026-08-21.yml")
 METADATA = Path("conductor/tracks/016-security-reliability-operations/metadata.json")
-PREPARATION_COMMIT = "eaf0e416a852b45475bdbe44995320b94a30c3cd"
-PREPARATION_TREE = "3253d5bf2e84702619bf1ea5cc4518c4b89f5e94"
+PREPARATION_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
+PREPARATION_TREE = "15633e56b4850826080ae2e904c2a8ef67beb7b7"
 CURRENT_SCOPE = "reversible repository-owned synthetic/public preparation and security engineering"
 GOVERNANCE_BINDINGS = {
     "docs/decisions/ADR-0009-agent-panel-owner-governance.md": (
@@ -60,6 +60,9 @@ GOVERNANCE_BINDINGS = {
     ),
 }
 HISTORICAL_BINDINGS = {
+    "docs/track-016-production-release-readiness-2026-12-20.yml": (
+        "9e4a99caa6944e0679e809362476de3475d6545d83a725161d982dc1e2ab0a5f"
+    ),
     LEGACY_READINESS.as_posix(): "4adcc1dc4d07745341d1b0197318f75fee9121bf53f6be3b324c2fd94678e5f3",
     "docs/decisions/2026-08-21-track-016-owner-exact-candidate-disposition.md": (
         "febff28e33d111babd670b4253ff7f1ac21133fd580024ca9f5da96e9f5d792b"
@@ -72,8 +75,8 @@ HISTORICAL_BINDINGS = {
     ),
 }
 PREPARATION_BINDINGS = {
-    "uv.lock": "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45",
-    "rareburden.cdx.json": "2084fa41d907fc715dc62a27a679f029d159a1c3ecc823702f52e90c4b39156e",
+    "uv.lock": "9a7be212df1e0d5a3d8f677b59bfc19b5fe01d96d19babf89e012742e70252f4",
+    "rareburden.cdx.json": "9c71a1c6de06710d50c3a1b46d4a7670e608fc7fc42f58e1233259aadccd00d7",
     "docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json": (
         "820bcdfbb14b713cd7ddfdbe2f5a2ad22dd823bc3b246e93058e5a4e792f659d"
     ),
@@ -83,10 +86,10 @@ PREPARATION_BINDINGS = {
 # authorization needs its own attributable, exact-candidate decision.
 CURRENT_SECTIONS: dict[str, Any] = {
     "schema_version": "2.0.0",
-    "readiness_id": "track-016-sole-owner-preparation-2026-12-20",
+    "readiness_id": "track-016-sole-owner-preparation-2026-12-27",
     "track": "016-security-reliability-operations",
     "status": "blocked",
-    "prepared_at": "2026-12-20",
+    "prepared_at": "2026-12-27",
     "scope": CURRENT_SCOPE,
     "governance": {
         "sole_accountable_human": "edithatogo",

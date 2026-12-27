@@ -24,6 +24,8 @@ def _qualification_root(tmp_path: Path) -> Path:
     for relative in (
         *required_paths(),
         checker.RENEWAL,
+        checker.MANIFEST,
+        checker.COMPATIBILITY,
         checker.TRACK009_CURRENT_RECEIPT,
         *historical,
     ):

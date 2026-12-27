@@ -9,6 +9,8 @@ import pytest
 
 from scripts.check_dependency_maintenance_qualification import (
     APPROVAL,
+    CURRENT_PROOF,
+    INPUT_RENEWAL,
     SOURCE_PROOF,
     SOURCE_TREE,
     ApprovalError,
@@ -39,7 +41,15 @@ def test_exact_renewal_is_bounded_and_preserves_history() -> None:
 
 @pytest.mark.parametrize(
     "relative",
-    ["uv.lock", "src/rareburden/burden_assurance.py", "schemas/analysis-result.schema.json"],
+    [
+        "uv.lock",
+        "requirements-dev.txt",
+        "src/rareburden/acquisition/core.py",
+        "src/rareburden/node_orchestration.py",
+        "src/rareburden/roadmap.py",
+        "src/rareburden/burden_assurance.py",
+        "schemas/analysis-result.schema.json",
+    ],
 )
 def test_current_input_drift_cannot_use_historical_acceptance(
     tmp_path: Path, relative: str
@@ -133,4 +143,32 @@ def test_missing_source_commit_proof_is_rejected(tmp_path: Path) -> None:
     root = _case_root(tmp_path)
     (root / SOURCE_PROOF).unlink()
     with pytest.raises(ApprovalError, match="source commit proof is missing"):
+        validate(root)
+
+
+@pytest.mark.parametrize("relative", [INPUT_RENEWAL, CURRENT_PROOF])
+@pytest.mark.parametrize("remove", [True, False])
+def test_renewed_inputs_require_exact_decision_and_source(
+    tmp_path: Path, relative: Path, remove: bool
+) -> None:
+    root = _case_root(tmp_path)
+    path = root / relative
+    if remove:
+        path.unlink()
+    else:
+        path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ApprovalError, match=r"missing|hash drift"):
+        validate(root)
+
+
+def test_rebinding_changed_input_in_renewal_requires_new_decision(tmp_path: Path) -> None:
+    root = _case_root(tmp_path)
+    path = root / INPUT_RENEWAL
+    renewal = json.loads(path.read_bytes())
+    row = next(item for item in renewal["inputs"] if item["path"] == "uv.lock")
+    lock = root / row["path"]
+    lock.write_bytes(lock.read_bytes() + b"\n")
+    row.update(sha256=hashlib.sha256(lock.read_bytes()).hexdigest(), bytes=lock.stat().st_size)
+    path.write_text(json.dumps(renewal, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    with pytest.raises(ApprovalError, match="owner decision hash drift"):
         validate(root)

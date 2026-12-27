@@ -1,0 +1,69 @@
+{
+  "changes": [
+    "#397 updates Docutils from 0.23 to 0.23.1 in the development export and lock.",
+    "#398 corrects typing in acquisition, node orchestration and roadmap validation."
+  ],
+  "checks": [
+    "172 acquisition, node orchestration and roadmap tests passed.",
+    "The lock and both requirements exports passed validation."
+  ],
+  "inputs": [
+    {
+      "bytes": 71228,
+      "path": "requirements-dev.txt",
+      "previous_sha256": "afe25109b25a239e1d6731b6d1c93a0a76b7d6eacd5b6497e1ac8f41b8e9ed1b",
+      "sha256": "c9bf172239ddb13128298884240447fa1d6fe089576db7b8024d61c8df9d31c5"
+    },
+    {
+      "bytes": 18915,
+      "path": "src/rareburden/acquisition/core.py",
+      "previous_sha256": "55bcd2426c156b251dd82eef1c20e36d53c6d046277e318c76e8dc66a90ff539",
+      "sha256": "78ffed1c70cb7420d980e2dee39328122b453887b13394ae7e63b2a9a67a04d3"
+    },
+    {
+      "bytes": 28318,
+      "path": "src/rareburden/node_orchestration.py",
+      "previous_sha256": "8014bf11cd545356f5c41ebbd0a399c006f7c9a299fd9180ed90af6e23bfd1ad",
+      "sha256": "6d3a3b2ff1befc0d5a208227ae97c6861de7cb2a61cb2651bc0e1c079c58d6dc"
+    },
+    {
+      "bytes": 15900,
+      "path": "src/rareburden/roadmap.py",
+      "previous_sha256": "2ad919d452ab9a7fcc454c8ca71035d0ae54526473824f4bd8b09b3a653b6b85",
+      "sha256": "9f88e2da201e90eda99aa521e1104aaf490dc5296a35a9467429eb003394444c"
+    },
+    {
+      "bytes": 273140,
+      "path": "uv.lock",
+      "previous_sha256": "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45",
+      "sha256": "9a7be212df1e0d5a3d8f677b59bfc19b5fe01d96d19babf89e012742e70252f4"
+    }
+  ],
+  "limitations": [
+    "Only the five listed replacements are covered. All other parent bindings remain mandatory.",
+    "The prior synthetic ledger decision remains bounded to its recorded candidate and must replay.",
+    "This grants no scientific, clinical, empirical, independent, controlled-data, production or release approval."
+  ],
+  "owner_decision": {
+    "decided_by": "edithatogo",
+    "scope": [
+      "bounded_synthetic_technical_acceptance",
+      "bounded_alpha_interface_renewal"
+    ],
+    "status": "recorded",
+    "user_response": "Approved"
+  },
+  "parent": {
+    "path": "docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json",
+    "sha256": "820bcdfbb14b713cd7ddfdbe2f5a2ad22dd823bc3b246e93058e5a4e792f659d"
+  },
+  "record_type": "bounded_input_renewal",
+  "recorded_on": "2026-12-27",
+  "schema_version": "1.0.0",
+  "source": {
+    "commit": "e91b3ef6855f370238fccc0ac0cb29408c57e87b",
+    "proof": "manifests/burden/track-010-inputs-2026-12-27.git-commit",
+    "proof_sha256": "d1fb619807562a9a199bff25038a2968a7345bfb2e15f880ff8a0e4256296f9e",
+    "tree": "15633e56b4850826080ae2e904c2a8ef67beb7b7"
+  }
+}
