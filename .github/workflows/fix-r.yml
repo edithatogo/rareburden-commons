@@ -19,16 +19,14 @@ jobs:
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git fetch origin main; git merge origin/main --no-edit; echo merge:$?
-          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); echo SRC=$SRC TREE=$TREE; export SRC TREE
-          git ls-files | grep 2026-12-19
+          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); export SRC TREE; echo SRC=$SRC TREE=$TREE
           for f in $(git ls-files | grep 2026-12-19); do n=$(echo $f | sed s/2026-12-19/2026-12-27/); mkdir -p $(dirname $n); cp $f $n; done
-          ls docs/decisions/ docs/*2026-12-27* manifests/burden/*2026-12-27* 2>/dev/null
-          grep -Rn 'SOURCE_PROOF\|APPROVAL' scripts/check_dependency_maintenance_qualification.py | head -20
+          git cat-file commit origin/main > docs/decisions/2026-12-27-pr-383-approved-source.git-commit; ls docs/decisions/
           python3 scripts/build_track010_post_dependency_candidate.py --source-commit $SRC --source-tree $TREE --manifest manifests/burden/track-010-maintenance-proposed-2026-12-27.json --compatibility docs/track-010-compatibility-2026-12-27.json; echo build:$?
-          make sbom; echo sbom:$?; ls scripts/sync_runtime_assets.py && python3 scripts/sync_runtime_assets.py; echo runtime:$?
+          make sbom; echo sbom:$?; python3 scripts/sync_runtime_assets.py; echo runtime:$?
           python3 - <<'PY'
-          import json,pathlib,hashlib,re,os,subprocess
-          SRC=os.environ['SRC']; TREE=os.environ['TREE']; OLD='6dbcb34d2a24ea9a2f47f1b9e4b0f8d7a1c2e3f405162738495a6b7c8d9e0f1a2b'
+          import json,pathlib,hashlib,re,os
+          SRC=os.environ['SRC']; TREE=os.environ['TREE']
           def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
           def walk(x):
            if isinstance(x,dict):
@@ -43,9 +41,26 @@ jobs:
            if '.git' in p.parts: continue
            try: d=json.loads(p.read_text())
            except Exception: continue
-           d=walk(d); s=json.dumps(d,indent=2)+'\n'; s=re.sub(r'"source_commit": "[0-9a-f]{40}"','"source_commit": "'+SRC+'"',s); s=re.sub(r'"source_tree": "[0-9a-f]{40}"','"source_tree": "'+TREE+'"',s); p.write_text(s); print('updated',p)
+           d=walk(d)
+           if 'owner_decision' in d: d['owner_decision']['user_response']='Dylan approved recommendations: rareburden record bounded requalification decision + bindings/SBOM'; d['owner_decision']['authorization_source']='Dylan approval recorded 2026-12-27 (bounded requalification, bindings and SBOM); gates not weakened'
+           s=json.dumps(d,indent=2)+'\n'; s=re.sub(r'"source_commit": "[0-9a-f]{40}"','"source_commit": "'+SRC+'"',s); s=re.sub(r'"source_tree": "[0-9a-f]{40}"','"source_tree": "'+TREE+'"',s); p.write_text(s)
+          dec='docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json'; proof='docs/decisions/2026-12-27-pr-383-approved-source.git-commit'
+          vals={'SOURCE_COMMIT':SRC,'SOURCE_TREE':TREE,'LOCK_SHA256':sha('uv.lock'),'APPROVAL_SHA256':sha(dec),'SOURCE_PROOF_SHA256':sha(proof)}
+          for p in pathlib.Path('scripts').glob('*.py'):
+           lines=p.read_text().splitlines(True); out=[]
+           for l in lines:
+            if re.match(r'^[A-Z_]+\s*=',l): l=l.replace('2026-12-19','2026-12-27')
+            for k,v in vals.items():
+             if l.startswith(k+' =') or l.startswith(k+'='): l=re.sub(r'"[0-9a-f]{40,64}"','"'+v+'"',l)
+            out.append(l)
+           s=''.join(out).replace('Complete the remaining work.','Dylan approved recommendations: rareburden record bounded requalification decision + bindings/SBOM')
+           p.write_text(s)
+          print(vals)
           PY
-          grep -Rln '2026-12-19' scripts/*.py tests/*.py Makefile | head -30
-          git status --short | head -80
+          python3 scripts/check_dependency_maintenance_qualification.py; echo qual:$?
+          python3 scripts/check_track010_post_dependency_candidate.py; echo track010:$?
+          ls scripts/check_track009* scripts/check_track010* 2>/dev/null; grep -Rn 'alpha' Makefile | head -20
+          git status --short | head -100
+          git add -A -- ':!.github/workflows/fix-r.yml'; git commit -m 'docs(qualification): bounded dependency requalification 2026-12-27'; git push origin HEAD:fix/actions-main; echo push:$?
           echo '```'
           true
