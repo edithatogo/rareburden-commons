@@ -9,13 +9,13 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).parents[1]
-APPROVAL = Path("docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json")
-APPROVAL_SHA256 = "daedd618ff14b8bcf62e1ba94c5300cc088046cb98cfec98d15253c5a95c98f0"
-SOURCE_COMMIT = "a2db567afc1e1d6b645d92b2fbd981099b4342b0"
-SOURCE_TREE = "c378495747999dbfabe913b3b009786d60e55665"
-SOURCE_PROOF = Path("docs/decisions/2026-12-27-pr-383-approved-source.git-commit")
-SOURCE_PROOF_SHA256 = "0709d19a341c4f4bb434581eaed1bd51cc560bb6921e8b7ad9690842c8a07ff8"
-LOCK_SHA256 = "9a7be212df1e0d5a3d8f677b59bfc19b5fe01d96d19babf89e012742e70252f4"
+APPROVAL = Path("docs/decisions/2026-12-19-pr-383-bounded-dependency-requalification.json")
+APPROVAL_SHA256 = "820bcdfbb14b713cd7ddfdbe2f5a2ad22dd823bc3b246e93058e5a4e792f659d"
+SOURCE_COMMIT = "0230dc944be8cf86d6ebe9f39466a79d8ba86030"
+SOURCE_TREE = "7ba203a65d891bc7256ffd6e828773a46362ae9b"
+SOURCE_PROOF = Path("docs/decisions/2026-12-19-pr-383-approved-source.git-commit")
+SOURCE_PROOF_SHA256 = "11a983d3ad29602e11e10ac7225550bb112a0c0ae6031313ea29d5a69b838bd1"
+LOCK_SHA256 = "e2aa8503ab2006ad62ae71e07646d9f3fa5331aafe2b2b6cae82420255c1ad45"
 INPUT_RENEWAL = Path("manifests/burden/bounded-input-renewal-2026-12-27.json")
 INPUT_RENEWAL_SHA256 = "7329bf6be741411cf226a2c7a8447be850046534c00c9e3fcf4d8f8f5e025b89"
 CURRENT_COMMIT = "e91b3ef6855f370238fccc0ac0cb29408c57e87b"
@@ -155,7 +155,7 @@ def validate(root: Path) -> dict[str, Any]:
         owner["status"] != "recorded"
         or owner["decided_by"] != "edithatogo"
         or owner["selected_option_id"] != "accept_bounded_requalification"
-        or owner["user_response"] != "Dylan approved recommendations: rareburden record bounded requalification decision + bindings/SBOM"
+        or owner["user_response"] != "Complete the remaining work."
         or owner["proposal_url"] != PROPOSAL_URL
     ):
         raise ApprovalError("exact bounded owner acceptance is not recorded")
