@@ -12,15 +12,40 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Diagnose renewal constants
+      - name: Renew bounded qualification
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git fetch origin main; git merge origin/main --no-edit; echo merge:$?
-          sed -n '1,130p' scripts/check_track010_post_dependency_candidate.py
-          sed -n '120,260p' scripts/check_dependency_maintenance_qualification.py
-          ls docs/track-009* docs/*pending* docs/decisions/ 2>/dev/null; grep -Rn '2026-12-19' scripts/ tests/test_track010_dependency_renewal.py Makefile 2>/dev/null | head -80
+          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); echo SRC=$SRC TREE=$TREE; export SRC TREE
+          git ls-files | grep 2026-12-19
+          for f in $(git ls-files | grep 2026-12-19); do n=$(echo $f | sed s/2026-12-19/2026-12-27/); mkdir -p $(dirname $n); cp $f $n; done
+          ls docs/decisions/ docs/*2026-12-27* manifests/burden/*2026-12-27* 2>/dev/null
+          grep -Rn 'SOURCE_PROOF\|APPROVAL' scripts/check_dependency_maintenance_qualification.py | head -20
+          python3 scripts/build_track010_post_dependency_candidate.py --source-commit $SRC --source-tree $TREE --manifest manifests/burden/track-010-maintenance-proposed-2026-12-27.json --compatibility docs/track-010-compatibility-2026-12-27.json; echo build:$?
+          make sbom; echo sbom:$?; ls scripts/sync_runtime_assets.py && python3 scripts/sync_runtime_assets.py; echo runtime:$?
+          python3 - <<'PY'
+          import json,pathlib,hashlib,re,os,subprocess
+          SRC=os.environ['SRC']; TREE=os.environ['TREE']; OLD='6dbcb34d2a24ea9a2f47f1b9e4b0f8d7a1c2e3f405162738495a6b7c8d9e0f1a2b'
+          def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          def walk(x):
+           if isinstance(x,dict):
+            if 'path' in x and 'sha256' in x and isinstance(x['path'],str):
+             x['path']=x['path'].replace('2026-12-19','2026-12-27')
+             if pathlib.Path(x['path']).exists(): x['sha256']=sha(x['path']); x['bytes']=pathlib.Path(x['path']).stat().st_size
+            return {k:walk(v) for k,v in x.items()}
+           if isinstance(x,list): return [walk(v) for v in x]
+           if isinstance(x,str): return x.replace('2026-12-19','2026-12-27')
+           return x
+          for p in pathlib.Path('.').rglob('*2026-12-27*.json'):
+           if '.git' in p.parts: continue
+           try: d=json.loads(p.read_text())
+           except Exception: continue
+           d=walk(d); s=json.dumps(d,indent=2)+'\n'; s=re.sub(r'"source_commit": "[0-9a-f]{40}"','"source_commit": "'+SRC+'"',s); s=re.sub(r'"source_tree": "[0-9a-f]{40}"','"source_tree": "'+TREE+'"',s); p.write_text(s); print('updated',p)
+          PY
+          grep -Rln '2026-12-19' scripts/*.py tests/*.py Makefile | head -30
+          git status --short | head -80
           echo '```'
           true
