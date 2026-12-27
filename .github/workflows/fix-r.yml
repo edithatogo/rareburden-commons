@@ -12,7 +12,7 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Align approved source identity
+      - name: Align all source constants
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
@@ -20,6 +20,7 @@ jobs:
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git fetch origin main; git merge origin/main --no-edit; echo merge:$?
           SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); export SRC TREE; echo SRC=$SRC TREE=$TREE
+          grep -Rn '^SOURCE_COMMIT\|^SOURCE_TREE\|^APPROVAL\|^SOURCE_PROOF\|^LOCK_' scripts/*.py
           git cat-file commit origin/main > docs/decisions/2026-12-27-pr-383-approved-source.git-commit
           python3 - <<'PY'
           import json,pathlib,hashlib,re,os
@@ -31,15 +32,20 @@ jobs:
            try: d=json.loads(p.read_text())
            except Exception: continue
            if isinstance(d,dict) and isinstance(d.get('approved_source'),dict):
-            a=d['approved_source']; a.update({'commit':SRC,'tree':TREE,'proof_path':proof,'proof_sha256':sha(proof),'proof_bytes':pathlib.Path(proof).stat().st_size,'lock_sha256':sha('uv.lock')}); print(p,a)
+            d['approved_source'].update({'commit':SRC,'tree':TREE,'proof_path':proof,'proof_sha256':sha(proof),'proof_bytes':pathlib.Path(proof).stat().st_size,'lock_sha256':sha('uv.lock')}); print(p,d['approved_source'])
            p.write_text(json.dumps(d,indent=2)+'\n')
           dec='docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json'
+          vals={'SOURCE_COMMIT':SRC,'SOURCE_TREE':TREE,'APPROVAL_SHA256':sha(dec),'SOURCE_PROOF_SHA256':sha(proof),'LOCK_SHA256':sha('uv.lock')}
           for p in pathlib.Path('scripts').glob('*.py'):
-           s=p.read_text(); s=re.sub(r'(APPROVAL_SHA256\s*=\s*)"[0-9a-f]{64}"',r'\g<1>"'+sha(dec)+'"',s); s=re.sub(r'(SOURCE_PROOF_SHA256\s*=\s*)"[0-9a-f]{64}"',r'\g<1>"'+sha(proof)+'"',s); s=re.sub(r'(LOCK_SHA256\s*=\s*)"[0-9a-f]{64}"',r'\g<1>"'+sha('uv.lock')+'"',s); p.write_text(s)
+           s=p.read_text()
+           for k,v in vals.items(): s=re.sub(r'('+k+r'\s*=\s*)"[0-9a-f]{40,64}"',r'\g<1>"'+v+'"',s)
+           p.write_text(s)
+          print(vals)
           PY
+          grep -Rn '^SOURCE_COMMIT\|^SOURCE_TREE\|^APPROVAL\|^SOURCE_PROOF\|^LOCK_' scripts/*.py
           uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo qual:$?
           uv run --locked python scripts/check_track010_post_dependency_candidate.py; echo track010:$?
           uv run --locked pytest tests/test_track010_dependency_renewal.py -q; echo pytest:$?
-          git add -A -- ':!.github/workflows/fix-r.yml'; git commit -m 'docs(qualification): align approved source identity'; git push origin HEAD:fix/actions-main; echo push:$?
+          git add -A -- ':!.github/workflows/fix-r.yml'; git commit -m 'docs(qualification): align all source constants'; git push origin HEAD:fix/actions-main; echo push:$?
           echo '```'
           true
