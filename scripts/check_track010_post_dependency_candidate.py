@@ -92,27 +92,27 @@ MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-27.json
 MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
 COMPATIBILITY = Path(
 =======
-PARENT_VERSION = "2026-12-19"
+PARENT_VERSION = "2026-12-27"
 SOURCE_COMMIT = CURRENT_COMMIT
 SOURCE_TREE = CURRENT_TREE
 MANIFEST = Path("manifests/burden/track-010-maintenance-candidate-2026-12-27.json")
 MANIFEST_SHA256 = "3dafd3f8d38029c663679aeecd4d6a0540dd05a14ed802a1706c7e1c532c640b"
 COMPATIBILITY = Path("manifests/burden/track-010-maintenance-compatibility-2026-12-27.json")
 COMPATIBILITY_SHA256 = "5552cab4334b9533ea1369ea10e8046a99a818888819ee6579c03ef3cb01c78e"
-PARENT_MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-19.json")
+PARENT_MANIFEST = Path("manifests/burden/track-010-maintenance-proposed-2026-12-27.json")
 PARENT_MANIFEST_SHA256 = "2bf569f282d5cfecc62860ebd9826b873717b924004bb71221bf6fb9ded7b98a"
 PARENT_COMPATIBILITY = Path(
 >>>>>>> origin/main
-    "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-19.json"
+    "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-27.json"
 )
 PARENT_COMPATIBILITY_SHA256 = "e6585401c0bb717e189282a6e0b5941039f7096aae6018f293a3f73e8c742a1e"
 RENEWED_ENGINE_RECEIPT = Path(
-    "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-19.json"
+    "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-27.json"
 )
 ENGINE_RECEIPT_SHA256 = "b8ce55c59fecfc973015d9830fd536dfa0a447701992e162b11e6d9e32053d35"
 RENEWAL = Path("docs/track-010-bounded-dependency-renewal-2026-12-27.json")
 RENEWAL_SHA256 = "43e0e506d0d69b04074c3230a0e6e192df436a0aa10a39f7f2bebfa51b42c1c9"
-TRACK009_CURRENT_RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-12-19.yml")
+TRACK009_CURRENT_RECEIPT = Path("docs/track-009-bounded-synthetic-technical-receipt-2026-12-27.yml")
 TRACK009_CURRENT_RECEIPT_SHA256 = "ecd96cfa3ab75f51cc6c07a8c77ef261179f2674ec1471729efebda8af744ee1"
 SYNTHETIC_LEDGER = Path("examples/ledger/public-foundation-synthetic.yml")
 LEDGER_SCHEMA = Path("schemas/parameter-ledger.schema.json")
