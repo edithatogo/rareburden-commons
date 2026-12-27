@@ -13,34 +13,34 @@
       "sha256": "3c4a36431d5f8c992a044e449972907a9b5005f2c733df608556a2ffc8c21da2"
     },
     {
-      "bytes": 1886,
+      "bytes": 2008,
       "path": "manifests/ledger/track-009-maintenance-proposed-2026-12-27.json",
       "proposal_path": "manifests/ledger/track-009-maintenance-proposed-2026-12-27.json",
-      "sha256": "c8c4add4c3c11d944f6dd9c1ac6de45f803c7488a4d40b7f99f9d71f808968f9"
+      "sha256": "dae3af3f8dbdd73aa7bd1a8fdd6a04a334424232fa93693a9a11c83b64706291"
     },
     {
-      "bytes": 1131,
+      "bytes": 1173,
       "path": "manifests/ledger/track-009-maintenance-proposed-migration-2026-12-27.json",
       "proposal_path": "manifests/ledger/track-009-maintenance-proposed-migration-2026-12-27.json",
-      "sha256": "79f95631d38b6020c308ae01050f6a41a12e5aa3e3e4437d6f9c03002c7f8372"
+      "sha256": "19c4bfe5a246e44d0a694e0743fd382e755a60189c0df20a92674b56359878f3"
     },
     {
       "bytes": 1627,
       "path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-12-27.json",
       "proposal_path": "manifests/burden/track-010-bounded-synthetic-receipt-2026-08-27.json",
-      "sha256": "b8ce55c59fecfc973015d9830fd536dfa0a447701992e162b11e6d9e32053d35"
+      "sha256": "36b9ed8af4f066b820caf5cb9540481568becee3881f805b28a3aaaba246a131"
     },
     {
-      "bytes": 2315,
+      "bytes": 2409,
       "path": "manifests/burden/track-010-maintenance-proposed-2026-12-27.json",
       "proposal_path": "manifests/burden/track-010-maintenance-proposed-2026-12-27.json",
-      "sha256": "ef8e90aa6df64400417ffecf0c9e85e2f3eff3e81aeafc52819c5abb6c84e373"
+      "sha256": "8c92f3f83740e2f5d1cf45a52d302a35f78cc13361b7d0f428596f33bb7713e0"
     },
     {
-      "bytes": 2551,
+      "bytes": 2761,
       "path": "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-27.json",
       "proposal_path": "manifests/burden/track-010-maintenance-proposed-compatibility-2026-12-27.json",
-      "sha256": "e6585401c0bb717e189282a6e0b5941039f7096aae6018f293a3f73e8c742a1e"
+      "sha256": "af569fc3f79235b6e9b14a8406f8c5c0d2edcc96f6877cd82169d002e616654c"
     }
   ],
   "authority": {

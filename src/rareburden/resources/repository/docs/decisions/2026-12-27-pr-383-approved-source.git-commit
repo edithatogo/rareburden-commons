@@ -1,45 +1,23 @@
-tree 15633e56b4850826080ae2e904c2a8ef67beb7b7
-parent 0019f3f919d148bd8d9e1b62c2fdb2c54adbe9b1
-author Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1798292023 +1000
-committer GitHub <noreply@github.com> 1798292023 +1000
+tree c378495747999dbfabe913b3b009786d60e55665
+parent e91b3ef6855f370238fccc0ac0cb29408c57e87b
+author Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1798343516 +1000
+committer GitHub <noreply@github.com> 1798343516 +1000
 gpgsig -----BEGIN PGP SIGNATURE-----
  
- wsFcBAABCAAQBQJrL8I3CRC1aQ7uu5UhlAAAstgQACuHfAHFN6DPzLhXXQ1hg6iF
- 0+2cTU0gVevM2Va0Znl666LWHbJ1RIlvGzUmJNMOKGSdlYEfkMGHqzadTH6eBaA/
- g6WFDE4Q4SOu5SnY69njtND0+Ixv0CS/3nKjeNxkE23WdPeN93SdDecJkLQ/Lq1+
- 8h1AN2UHjdohvNUMTppZiDP4HyFWi9jF+NTVwpejLPOcJs5TmR9n99rEoFksc64z
- ABfeqDmytJ1RBNy9xD3KSyweMNZSP/OFihMmgg4PGcYLsNm1/xmPYNpYEZofgS4s
- IZHjbUu/EX/C7kDPW7s7BlLFfVZGFzhCJ3yDSO91qrckj9bnqmbzc3S/vQivL2jM
- FXkbmnH2aStzIJ56TI19tuHNjoQ+w4n3drFHDvod8epT9wc21xrwSErRcDDBOcac
- kMBdh1qDHxF7pkMFzxOwUwYZlx1DGVzcT/rVA/hi9lcuVk09Bd1uzsGVpRVMJAjh
- tDASVaUznu0RawkIBDvhNkEuwm/94JWDx5HrzP/fCvLcOGEGnbEBrnDdQ9LsOCX0
- RgHvjDUIpc9LJwegLR5Ep1simD0asNA2zHNlx3Ovlxh4nwypVygapGs1IyV9Ho/q
- 3e7am3AULgLoQZAiDdEVaQjpF3ZRYusSlD/MiMp3TlKoNrZ+KxiOYrzhinu6S8Fc
- 4w42iWrqPC+E4vJszfHX
- =u/mP
+ wsFcBAABCAAQBQJrMItcCRC1aQ7uu5UhlAAANloQAEoUvjkyXjergF9C6FQQoXYX
+ nfHLa0luO7Y2NSM/+Lpbnn8C0PkonNDfkcvKZiWcIr2iZuP6geNBgm4zwdjiULJS
+ 4m693O/C0uIY6w1rk91x70UwE4d6xN2MMghsp9G5SU+GkSfD22CRyjt5qvnnJOeT
+ q7AtcsP6bpSEMt6Mpc30fsIi1xkQxsae3Fl3HvzD7xtvQpVUqhFR8gloAq75VqfA
+ J1SDeOGZ56TVw4ZrN118b1r+Hu7MHyvdoGblLm6g5VJ5IvzPmu/uvXrIX/3kkkia
+ q20eZe/xuts9JHegmpXOSClSxzsUk4I4/SF1YTsjqhBvUIpmp4DAXavowg4VtWe+
+ F4dNoeF3LkvJ8TIs/+NrR0yuRRsW1wF30kI7yD9LbpVJ1W37c3ncT6tLofF1LTwU
+ 1LcVXVYMcg/Ymn1Z50nJGwtvfh07g9386zxqasNzUHWgabviOnIUhY2sWcYKgXPU
+ YmjsXq04FCzu3unV4mTGdKx/10c4jTWzwuYHhX61P0wx42kBYoE3Xryk/XnT3KZn
+ HAKLLD5/sMHT6QdP1npZ25hNP5Ad1PYIQWMlu5n+6eDV3BzaheyZtBBRtJUSq6s2
+ 3fzw9nksbPSe4pxISumCg0uNqmylw273hlGFwTV9gS81zf7ZvdWLqeKq0xX9hUD8
+ Ez9LWrY2I/3yTH1NvJwq
+ =+4CA
  -----END PGP SIGNATURE-----
  
 
-fix: resolve Astral ty errors in src/rareburden (#398)
-
-Minimal fix for all 3 Astral `ty check src/rareburden` errors:
-
-- `src/rareburden/acquisition/core.py:228`: align `redirect_request`
-parameter names (`req`, `fp`, `code`, `msg`, `headers`, `newurl`) with
-`HTTPRedirectHandler.redirect_request`.
-- `src/rareburden/node_orchestration.py:79`: narrow `diagnoses` to
-`list[str]` via `diagnoses_str` before calling `sorted(set(...))`.
-- `src/rareburden/roadmap.py:63`: unpack `major, minor, patch` so
-`_semver_tuple` returns `tuple[int, int, int]` without `# type:
-ignore[return-value]`.
-
-Note: `Makefile:217` and
-`manifests/node/track004-staging-lock-20260831.toml` (pinned to
-`mypy==1.20.2`) were intentionally left intact to avoid hash drift.
-
-Verified locally:
-- `ruff format --check` on all 3 files: pass
-- `ruff check` on all 3 files: pass
-- `ty check src/rareburden`: 0 errors (4 pre-existing warnings remain)
-
-Co-authored-by: edithatogo <edithatogo@users.noreply.github.com>
+Bind five reviewed inputs to the bounded synthetic and interface renewal
