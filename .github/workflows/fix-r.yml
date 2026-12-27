@@ -12,35 +12,14 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Align approved source identity
+      - name: Diagnose identity drift
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
-          SRC=$(git rev-parse origin/main); TREE=$(git rev-parse origin/main^{tree}); export SRC TREE; echo SRC=$SRC TREE=$TREE
-          grep -Rn -B5 -A15 'identity drift' scripts/*.py
-          python3 - <<'PY'
-          import json,pathlib,hashlib,re,os
-          SRC=os.environ['SRC']; TREE=os.environ['TREE']
-          def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
-          for p in pathlib.Path('.').rglob('*2026-12-27*.json'):
-           if '.git' in p.parts: continue
-           s=p.read_text()
-           for k in ['source_commit','approved_source_commit','commit','git_commit','revision','source_revision']:
-            s=re.sub(r'"'+k+r'": "[0-9a-f]{40}"','"'+k+'": "'+SRC+'"',s)
-           for k in ['source_tree','approved_source_tree','tree','git_tree']:
-            s=re.sub(r'"'+k+r'": "[0-9a-f]{40}"','"'+k+'": "'+TREE+'"',s)
-           p.write_text(s)
-          dec='docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json'; print('dec sha',sha(dec))
-          for p in pathlib.Path('scripts').glob('*.py'):
-           s=p.read_text(); s=re.sub(r'(APPROVAL_SHA256\s*=\s*)"[0-9a-f]{64}"',r'\g<1>"'+sha(dec)+'"',s); p.write_text(s)
-          d=json.loads(pathlib.Path(dec).read_text()); print([k for k in d.keys()]); print(json.dumps(d.get('approved_source') or d.get('source') or d.get('approved_dependency_source'))[:1000])
-          PY
-          uv run --locked python scripts/check_dependency_maintenance_qualification.py; echo qual:$?
-          uv run --locked python scripts/check_track010_post_dependency_candidate.py; echo track010:$?
-          uv run --locked pytest tests/test_track010_dependency_renewal.py -q; echo pytest:$?
-          git add -A -- ':!.github/workflows/fix-r.yml'; git commit -m 'docs(qualification): align approved source identity'; git push origin HEAD:fix/actions-main; echo push:$?
+          git fetch origin main; git merge origin/main --no-edit; echo merge:$?; git rev-parse origin/main origin/main^{tree}
+          sed -n '80,140p' scripts/check_dependency_maintenance_qualification.py
+          grep -Rn 'SOURCE_COMMIT\|SOURCE_TREE\|APPROVAL' scripts/check_dependency_maintenance_qualification.py scripts/check_track010_post_dependency_candidate.py | head -30
+          python3 -c "import json,pathlib; d=json.loads(pathlib.Path('docs/decisions/2026-12-27-pr-383-bounded-dependency-requalification.json').read_text()); print(list(d.keys())); print(json.dumps({k:v for k,v in d.items() if not isinstance(v,(list,dict))})[:1500])"
           echo '```'
           true
