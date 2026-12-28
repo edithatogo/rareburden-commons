@@ -7,6 +7,7 @@ from pathlib import Path
 from textwrap import indent
 
 import pytest
+import yaml
 
 from scripts.build_distributions import _canonicalise_sdist, _canonicalise_wheel
 from scripts.check_built_package import PackageCheckError, inspect_sdist, inspect_wheel
@@ -345,3 +346,39 @@ def test_sdist_canonicalisation_normalises_order_and_archive_metadata(tmp_path: 
     assert all(member.mtime == epoch for member in members)
     assert all(member.uid == 0 and member.gid == 0 for member in members)
     assert all(member.uname == "" and member.gname == "" for member in members)
+
+
+def test_public_maintenance_is_an_owner_request_only() -> None:
+    workflows = Path(__file__).parents[1] / ".github/workflows"
+    path = workflows / "local-agent-maintenance.yml"
+    assert validate_workflow(path) == []
+    data = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert set(data["on"]) == {"workflow_dispatch"}
+    assert data["permissions"] == {}
+    assert set(data["jobs"]) == {"maintain"}
+    job = data["jobs"]["maintain"]
+    assert job["if"] == (
+        "github.event.repository.private == false && "
+        "github.repository_owner_id == '15080672' && "
+        "github.actor_id == github.repository_owner_id && "
+        "github.triggering_actor == github.repository_owner && "
+        "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
+    )
+    assert "secrets" not in job
+    assert job["permissions"] == {"contents": "write", "issues": "read", "pull-requests": "read"}
+    inputs = data["on"]["workflow_dispatch"]["inputs"]
+    assert inputs["dry_run"]["default"] == "true"
+    assert inputs["allow_write_branch"]["default"] == "false"
+    options = job["with"]
+    assert options["dry_run"] == "${{ inputs.dry_run != false }}"
+    assert options["allow_write_branch"] == "${{ inputs.allow_write_branch == true }}"
+    assert "allow_write_pr" not in options
+    pin = "06cbb4d763719f0ef00ea22b519c9f496482b8de"
+    assert options["standards_ref"] == pin
+    assert job["uses"] == (
+        f"edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@{pin}"
+    )
+    observer = workflows / "merge-conflict-reconcile.yml"
+    policy = yaml.load(observer.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert policy["permissions"] == {"contents": "read", "pull-requests": "read"}
+    assert "permissions" not in policy["jobs"]["reconcile"]
