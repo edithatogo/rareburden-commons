@@ -507,3 +507,17 @@ empirical or independent-human acceptance is created by these source repairs.
   with the current lock and check that any further drift fails validation.
   See `manifests/burden/bounded-input-renewal-2026-12-27.json`. This renewal
   grants no clinical, empirical, production or release authority.
+
+### Owner-requested maintenance proposals — 2026-12-28
+
+- [x] Verify the manual caller, the read-only conflict observer and the two
+  publication choices with the offline harness.
+- [ ] Check the receiving default branch with a public, synthetic dry run.
+  The owner retains review, acceptance and all operational decisions.
+
+Use public or synthetic instructions only. A manual preview on the public
+default branch leaves no branch. For a fresh candidate the owner must turn
+off `dry_run` and select `allow_write_branch`. The result is advice for owner
+review. Check the new diff because it may differ from the preview. The
+publisher has no approval, scientific, release or production authority.
+Withdrawing the caller removes this option. Historical gates remain open.
