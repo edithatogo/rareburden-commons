@@ -521,3 +521,29 @@ off `dry_run` and select `allow_write_branch`. The result is advice for owner
 review. Check the new diff because it may differ from the preview. The
 publisher has no approval, scientific, release or production authority.
 Withdrawing the caller removes this option. Historical gates remain open.
+
+### Bounded conflict observer renewal — 2026-12-29
+
+- [x] Inspect the exact main source `03000dc950fd3aaa30d88f209e385406c02229c1`
+  and preserve the native workflow policy. Its rejection of `workflow_run` and
+  `pull_request_target` prevents installing the central full-event caller here.
+- [x] Update both immutable observer references to the received Repository
+  Standards revision `47d11100b2be3174c9f00d2031e532e3171eb304` and observe pushes
+  to every branch. Keep the existing daily and manual catch-up routes, read-only
+  permissions, disabled caches and non-cancelling concurrency unchanged.
+- [ ] Pass the complete local `make check` gate with the synchronized runtime
+  reference assets, then receive the exact candidate through protected checks
+  and owner self-review.
+- [ ] Verify the resulting default-branch caller and original event artifacts.
+  Installed configuration alone does not establish witnessed execution.
+
+The Must scope is this approved-source and all-branch push renewal. Retaining
+the old caller would preserve its default-branch-only push limitation. Installing
+the central full-event caller would contradict the unchanged native policy, so
+that alternative is held. CI-completion and direct PR-event coverage remain
+unavailable under this policy; the central complete-subscription audit must keep
+reporting incomplete coverage. No policy exception, Actions setting, new guard,
+private observation, model execution, claim writer or publication authority is
+introduced. Agent panels provide role-separated advice; the repository owner
+remains the sole accountable maintainer. Track 016 remains blocked and its
+scientific, production and release gates remain separate.
