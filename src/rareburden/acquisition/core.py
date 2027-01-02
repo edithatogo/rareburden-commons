@@ -206,7 +206,7 @@ def _validate_url(url: str, policy: DownloadPolicy, allowed_hosts: frozenset[str
         raise AcquisitionError(f"Acquisition host resolved to no addresses: {hostname}")
     for address in addresses:
         socket_address = address[4]
-        if not isinstance(socket_address, tuple) or not socket_address:
+        if not isinstance(socket_address, tuple) or len(socket_address) < 1:
             raise AcquisitionError(f"Resolver returned an invalid address for {hostname}")
         resolved = str(socket_address[0])
         if not _public_address(resolved):

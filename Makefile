@@ -214,7 +214,7 @@ critical-coverage: coverage
 	PYTHONPATH=src:. $(PYTHON) scripts/check_critical_coverage.py "$(COVERAGE_OUTPUT)/coverage.json"
 
 typecheck:
-	$(PYTHON) -m mypy src/rareburden
+	$(PYTHON) -m ty check src/rareburden
 
 lint:
 	$(PYTHON) -m ruff check .
