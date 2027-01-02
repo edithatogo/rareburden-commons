@@ -1,0 +1,6 @@
+[environment]
+python-version = "3.12"
+python-platform = "linux"
+
+[rules]
+import-not-found = "ignore"
